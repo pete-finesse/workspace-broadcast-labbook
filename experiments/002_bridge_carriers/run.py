@@ -581,11 +581,170 @@ def stage_c3(c: Ctx):
     json.dump(out, open(c.out / "c3.json", "w"), indent=1)
 
 
+# ---- C4 --------------------------------------------------------------------------------------------
+
+class Writes:
+    """Each component's write to the residual at the 4,000 sampled passage positions (20 per passage, as in 001)."""
+
+    def __init__(self, c: Ctx):
+        a = c.arch
+        s = json.load(open(ROOT / "001_broadcast_weights" / f"samples_{c.model_name}.json"))
+        Z, N = {}, {}
+        hs = []
+        for l in range(a.n_layers):
+            hs.append(a.head_layout(l)[0].register_forward_pre_hook(
+                lambda _m, args, l=l: Z.setdefault(l, []).append(args[0][0, self._p].float())))
+            hs.append(a.neuron_module(l).register_forward_pre_hook(
+                lambda _m, args, l=l: N.setdefault(l, []).append(args[0][0, self._p].float())))
+        try:
+            with torch.no_grad():
+                for p in s["passages"]:
+                    self._p = torch.tensor(p["positions"], device=a.device)
+                    a.model(input_ids=torch.tensor([p["ids"]], device=a.device))
+        finally:
+            for h in hs:
+                h.remove()
+        self.Z = {l: torch.cat(v) for l, v in Z.items()}             # [P, H*hd]
+        self.N = {l: torch.cat(v) for l, v in N.items()}             # [P, n]
+        self.Wo = {l: a.heads(l).Wo for l in range(a.n_layers)}     # [H, d, hd]
+        self.Wd = {l: a.mlp(l).Wd for l in range(a.n_layers)}       # [d, n]
+        self.a = a
+        self.norm = {}
+        for l in range(a.n_layers):
+            H, d, hd = self.Wo[l].shape
+            z = self.Z[l].reshape(-1, H, hd)
+            for h in range(H):
+                self.norm[("head", l, h)] = float((z[:, h] @ self.Wo[l][h].T).norm(dim=-1).mean())
+            nn_ = self.N[l].abs().mean(0) * self.Wd[l].norm(dim=0)
+            for i, x in enumerate(nn_.tolist()):
+                self.norm[("neuron", l, i)] = x
+
+    def layer_write(self, comps, l):
+        H, d, hd = self.Wo[l].shape
+        w = torch.zeros(self.Z[l].shape[0], d, device=self.Z[l].device)
+        for kind, _, i in comps:
+            if kind == "head":
+                w += self.Z[l][:, i * hd:(i + 1) * hd] @ self.Wo[l][i].T
+        ns = [i for kind, _, i in comps if kind == "neuron"]
+        if ns:
+            idx = torch.tensor(ns, device=w.device)
+            w += self.N[l][:, idx] @ self.Wd[l][:, idx].T
+        return w
+
+    def subspaces(self, comps, layers, ks):
+        """{k: {l: [d, k] orthonormal top-k right singular vectors of the summed writes at layers <= l}}."""
+        by = collections.defaultdict(list)
+        for x in comps:
+            by[x[1]].append(x)
+        out = {k: {} for k in ks}
+        cum = None
+        for l in range(max(layers) + 1):
+            w = self.layer_write(by.get(l, []), l)
+            cum = w if cum is None else cum + w
+            if l in layers:
+                ev, V = torch.linalg.eigh(cum.T @ cum)
+                for k in ks:
+                    out[k][l] = V[:, -k:].flip(-1).contiguous()
+        return out
+
+    def matched(self, comps, rng, exclude, n_heads_near=4, n_neurons_near=50):
+        """Random components matched in layer, type and mean write norm (one of the nearest in log norm)."""
+        ex = set(exclude)
+        out = []
+        for x in comps:
+            kind, l, _ = x
+            pool = [y for y in self.norm if y[0] == kind and y[1] == l and y not in ex and y not in out]
+            lx = math.log(self.norm[x] + 1e-12)
+            pool.sort(key=lambda y: abs(math.log(self.norm[y] + 1e-12) - lx))
+            out.append(rng.choice(pool[:n_heads_near if kind == "head" else n_neurons_near]))
+        return out
+
+
+def stage_c4(c: Ctx):
+    from wsb.bridges import ablate_fn, answer_prob, drop, remove_words, with_edits
+    from wsb.fit import kl
+    a, cf = c.arch, c.cfg["c4"]
+    c3 = json.load(open(c.out / "c3.json"))
+    kp, _ = c.kept()
+    targets = [t for t in c.cfg["c2"]["targets"] if "shared" in c3[t]["verdict"] or c.cfg.get("dev_force_c4")]
+    if not targets:
+        log("C4 not run: C3 found no shared mechanism for either target")
+        return
+    W = Writes(c)
+    wiki, wiki_clean = c.wiki()
+    ks = cf["k"]
+    rows = []
+
+    def project(S, layers, pos):
+        return [(l, pos, ablate_fn(S[l].T)) for l in layers]
+
+    @torch.no_grad()
+    def wiki_kl(edits):
+        with with_edits(a, edits)(None):
+            tot = 0.0
+            for i in range(0, len(wiki), 10):
+                lp = a.model(input_ids=wiki[i:i + 10]).logits.float().log_softmax(-1)
+                tot += float(kl(wiki_clean[i:i + 10], lp)) * len(wiki[i:i + 10]) / len(wiki)
+        return tot
+
+    for tname in targets:
+        rng = random.Random(c.cfg["seed"] + 4)
+        sets = {k: [parse(s) for s in v["components"]] for k, v in json.load(open(c.out / f"carriers_{tname}.json")).items()}
+        jobs = [(k, c.Q[k], shared_set(sets, [o for o in kp if o != k], math.ceil((len(kp) - 1) / 2))) for k in kp]
+        allshared = shared_set(sets, kp, math.ceil(len(kp) / 2))
+        jobs += [(k, q, allshared) for k, q in c.R.items()]
+        for k, q, S in jobs:
+            win = c.window(q)
+            text, pos, n = c.text(q)
+            t2, pos2, _ = c.text(q, q["hop2"])
+            P0, H0 = answer_prob(a, text, q["forms"]), answer_prob(a, t2, q["forms"])
+            lens = drop(P0, answer_prob(a, text, q["forms"], with_edits(a, remove_words(a, q["bridge"], win, pos))))
+            r0 = dict(target=tname, question=k, role=q["role"], window=f"{win[0]}-{win[-1]}", set_size=len(S),
+                      P_twohop=P0, P_hop2=H0, lens_drop=lens)
+            if not S:
+                rows.append(dict(r0, note="empty shared set"))
+                continue
+            Sk = W.subspaces(S, win, ks)
+            ctrl_m = [W.subspaces(W.matched(S, rng, S), win, ks) for _ in range(cf["n_controls"])]
+            for kk in ks:
+                ctrl_r = [{l: torch.linalg.qr(torch.randn(a.d, kk, generator=torch.Generator().manual_seed(
+                    c.cfg["seed"] + 1000 * j + l)).to(a.device))[0] for l in win} for j in range(cf["n_controls"])]
+
+                def evaluate(sub):
+                    d2 = drop(P0, answer_prob(a, text, q["forms"], with_edits(a, project(sub, win, pos))))
+                    dh = drop(H0, answer_prob(a, t2, q["forms"], with_edits(a, project(sub, win, pos2))))
+                    return d2, dh, wiki_kl(project(sub, win, list(range(wiki.shape[1]))))
+                d2, dh, kw = evaluate(Sk[kk])
+                cm = [evaluate(x[kk]) for x in ctrl_m]
+                cr = [evaluate(x) for x in ctrl_r]
+                r = dict(r0, k=kk, drop_twohop=d2, drop_hop2=dh, wiki_kl=kw,
+                         matched_p95=float(np.quantile([x[0] for x in cm], 0.95)),
+                         matched_hop2_median=float(np.median([x[1] for x in cm])),
+                         matched_kl_median=float(np.median([x[2] for x in cm])),
+                         random_p95=float(np.quantile([x[0] for x in cr], 0.95)),
+                         random_hop2_median=float(np.median([x[1] for x in cr])),
+                         random_kl_median=float(np.median([x[2] for x in cr])))
+                r["reaches"] = (d2 > r["matched_p95"] and d2 > r["random_p95"] and d2 >= lens + 0.10
+                                and kw <= r["matched_kl_median"])
+                rows.append(r)
+                log("C4", tname, k, kk, rnd(r))
+                write_csv(c.out / "c4.csv", rows)
+    verdict = {}
+    for tname in targets:
+        for kk in ks:
+            rr = [r for r in rows if r["target"] == tname and r["role"] == "reach" and r.get("k") == kk]
+            nreach = sum(bool(r["reaches"]) for r in rr)
+            verdict[f"{tname}_k{kk}"] = dict(n_reach=nreach, of=len(c.R), reaches_past_lens=nreach >= 3)
+    json.dump(verdict, open(c.out / "c4.json", "w"), indent=1)
+    log("C4 verdict", verdict)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--stages", nargs="+", required=True)
+    ap.add_argument("--dev-force-c4", action="store_true", help="pipeline tests only")
     ap.add_argument("--dev-steps", type=int, default=None, help="pipeline tests only: override C1 steps")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(HERE / "config.yaml"))
@@ -593,6 +752,9 @@ def main():
     if args.dev_steps is not None:
         log("DEV: C1 steps overridden to", args.dev_steps)
         c.cfg["c1"]["steps"] = args.dev_steps
+    if args.dev_force_c4:
+        log("DEV: C4 runs whatever C3 found")
+        c.cfg["dev_force_c4"] = True
     for s in args.stages:
         log("stage", s)
         t0 = time.time()
