@@ -552,7 +552,7 @@ def stage_s5(c: Ctx):
     kept = c.kept("tier1")
     rng = random.Random(c.cfg["seed"] + 5)
     rows, out = [], {}
-    for k in s1["usable"]:
+    for k in [q for q in s1["usable"] if q in c.qs]:
         S = carrier_keys(c, k)
         if not S:
             continue
@@ -645,7 +645,7 @@ def stage_s6(c: Ctx):
     rng = random.Random(c.cfg["seed"] + 6)
     rows, out = [], {}
     from wsb.swap import Prompt
-    for k in usable:
+    for k in [q for q in usable if q in c.qs]:
         cnt = collections.Counter(x for o in usable if o != k for x in set(carrier_keys(c, o)))
         S = sorted(x for x, m in cnt.items() if m >= need)
         text = c.text(k)
@@ -687,7 +687,7 @@ def stage_s7(c: Ctx):
     car = c.j("carriers.json")
     s6 = {r["question"]: r for r in csv.DictReader(open(c.out / "s6.csv"))} if (c.out / "s6.csv").exists() else {}
     rows, out = [], {}
-    for k in s1["usable"]:
+    for k in [q for q in s1["usable"] if q in c.qs]:
         S = carrier_keys(c, k)
         if not S:
             continue
