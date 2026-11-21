@@ -70,7 +70,7 @@ class Arch:
             body = model.model
             if hasattr(body, "language_model"):
                 body = body.language_model
-            self.family = "qwen3_5"
+            self.family = getattr(self.cfg, "model_type", "qwen")    # qwen3_5_text, qwen3, ...
             self.blocks, self.final_norm, self.embed = body.layers, body.norm, body.embed_tokens
         self.body = body
         self.n_layers = len(self.blocks)

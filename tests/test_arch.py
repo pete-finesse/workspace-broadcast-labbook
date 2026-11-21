@@ -15,7 +15,7 @@ from wsb.load import load
 from wsb.measures import mlp_jacobian, mlp_jvp, random_unit
 
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
-MODELS = ["gpt2"] + (["qwen3.5-4b"] if os.environ.get("WSB_QWEN") else [])
+MODELS = os.environ.get("WSB_MODELS", "gpt2" + (",qwen3.5-4b" if os.environ.get("WSB_QWEN") else "")).split(",")
 
 
 @pytest.fixture(scope="module", params=MODELS)

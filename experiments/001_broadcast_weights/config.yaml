@@ -4,16 +4,19 @@ model: qwen3.5-4b
 dtype:                         # model weights; every measure computes in float32 copies of the layer weights
   qwen3.5-4b: float32
   qwen3.6-27b: bfloat16        # float32 (~110 GB) does not fit in 80 GB
+  qwen3-14b: bfloat16          # second added model
   gpt2: float32
 seed: 20261120
 
 band:                          # workspace layers, the paper's range (L38-92 of 100) mapped by depth; not measured here
   qwen3.5-4b: [12, 29]
   qwen3.6-27b: [24, 58]        # added model: part A on Qwen3.6-27B, same measures and rules
+  qwen3-14b: [15, 36]          # second added model: dense Qwen3 (every layer full attention)
   gpt2: [5, 10]                # development only
 source_layers:                 # A1 / A1c: source layer l, MLP of layer l+1
   qwen3.5-4b: [0, 29]
   qwen3.6-27b: [0, 58]         # up to the band's end, as for the 4B
+  qwen3-14b: [0, 36]
   gpt2: [0, 9]
 
 populations:
@@ -46,6 +49,10 @@ a2:
   min_k: 4                     # ... at least 4
   pools: [full, linear]        # separate; linear-attention OV ignores state update, gate, conv: approximate
   verdict_pool: full           # the A2 rule is judged on the full-attention pool; linear reported alongside
+  extra_1pct:                  # labelled extra (added with qwen3-14b): the paper's own 1%, where it gives >= 1 head
+    frac: 0.01
+    min_k: 1
+    models: [qwen3-14b, gpt2]  # gpt2: development only. Also run A3 with these heads; never changes a verdict
 
 a3:
   heads_from: J / full pool broadcast heads

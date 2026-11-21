@@ -179,6 +179,17 @@ def stage_a2(c: Ctx):
                 heads=[[pool[i]["layer"], pool[i]["head"]] for i in idx],
                 gain=[pool[i]["gain"] for i in idx], lp=[pool[i]["lp"] for i in idx])
     json.dump(sel, open(c.out / "a2_broadcast.json", "w"), indent=1)
+    x = a2.get("extra_1pct")
+    if x and c.model_name in x["models"]:     # labelled extra: the paper's 1%; never changes a verdict
+        sel1 = {}
+        for kind in sel:
+            for p in POPS_A2:
+                pool = [r for r in rows if r["kind"] == kind and r["population"] == p and r["layer"] in c.band]
+                idx = broadcast_select([r["gain"] for r in pool], [r["lp"] for r in pool], x["frac"], x["min_k"])
+                sel1.setdefault(kind, {})[p] = dict(
+                    pool_size=len(pool), heads=[[pool[i]["layer"], pool[i]["head"]] for i in idx],
+                    gain=[pool[i]["gain"] for i in idx], lp=[pool[i]["lp"] for i in idx])
+        json.dump(sel1, open(c.out / "a2_broadcast_1pct.json", "w"), indent=1)
 
 
 # ---- A3 ------------------------------------------------------------------------------------------
@@ -215,11 +226,20 @@ def recall(clean, other):
 
 
 def stage_a3(c: Ctx):
+    run_a3(c, "a2_broadcast.json", "a3.csv")
+
+
+def stage_a3x(c: Ctx):
+    """Labelled extra: A3 with the paper's 1% J broadcast heads."""
+    run_a3(c, "a2_broadcast_1pct.json", "a3_1pct.csv")
+
+
+def run_a3(c: Ctx, sel_file, out_file):
     a = c.arch
-    sel = json.load(open(c.out / "a2_broadcast.json"))
-    pool = "full" if "full" in sel else "gpt2"
+    sel = json.load(open(c.out / sel_file))
+    pool = "full" if "full" in sel else next(iter(sel))
     bh = [tuple(x) for x in sel[pool]["J"]["heads"]]
-    log("A3 broadcast heads", bh)
+    log("A3 broadcast heads", sel_file, bh)
     clean_tops, clean_top1 = readout_pass(c, [])
     rng = random.Random(c.cfg["seed"] + 30)
     by_layer = {}
@@ -240,13 +260,42 @@ def stage_a3(c: Ctx):
             rows.append(dict(set=name, layer=l, recall=recall(clean_tops[l], tops[l]), top1_changed=changed,
                              heads=" ".join(f"L{l}H{h}" for l, h in s)))
         log("A3", name, f"top1 changed {changed:.3f}", "min recall", round(min(r["recall"] for r in rows[-len(tops):]), 3))
-        write_csv(c.out / "a3.csv", rows)
+        write_csv(c.out / out_file, rows)
 
 
 # ---- summary ---------------------------------------------------------------------------------------
 
 def read_csv(p):
     return list(csv.DictReader(open(p))) if p.exists() else []
+
+
+def a3_section(rows, band, title):
+    lines, v = [], None
+    if not rows:
+        return lines, v
+    layers = sorted({int(r["layer"]) for r in rows})
+    bh = {int(r["layer"]): float(r["recall"]) for r in rows if r["set"] == "broadcast"}
+    ctrl = {l: [float(r["recall"]) for r in rows if r["set"] != "broadcast" and int(r["layer"]) == l] for l in layers}
+    t1b = next(float(r["top1_changed"]) for r in rows if r["set"] == "broadcast")
+    t1c = sorted({(r["set"], float(r["top1_changed"])) for r in rows if r["set"] != "broadcast"})
+    lines += [title, "",
+              "| layer | recall@25, broadcast | controls median | controls 5th pct | below 5th pct |", "|---|---|---|---|---|"]
+    below = []
+    for l in layers:
+        p5 = float(np.quantile(ctrl[l], 0.05))
+        if bh[l] < p5:
+            below.append(l)
+        if l % 2 == 0 or l in (band[0], band[-1]):
+            lines.append(f"| {l} | {bh[l]:.3f} | {np.median(ctrl[l]):.3f} | {p5:.3f} | {'yes' if bh[l] < p5 else ''} |")
+    ok = len(below) > 0
+    v = dict(replicates=ok, layers_below_p5=below, top1_changed_broadcast=t1b,
+                   top1_changed_controls_median=float(np.median([x for _, x in t1c])),
+                   min_recall_broadcast=min(bh.values()))
+    lines += ["", f"Top-1 next token changed at {t1b:.3f} of positions (controls median "
+                  f"{v['top1_changed_controls_median']:.3f}).",
+              f"**A3 rule:** below the controls' 5th percentile at {len(below)} band layers "
+              f"{below} → **{'replicates' if ok else 'does not replicate'}**.", ""]
+    return lines, v
 
 
 def stage_summary(c: Ctx):
@@ -311,29 +360,33 @@ def stage_summary(c: Ctx):
         lines += ["", f"**A2 verdict (judged on the {verdict_pool} pool): "
                       f"{'replicates' if v['A2']['replicates'] else 'does not replicate'}.**", ""]
     rows = read_csv(out / "a3.csv")
-    if rows:
-        layers = sorted({int(r["layer"]) for r in rows})
-        bh = {int(r["layer"]): float(r["recall"]) for r in rows if r["set"] == "broadcast"}
-        ctrl = {l: [float(r["recall"]) for r in rows if r["set"] != "broadcast" and int(r["layer"]) == l] for l in layers}
-        t1b = next(float(r["top1_changed"]) for r in rows if r["set"] == "broadcast")
-        t1c = sorted({(r["set"], float(r["top1_changed"])) for r in rows if r["set"] != "broadcast"})
-        lines += ["## A3 · Ablating the full-attention broadcast heads", "",
-                  "| layer | recall@25, broadcast | controls median | controls 5th pct | below 5th pct |", "|---|---|---|---|---|"]
-        below = []
-        for l in layers:
-            p5 = float(np.quantile(ctrl[l], 0.05))
-            if bh[l] < p5:
-                below.append(l)
-            if l % 2 == 0 or l in (band[0], band[-1]):
-                lines.append(f"| {l} | {bh[l]:.3f} | {np.median(ctrl[l]):.3f} | {p5:.3f} | {'yes' if bh[l] < p5 else ''} |")
-        ok = len(below) > 0
-        v["A3"] = dict(replicates=ok, layers_below_p5=below, top1_changed_broadcast=t1b,
-                       top1_changed_controls_median=float(np.median([x for _, x in t1c])),
-                       min_recall_broadcast=min(bh.values()))
-        lines += ["", f"Top-1 next token changed at {t1b:.3f} of positions (controls median "
-                      f"{v['A3']['top1_changed_controls_median']:.3f}).",
-                  f"**A3 rule:** below the controls' 5th percentile at {len(below)} band layers "
-                  f"{below} → **{'replicates' if ok else 'does not replicate'}**.", ""]
+    a3_lines, a3_v = a3_section(rows, band, "## A3 · Ablating the full-attention broadcast heads")
+    lines += a3_lines
+    if a3_v:
+        v["A3"] = a3_v
+    s1 = out / "a2_broadcast_1pct.json"
+    if s1.exists():
+        sel1 = json.load(open(s1))
+        lines += ["## Extra (labelled; no verdict): the paper's 1% broadcast heads", "",
+                  "| pool | population | heads | gain | label preservation |", "|---|---|---|---|---|"]
+        for kind, pops in sel1.items():
+            for p, s_ in pops.items():
+                sg, sl = stats(s_["gain"]), stats(s_["lp"])
+                lines.append(f"| {kind} | {p} | {' '.join(f'L{l}H{h}' for l, h in s_['heads'])} | "
+                             f"{sg['median']:.2f} [{sg['q25']:.2f}, {sg['q75']:.2f}] | "
+                             f"{sl['median']:.3f} [{sl['q25']:.3f}, {sl['q75']:.3f}] |")
+        for kind, pops in sel1.items():
+            J = pops["J"]
+            ok = {p: (float(np.median(J["gain"])) > float(np.quantile(pops[p]["gain"], 0.75)),
+                      float(np.median(J["lp"])) > float(np.quantile(pops[p]["lp"], 0.75))) for p in pops if p != "J"}
+            v.setdefault("extra_1pct", {})[f"A2_{kind}"] = dict(would_replicate=all(g and l for g, l in ok.values()),
+                                                                checks={p: dict(gain=g, lp=l) for p, (g, l) in ok.items()})
+            lines += ["", f"1% heads, {kind} pool: " + "; ".join(
+                f"vs {p}: gain {'above' if g else 'not above'}, LP {'above' if l else 'not above'}" for p, (g, l) in ok.items()), ""]
+        l1, v1 = a3_section(read_csv(out / "a3_1pct.csv"), band, "### Extra: A3 with the 1% heads")
+        lines += l1
+        if v1:
+            v["extra_1pct"]["A3"] = v1
     if "A1" in v and "A2" in v:
         v["stop"] = (not v["A1"]["replicates"]) and (not v["A2"]["replicates"])
         lines += [f"**Stop point (A1 and A2 both fail): {'yes' if v['stop'] else 'no'}.**", ""]
