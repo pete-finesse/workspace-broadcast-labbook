@@ -49,3 +49,10 @@ rules:                         # fixed in advance
   A1: "median J gain at its band peak >= 3 and MLP-row gain <= 1.5 at every band layer (weights-only A1)"
   A2: "medians of gain and of label preservation of J's broadcast heads both above the 75th percentile of every control population's broadcast heads"
   A3: "recall under broadcast-head ablation below the 5th percentile of the 20 control sets at one band layer or more"
+
+posthoc:                       # added AFTER seeing A1/A2; does not change any verdict above
+  english:
+    why: "the main token sample is uniform over a 242k multilingual vocabulary; check whether the A1/A2 verdicts depend on that choice"
+    token_filter: "decoded token matches ' [A-Za-z]{3,}' (an English-like whole word with a leading space)"
+    seed_offset: 40
+    stages: [a1, a2, summary]

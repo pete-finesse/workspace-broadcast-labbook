@@ -46,13 +46,16 @@ def write_csv(path, rows):
 
 
 class Ctx:
-    def __init__(self, model):
+    def __init__(self, model, variant=None):
         from wsb.load import load
         from wsb.measures import random_rotation, random_unit
         self.cfg = cfg = yaml.safe_load(open(HERE / "config.yaml"))
         self.model_name = model
         self.samples = json.load(open(HERE / f"samples_{model}.json"))
         self.out = HERE / "results" / model
+        if variant:   # post-hoc variant: another J-lens token sample, results in their own folder
+            self.samples["token_ids"] = json.load(open(HERE / f"samples_{model}_{variant}.json"))["token_ids"]
+            self.out = self.out / f"posthoc_{variant}"
         self.out.mkdir(parents=True, exist_ok=True)
         log("loading", model)
         self.arch = load(model, cfg["dtype"])
@@ -341,9 +344,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
     ap.add_argument("--stages", nargs="+", default=["a1", "a2", "a1c", "a3", "summary"])
+    ap.add_argument("--variant", default=None, help="post-hoc token sample (config: posthoc)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(HERE / "config.yaml"))
-    c = Ctx(args.model or cfg["model"])
+    c = Ctx(args.model or cfg["model"], args.variant)
     for s in args.stages:
         log("stage", s)
         globals()[f"stage_{s}"](c)
