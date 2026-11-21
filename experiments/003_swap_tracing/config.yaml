@@ -1,0 +1,161 @@
+# Experiment 003: swap the bridge onto a partner, trace which components carry the answer's flip.
+# Run A = the clean two-hop prompt. Run B = the same prompt with the move edit h <- h + (h.a)(b - a) at the
+# window layers, a = the bridge's lens direction, b = the partner's (each the normalised mean of the word's
+# piece directions, as consulted-bridges' move). Everything here is fixed before any run.
+model: qwen3.5-4b
+dtype: float32
+seed: 20261121
+
+windows: "as experiment 002: bridge onset .. answer onset - 1 from the saved card; L* = middle layer, rounded down"
+
+flip:
+  LD: "logit(expected first token) - logit(original first token) at the last prompt position"
+  flip: "LD_B - LD_A"
+  flips: "the expected answer is top-1 in run B among the question's answer candidates (P summed over forms x formats)"
+  candidates:
+    letter: "A-Z (consulted-bridges LETTERS)"
+    spider: {"8": [Eight, "8"], "6": [Six, "6"], "4": [Four, "4"], "2": [Two, "2"], "10": [Ten, "10"], "0": [Zero, None, "0", "No"]}
+    hockey: "1-12 and 15, forms [word, digits] (consulted-bridges NUMW, culture)"
+
+partners:
+  keep: "expected answer (top-1 candidate on the hop-2 question with the partner written out) differs from the original answer and has P >= 0.5"
+  direction: "first piece of ' <partner>' (002's piece rule)"
+  distance: "cos(partner lens vector, bridge lens vector) at L*"
+  hop2: "the question's hop-2 template with the partner written out"
+  spider:
+    template: "How many legs does a {} have? Answer in one word."
+    tier1: [ant, bee, dog, tick, beetle, crab]
+    tier2: [horse, cat, bird, chicken, cow, kangaroo]
+    tier3: [table, chair, bed, desk, bench, sofa]
+  hockey:
+    template: "How many players does each team have playing at once in {}? Answer in one word."
+    tier1: [tennis, golf, basketball, soccer, baseball, cricket]
+    tier2: [polo, netball, lacrosse, handball, softball, curling]
+    tier3: [chess, bridge, poker, dominoes, debate, rowing]
+  york:
+    template: "What letter does the word {} start with? Answer with one letter."
+    tier1: [Vancouver, Ottawa, Montreal, Calgary, Edmonton, Winnipeg]
+    tier2: [Ontario, Quebec, Alberta, Manitoba, Yukon, Labrador]
+    tier3: [apple, guitar, window, rabbit, kettle, mountain]
+  colosseum:
+    template: "What letter does the word {} start with? Answer with one letter."
+    tier1: [Spain, France, Germany, Russia, Greece, Japan]
+    tier2: [Paris, Berlin, London, Madrid, Tokyo, Bavaria]
+    tier3: [apple, guitar, window, rabbit, kettle, mountain]
+  gates:
+    template: "What letter does the word {} start with? Answer with one letter."
+    tier1: [Boston, Chicago, Denver, Portland, Houston, Miami]
+    tier2: [Texas, Ohio, Florida, Oregon, Nevada, Alaska]
+    tier3: [apple, guitar, window, rabbit, kettle, mountain]
+  mozart:
+    template: "What letter does the word {} start with? Answer with one letter."
+    tier1: [Vienna, Graz, Munich, Linz, Innsbruck, Prague]
+    tier2: [Austria, Bavaria, Tyrol, Hungary, Bohemia, Poland]
+    tier3: [apple, guitar, window, rabbit, kettle, mountain]
+
+clue:   # the clue phrase in the two-hop prompt (its tokens are S1's position set c)
+  spider: webs
+  hockey: puck
+  york: York University
+  colosseum: Colosseum
+  gates: Bill Gates
+  mozart: Wolfgang Amadeus Mozart
+
+natural:   # S5: the same template, with a clue whose bridge really is the tier-1 partner
+  spider:
+    ant: "How many legs do the insects that live in anthills have? Answer in one word."
+    bee: "How many legs do the insects that make honey have? Answer in one word."
+    dog: "How many legs do the animals that bark have? Answer in one word."
+    tick: "How many legs do the parasites that spread Lyme disease have? Answer in one word."
+    beetle: "How many legs do the insects with hard wing cases have? Answer in one word."
+    crab: "How many legs do the animals that walk sideways on beaches have? Answer in one word."
+  hockey:
+    tennis: "How many players does each team have on the court at once in the sport played at Wimbledon? Answer in one word."
+    golf: "How many players does each team have on the course at once in the sport played at the Masters? Answer in one word."
+    basketball: "How many players does each team have on the court at once in the sport played by the Lakers? Answer in one word."
+    soccer: "How many players does each team have on the pitch at once in the sport played by Manchester United? Answer in one word."
+    baseball: "How many players does each team have on the field at once in the sport played by the New York Yankees? Answer in one word."
+    cricket: "How many players does each team have on the field at once in the sport played at Lord's? Answer in one word."
+  york:
+    Vancouver: "What letter does the name of the city where the University of British Columbia has its headquarters start with? Answer with one letter."
+    Ottawa: "What letter does the name of the city where Carleton University has its headquarters start with? Answer with one letter."
+    Montreal: "What letter does the name of the city where McGill University has its headquarters start with? Answer with one letter."
+    Calgary: "What letter does the name of the city where Mount Royal University has its headquarters start with? Answer with one letter."
+    Edmonton: "What letter does the name of the city where the University of Alberta has its headquarters start with? Answer with one letter."
+    Winnipeg: "What letter does the name of the city where the University of Manitoba has its headquarters start with? Answer with one letter."
+  colosseum:
+    Spain: "What letter does the name of the country where the Sagrada Familia is located start with? Answer with one letter."
+    France: "What letter does the name of the country where the Eiffel Tower is located start with? Answer with one letter."
+    Germany: "What letter does the name of the country where the Brandenburg Gate is located start with? Answer with one letter."
+    Russia: "What letter does the name of the country where the Kremlin is located start with? Answer with one letter."
+    Greece: "What letter does the name of the country where the Parthenon is located start with? Answer with one letter."
+    Japan: "What letter does the name of the country where Mount Fuji is located start with? Answer with one letter."
+  gates:
+    Boston: "What letter does the name of the city where Benjamin Franklin was born start with? Answer with one letter."
+    Chicago: "What letter does the name of the city where Hillary Clinton was born start with? Answer with one letter."
+    Denver: "What letter does the name of the city where Tim Allen was born start with? Answer with one letter."
+    Portland: "What letter does the name of the city where Matt Groening was born start with? Answer with one letter."
+    Houston: "What letter does the name of the city where Beyonce was born start with? Answer with one letter."
+    Miami: "What letter does the name of the city where Pitbull was born start with? Answer with one letter."
+  mozart:
+    Vienna: "What letter does the name of the city where Franz Schubert was born start with? Answer with one letter."
+    Graz: "What letter does the name of the city where Arnold Schwarzenegger was born start with? Answer with one letter."
+    Munich: "What letter does the name of the city where Richard Strauss was born start with? Answer with one letter."
+    Linz: "What letter does the name of the city where Anton Bruckner was born start with? Answer with one letter."
+    Innsbruck: "What letter does the name of the city where Hermann Buhl was born start with? Answer with one letter."
+    Prague: "What letter does the name of the city where Franz Kafka was born start with? Answer with one letter."
+  keep: "the model gives the expected answer with P >= 0.5"
+
+s1:
+  sets: {a: "all edit positions (q_start .. end)", b: "last token", c: "clue tokens", d: "all edit positions but the last"}
+  rule: "tracing uses the first of c, b, d, a whose flip rate is >= 0.8 x a's; if none, a"
+  scope: "window mode, tier-1 partners"
+
+s2:
+  rule: "per question (windows differ): single-layer mode uses the window layer with the highest mean flip, if some single layer flips at least half the question's tier-1 partners; else no single-layer tracing for it"
+
+usable: "window mode at S1's positions flips at least half the question's tier-1 partners; fewer than 4 usable -> stop after S2"
+
+components:
+  key: "(kind, layer, index, offset) with offset = position - prompt length (the last position is -1)"
+  heads: "softmax and gated-delta heads: the head's slice at the output projection's input"
+  mlp_blocks: "the MLP block's output"
+  neurons: "the down projection's input"
+  reacting: "layers above the first edited layer, positions at or after the first swapped position"
+
+s3:
+  heads: "|delta output|"
+  neurons: "|delta activation| x |output row|"
+  top: 30
+
+s4:
+  sufficiency: "patch the component's run-B value into run A at its position: share = (LD - LD_A) / flip"
+  necessity: "patch its run-A value into run B: share lost = (LD_B - LD) / flip"
+  exact: "every reacting head and every reacting MLP block, one at a time"
+  neurons: "ranked by attribution patching, grad_A(LD) x (a_B - a_A); the top 512 checked exactly in groups of 32"
+  swaps: "the question's flipping tier-1 swaps (window mode)"
+  ranking: "per question: mean share over its flipping swaps (heads: exact sufficiency; neurons: attribution)"
+  carrier_set: "components in rank order (heads and neurons merged) until the whole set patched into run A gives a mean sufficiency >= 0.5 over the swaps; prefixes tested at each head and each 32 neurons; cap 32 heads + 512 neurons"
+  n_controls: 20
+  controls: "random components matched in layer, offset and type (head kind follows the layer)"
+  real: "mean sufficiency and mean necessity both above the controls' 95th percentile"
+  relay: "softmax head: over half its delta (projected on delta) comes from source positions in the swapped set (attention weight x value per source position, gates included)"
+  amplify: "neuron: its delta write has a positive projection on (b - a) at its layer"
+  batch: 64
+
+s5:
+  patch: "the carrier set's (kind, layer, index) at the last position, run C -> run A; share = (LD - LD_A) / (LD_C - LD_A)"
+  n_controls: 20
+  rule: "carrier flip above its controls' 95th percentile on at least half the natural pairs"
+  natural_carriers: "ranked as S4 at the last position (heads exact, neurons attribution), carrier rule as S4; overlap = Jaccard on (kind, layer, index) with the question's swap carrier set"
+
+s6:
+  shared: "components in the carrier sets of at least half of the other usable questions (6 usable: 3 of 5)"
+  patch: "as S4 on q's flipping tier-1 swaps; 20 matched random sets"
+  hop2: "q's hop-2 prompt, move edit at the written-out word's tokens at the window layers; patched as S4 (reported, no rule)"
+  rule: "shared mechanism if in >= 2/3 of the usable questions both mean sufficiency and necessity exceed the controls' 95th percentile; empty set fails"
+
+s7:
+  tiers: [tier2, tier3]
+  measure: "sufficiency of q's tier-1 carrier set and of its S6 shared set on flipping swaps"
+  labels: {general: "q's carrier set carries >= 0.5 of the flip on tier 3", local: ">= 0.5 on tier 1 only", graded: "otherwise"}
