@@ -1,0 +1,548 @@
+{
+ "spider": {
+  "original": "8",
+  "original_top1": "8",
+  "P_original": 0.884668735283196,
+  "tier1": [
+   {
+    "partner": "ant",
+    "expected": "6",
+    "distance": 0.3294854760169983
+   },
+   {
+    "partner": "bee",
+    "expected": "6",
+    "distance": 0.45126500725746155
+   },
+   {
+    "partner": "dog",
+    "expected": "4",
+    "distance": 0.4140563905239105
+   },
+   {
+    "partner": "beetle",
+    "expected": "6",
+    "distance": 0.5256597399711609
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "horse",
+    "expected": "4",
+    "distance": 0.3616154193878174
+   },
+   {
+    "partner": "cat",
+    "expected": "4",
+    "distance": 0.45103490352630615
+   },
+   {
+    "partner": "bird",
+    "expected": "2",
+    "distance": 0.4846891462802887
+   },
+   {
+    "partner": "chicken",
+    "expected": "2",
+    "distance": 0.41606488823890686
+   },
+   {
+    "partner": "cow",
+    "expected": "4",
+    "distance": 0.3719260096549988
+   },
+   {
+    "partner": "kangaroo",
+    "expected": "4",
+    "distance": 0.37560799717903137
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "table",
+    "expected": "4",
+    "distance": 0.27498486638069153
+   },
+   {
+    "partner": "chair",
+    "expected": "4",
+    "distance": 0.2290060967206955
+   },
+   {
+    "partner": "bed",
+    "expected": "4",
+    "distance": 0.34871533513069153
+   },
+   {
+    "partner": "desk",
+    "expected": "4",
+    "distance": 0.25659283995628357
+   },
+   {
+    "partner": "bench",
+    "expected": "4",
+    "distance": 0.2923826575279236
+   },
+   {
+    "partner": "sofa",
+    "expected": "4",
+    "distance": 0.2898860275745392
+   }
+  ]
+ },
+ "hockey": {
+  "original": "6",
+  "original_top1": "6",
+  "P_original": 0.8218821406347212,
+  "tier1": [
+   {
+    "partner": "tennis",
+    "expected": "2",
+    "distance": 0.6387903690338135
+   },
+   {
+    "partner": "golf",
+    "expected": "1",
+    "distance": 0.6031538844108582
+   },
+   {
+    "partner": "basketball",
+    "expected": "5",
+    "distance": 0.6636670231819153
+   },
+   {
+    "partner": "soccer",
+    "expected": "11",
+    "distance": 0.6730434894561768
+   },
+   {
+    "partner": "baseball",
+    "expected": "9",
+    "distance": 0.647878110408783
+   },
+   {
+    "partner": "cricket",
+    "expected": "11",
+    "distance": 0.603712260723114
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "polo",
+    "expected": "4",
+    "distance": 0.40920114517211914
+   },
+   {
+    "partner": "netball",
+    "expected": "7",
+    "distance": 0.3610513508319855
+   },
+   {
+    "partner": "lacrosse",
+    "expected": "10",
+    "distance": 0.32945936918258667
+   },
+   {
+    "partner": "handball",
+    "expected": "7",
+    "distance": 0.38297638297080994
+   },
+   {
+    "partner": "softball",
+    "expected": "9",
+    "distance": 0.5044791102409363
+   },
+   {
+    "partner": "curling",
+    "expected": "4",
+    "distance": 0.39278289675712585
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "chess",
+    "expected": "2",
+    "distance": 0.49830085039138794
+   },
+   {
+    "partner": "bridge",
+    "expected": "4",
+    "distance": 0.24909137189388275
+   },
+   {
+    "partner": "dominoes",
+    "expected": "2",
+    "distance": 0.3325917720794678
+   },
+   {
+    "partner": "rowing",
+    "expected": "8",
+    "distance": 0.3973746597766876
+   }
+  ]
+ },
+ "york": {
+  "original": "T",
+  "original_top1": "T",
+  "P_original": 0.90517429171032,
+  "tier1": [
+   {
+    "partner": "Vancouver",
+    "expected": "V",
+    "distance": 0.7124008536338806
+   },
+   {
+    "partner": "Ottawa",
+    "expected": "O",
+    "distance": 0.7145194411277771
+   },
+   {
+    "partner": "Montreal",
+    "expected": "M",
+    "distance": 0.7600675821304321
+   },
+   {
+    "partner": "Calgary",
+    "expected": "C",
+    "distance": 0.6819098591804504
+   },
+   {
+    "partner": "Edmonton",
+    "expected": "E",
+    "distance": 0.6729164719581604
+   },
+   {
+    "partner": "Winnipeg",
+    "expected": "W",
+    "distance": 0.7150900363922119
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "Ontario",
+    "expected": "O",
+    "distance": 0.7286357283592224
+   },
+   {
+    "partner": "Quebec",
+    "expected": "Q",
+    "distance": 0.6230881214141846
+   },
+   {
+    "partner": "Alberta",
+    "expected": "A",
+    "distance": 0.5638097524642944
+   },
+   {
+    "partner": "Manitoba",
+    "expected": "M",
+    "distance": 0.5431089401245117
+   },
+   {
+    "partner": "Yukon",
+    "expected": "Y",
+    "distance": 0.4521050453186035
+   },
+   {
+    "partner": "Labrador",
+    "expected": "L",
+    "distance": 0.34704768657684326
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "apple",
+    "expected": "A",
+    "distance": 0.29106929898262024
+   },
+   {
+    "partner": "guitar",
+    "expected": "G",
+    "distance": 0.17881466448307037
+   },
+   {
+    "partner": "rabbit",
+    "expected": "R",
+    "distance": 0.1562107503414154
+   },
+   {
+    "partner": "kettle",
+    "expected": "K",
+    "distance": 0.11535003781318665
+   }
+  ]
+ },
+ "colosseum": {
+  "original": "I",
+  "original_top1": "I",
+  "P_original": 0.9769807581750319,
+  "tier1": [
+   {
+    "partner": "Spain",
+    "expected": "S",
+    "distance": 0.7610577344894409
+   },
+   {
+    "partner": "France",
+    "expected": "F",
+    "distance": 0.7820886969566345
+   },
+   {
+    "partner": "Germany",
+    "expected": "G",
+    "distance": 0.7627899050712585
+   },
+   {
+    "partner": "Russia",
+    "expected": "R",
+    "distance": 0.6613455414772034
+   },
+   {
+    "partner": "Greece",
+    "expected": "G",
+    "distance": 0.7386804223060608
+   },
+   {
+    "partner": "Japan",
+    "expected": "J",
+    "distance": 0.6592273116111755
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "Paris",
+    "expected": "P",
+    "distance": 0.5736575126647949
+   },
+   {
+    "partner": "Berlin",
+    "expected": "B",
+    "distance": 0.5067825317382812
+   },
+   {
+    "partner": "London",
+    "expected": "L",
+    "distance": 0.4896852374076843
+   },
+   {
+    "partner": "Madrid",
+    "expected": "M",
+    "distance": 0.4878029227256775
+   },
+   {
+    "partner": "Tokyo",
+    "expected": "T",
+    "distance": 0.4621845483779907
+   },
+   {
+    "partner": "Bavaria",
+    "expected": "B",
+    "distance": 0.4714915454387665
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "apple",
+    "expected": "A",
+    "distance": 0.21984204649925232
+   },
+   {
+    "partner": "guitar",
+    "expected": "G",
+    "distance": 0.20160149037837982
+   },
+   {
+    "partner": "rabbit",
+    "expected": "R",
+    "distance": 0.16609926521778107
+   },
+   {
+    "partner": "kettle",
+    "expected": "K",
+    "distance": 0.13737666606903076
+   }
+  ]
+ },
+ "gates": {
+  "original": "S",
+  "original_top1": "S",
+  "P_original": 0.7695199824757128,
+  "tier1": [
+   {
+    "partner": "Boston",
+    "expected": "B",
+    "distance": 0.7223345041275024
+   },
+   {
+    "partner": "Chicago",
+    "expected": "C",
+    "distance": 0.7371646761894226
+   },
+   {
+    "partner": "Denver",
+    "expected": "D",
+    "distance": 0.6623920202255249
+   },
+   {
+    "partner": "Portland",
+    "expected": "P",
+    "distance": 0.679288387298584
+   },
+   {
+    "partner": "Houston",
+    "expected": "H",
+    "distance": 0.6267452239990234
+   },
+   {
+    "partner": "Miami",
+    "expected": "M",
+    "distance": 0.5391799807548523
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "Texas",
+    "expected": "T",
+    "distance": 0.5385079383850098
+   },
+   {
+    "partner": "Ohio",
+    "expected": "O",
+    "distance": 0.5274529457092285
+   },
+   {
+    "partner": "Florida",
+    "expected": "F",
+    "distance": 0.4861936569213867
+   },
+   {
+    "partner": "Oregon",
+    "expected": "O",
+    "distance": 0.619756281375885
+   },
+   {
+    "partner": "Nevada",
+    "expected": "N",
+    "distance": 0.49502965807914734
+   },
+   {
+    "partner": "Alaska",
+    "expected": "A",
+    "distance": 0.653532862663269
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "apple",
+    "expected": "A",
+    "distance": 0.22779077291488647
+   },
+   {
+    "partner": "guitar",
+    "expected": "G",
+    "distance": 0.22577570378780365
+   },
+   {
+    "partner": "rabbit",
+    "expected": "R",
+    "distance": 0.10308614373207092
+   },
+   {
+    "partner": "kettle",
+    "expected": "K",
+    "distance": 0.1454980969429016
+   }
+  ]
+ },
+ "mozart": {
+  "original": "S",
+  "original_top1": "S",
+  "P_original": 0.8416825702542481,
+  "tier1": [
+   {
+    "partner": "Vienna",
+    "expected": "V",
+    "distance": 0.604181170463562
+   },
+   {
+    "partner": "Graz",
+    "expected": "G",
+    "distance": 0.3665648102760315
+   },
+   {
+    "partner": "Munich",
+    "expected": "M",
+    "distance": 0.5473706126213074
+   },
+   {
+    "partner": "Linz",
+    "expected": "L",
+    "distance": 0.12957707047462463
+   },
+   {
+    "partner": "Innsbruck",
+    "expected": "I",
+    "distance": 0.4103456139564514
+   },
+   {
+    "partner": "Prague",
+    "expected": "P",
+    "distance": 0.5297130942344666
+   }
+  ],
+  "tier2": [
+   {
+    "partner": "Austria",
+    "expected": "A",
+    "distance": 0.6342923641204834
+   },
+   {
+    "partner": "Bavaria",
+    "expected": "B",
+    "distance": 0.5440551042556763
+   },
+   {
+    "partner": "Tyrol",
+    "expected": "T",
+    "distance": 0.08106313645839691
+   },
+   {
+    "partner": "Hungary",
+    "expected": "H",
+    "distance": 0.45235705375671387
+   },
+   {
+    "partner": "Bohemia",
+    "expected": "B",
+    "distance": 0.32414525747299194
+   },
+   {
+    "partner": "Poland",
+    "expected": "P",
+    "distance": 0.3735959231853485
+   }
+  ],
+  "tier3": [
+   {
+    "partner": "apple",
+    "expected": "A",
+    "distance": 0.11189194768667221
+   },
+   {
+    "partner": "guitar",
+    "expected": "G",
+    "distance": 0.07356774806976318
+   },
+   {
+    "partner": "rabbit",
+    "expected": "R",
+    "distance": 0.052159860730171204
+   },
+   {
+    "partner": "kettle",
+    "expected": "K",
+    "distance": 0.0003405483439564705
+   }
+  ]
+ }
+}

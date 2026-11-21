@@ -1,0 +1,262 @@
+17:02:26 loading qwen3.5-4b
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:05, 78.81it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:05, 76.71it/s]Loading weights:   7%|▋         | 30/426 [00:00<00:05, 76.17it/s]Loading weights:   9%|▉         | 38/426 [00:00<00:06, 58.42it/s]Loading weights:  11%|█         | 45/426 [00:00<00:08, 47.31it/s]Loading weights:  14%|█▍        | 61/426 [00:01<00:07, 50.52it/s]Loading weights:  19%|█▊        | 79/426 [00:01<00:05, 63.51it/s]Loading weights:  21%|██        | 89/426 [00:01<00:04, 68.44it/s]Loading weights:  23%|██▎       | 97/426 [00:01<00:06, 51.42it/s]Loading weights:  25%|██▌       | 108/426 [00:01<00:05, 61.33it/s]Loading weights:  27%|██▋       | 116/426 [00:01<00:05, 54.58it/s]Loading weights:  30%|███       | 128/426 [00:02<00:05, 55.73it/s]Loading weights:  33%|███▎      | 142/426 [00:02<00:04, 60.99it/s]Loading weights:  35%|███▍      | 149/426 [00:02<00:05, 51.86it/s]Loading weights:  37%|███▋      | 159/426 [00:02<00:04, 59.74it/s]Loading weights:  40%|████      | 171/426 [00:02<00:04, 52.96it/s]Loading weights:  43%|████▎     | 185/426 [00:03<00:04, 57.74it/s]Loading weights:  46%|████▌     | 195/426 [00:03<00:04, 48.07it/s]Loading weights:  47%|████▋     | 201/426 [00:03<00:05, 43.60it/s]Loading weights:  50%|████▉     | 212/426 [00:03<00:03, 54.23it/s]Loading weights:  52%|█████▏    | 220/426 [00:03<00:03, 58.70it/s]Loading weights:  53%|█████▎    | 227/426 [00:03<00:03, 61.01it/s]Loading weights:  56%|█████▌    | 238/426 [00:04<00:03, 49.93it/s]Loading weights:  58%|█████▊    | 248/426 [00:04<00:03, 58.55it/s]Loading weights:  60%|█████▉    | 255/426 [00:04<00:03, 42.81it/s]Loading weights:  61%|██████▏   | 261/426 [00:04<00:03, 45.42it/s]Loading weights:  64%|██████▍   | 274/426 [00:04<00:02, 53.23it/s]Loading weights:  66%|██████▌   | 281/426 [00:05<00:03, 45.68it/s]Loading weights:  67%|██████▋   | 287/426 [00:05<00:03, 41.90it/s]Loading weights:  69%|██████▊   | 292/426 [00:05<00:03, 42.72it/s]Loading weights:  72%|███████▏  | 305/426 [00:05<00:02, 51.37it/s]Loading weights:  73%|███████▎  | 311/426 [00:05<00:02, 44.20it/s]Loading weights:  77%|███████▋  | 326/426 [00:06<00:02, 46.54it/s]Loading weights:  80%|███████▉  | 340/426 [00:06<00:01, 46.23it/s]Loading weights:  83%|████████▎ | 354/426 [00:06<00:01, 52.95it/s]Loading weights:  85%|████████▍ | 360/426 [00:06<00:01, 45.98it/s]Loading weights:  87%|████████▋ | 371/426 [00:07<00:01, 48.99it/s]Loading weights:  89%|████████▉ | 379/426 [00:07<00:00, 53.48it/s]Loading weights:  93%|█████████▎| 398/426 [00:07<00:00, 58.20it/s]Loading weights:  96%|█████████▋| 411/426 [00:07<00:00, 59.54it/s]Loading weights:  98%|█████████▊| 418/426 [00:07<00:00, 52.45it/s]Loading weights: 100%|██████████| 426/426 [00:07<00:00, 53.96it/s]
+17:03:42 stage s0
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+17:03:43 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'ant', 'piece': ' ant', 'expected': '6', 'P_expected': 0.881, 'P_original_on_hop2': 0.0, 'distance_cos': 0.329, 'kept': True}
+17:03:43 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'bee', 'piece': ' bee', 'expected': '6', 'P_expected': 0.923, 'P_original_on_hop2': 0.0, 'distance_cos': 0.451, 'kept': True}
+17:03:43 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'dog', 'piece': ' dog', 'expected': '4', 'P_expected': 0.978, 'P_original_on_hop2': 0.0, 'distance_cos': 0.414, 'kept': True}
+17:03:43 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'tick', 'piece': ' tick', 'expected': '8', 'P_expected': 0.846, 'P_original_on_hop2': 0.846, 'distance_cos': 0.437, 'kept': False}
+17:03:43 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'beetle', 'piece': ' beetle', 'expected': '6', 'P_expected': 0.912, 'P_original_on_hop2': 0.0, 'distance_cos': 0.526, 'kept': True}
+17:03:44 S0 {'question': 'spider', 'tier': 'tier1', 'partner': 'crab', 'piece': ' crab', 'expected': '8', 'P_expected': 0.553, 'P_original_on_hop2': 0.553, 'distance_cos': 0.551, 'kept': False}
+17:03:44 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'horse', 'piece': ' horse', 'expected': '4', 'P_expected': 0.964, 'P_original_on_hop2': 0.0, 'distance_cos': 0.362, 'kept': True}
+17:03:44 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'cat', 'piece': ' cat', 'expected': '4', 'P_expected': 0.984, 'P_original_on_hop2': 0.0, 'distance_cos': 0.451, 'kept': True}
+17:03:44 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'bird', 'piece': ' bird', 'expected': '2', 'P_expected': 0.976, 'P_original_on_hop2': 0.0, 'distance_cos': 0.485, 'kept': True}
+17:03:44 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'chicken', 'piece': ' chicken', 'expected': '2', 'P_expected': 0.961, 'P_original_on_hop2': 0.0, 'distance_cos': 0.416, 'kept': True}
+17:03:45 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'cow', 'piece': ' cow', 'expected': '4', 'P_expected': 0.965, 'P_original_on_hop2': 0.0, 'distance_cos': 0.372, 'kept': True}
+17:03:45 S0 {'question': 'spider', 'tier': 'tier2', 'partner': 'kangaroo', 'piece': ' kang', 'expected': '4', 'P_expected': 0.916, 'P_original_on_hop2': 0.0, 'distance_cos': 0.376, 'kept': True}
+17:03:45 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'table', 'piece': ' table', 'expected': '4', 'P_expected': 0.978, 'P_original_on_hop2': 0.0, 'distance_cos': 0.275, 'kept': True}
+17:03:45 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'chair', 'piece': ' chair', 'expected': '4', 'P_expected': 0.984, 'P_original_on_hop2': 0.0, 'distance_cos': 0.229, 'kept': True}
+17:03:45 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'bed', 'piece': ' bed', 'expected': '4', 'P_expected': 0.852, 'P_original_on_hop2': 0.0, 'distance_cos': 0.349, 'kept': True}
+17:03:46 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'desk', 'piece': ' desk', 'expected': '4', 'P_expected': 0.947, 'P_original_on_hop2': 0.0, 'distance_cos': 0.257, 'kept': True}
+17:03:46 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'bench', 'piece': ' bench', 'expected': '4', 'P_expected': 0.915, 'P_original_on_hop2': 0.001, 'distance_cos': 0.292, 'kept': True}
+17:03:46 S0 {'question': 'spider', 'tier': 'tier3', 'partner': 'sofa', 'piece': ' sofa', 'expected': '4', 'P_expected': 0.886, 'P_original_on_hop2': 0.001, 'distance_cos': 0.29, 'kept': True}
+17:03:47 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'tennis', 'piece': ' tennis', 'expected': '2', 'P_expected': 0.872, 'P_original_on_hop2': 0.001, 'distance_cos': 0.639, 'kept': True}
+17:03:47 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'golf', 'piece': ' golf', 'expected': '1', 'P_expected': 0.859, 'P_original_on_hop2': 0.0, 'distance_cos': 0.603, 'kept': True}
+17:03:48 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'basketball', 'piece': ' basketball', 'expected': '5', 'P_expected': 0.98, 'P_original_on_hop2': 0.0, 'distance_cos': 0.664, 'kept': True}
+17:03:48 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'soccer', 'piece': ' soccer', 'expected': '11', 'P_expected': 0.945, 'P_original_on_hop2': 0.0, 'distance_cos': 0.673, 'kept': True}
+17:03:49 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'baseball', 'piece': ' baseball', 'expected': '9', 'P_expected': 0.859, 'P_original_on_hop2': 0.0, 'distance_cos': 0.648, 'kept': True}
+17:03:49 S0 {'question': 'hockey', 'tier': 'tier1', 'partner': 'cricket', 'piece': ' cricket', 'expected': '11', 'P_expected': 0.913, 'P_original_on_hop2': 0.0, 'distance_cos': 0.604, 'kept': True}
+17:03:49 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'polo', 'piece': ' polo', 'expected': '4', 'P_expected': 0.954, 'P_original_on_hop2': 0.003, 'distance_cos': 0.409, 'kept': True}
+17:03:50 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'netball', 'piece': ' net', 'expected': '7', 'P_expected': 0.898, 'P_original_on_hop2': 0.004, 'distance_cos': 0.361, 'kept': True}
+17:03:50 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'lacrosse', 'piece': ' lac', 'expected': '10', 'P_expected': 0.62, 'P_original_on_hop2': 0.001, 'distance_cos': 0.329, 'kept': True}
+17:03:51 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'handball', 'piece': ' hand', 'expected': '7', 'P_expected': 0.873, 'P_original_on_hop2': 0.069, 'distance_cos': 0.383, 'kept': True}
+17:03:51 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'softball', 'piece': ' softball', 'expected': '9', 'P_expected': 0.812, 'P_original_on_hop2': 0.011, 'distance_cos': 0.504, 'kept': True}
+17:03:52 S0 {'question': 'hockey', 'tier': 'tier2', 'partner': 'curling', 'piece': ' curl', 'expected': '4', 'P_expected': 0.935, 'P_original_on_hop2': 0.0, 'distance_cos': 0.393, 'kept': True}
+17:03:52 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'chess', 'piece': ' chess', 'expected': '2', 'P_expected': 0.955, 'P_original_on_hop2': 0.0, 'distance_cos': 0.498, 'kept': True}
+17:03:52 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'bridge', 'piece': ' bridge', 'expected': '4', 'P_expected': 0.814, 'P_original_on_hop2': 0.0, 'distance_cos': 0.249, 'kept': True}
+17:03:53 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'poker', 'piece': ' poker', 'expected': '4', 'P_expected': 0.182, 'P_original_on_hop2': 0.075, 'distance_cos': 0.538, 'kept': False}
+17:03:53 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'dominoes', 'piece': ' domino', 'expected': '2', 'P_expected': 0.842, 'P_original_on_hop2': 0.003, 'distance_cos': 0.333, 'kept': True}
+17:03:54 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'debate', 'piece': ' debate', 'expected': '2', 'P_expected': 0.451, 'P_original_on_hop2': 0.016, 'distance_cos': 0.266, 'kept': False}
+17:03:54 S0 {'question': 'hockey', 'tier': 'tier3', 'partner': 'rowing', 'piece': ' row', 'expected': '8', 'P_expected': 0.586, 'P_original_on_hop2': 0.017, 'distance_cos': 0.397, 'kept': True}
+17:03:55 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Vancouver', 'piece': ' Vancouver', 'expected': 'V', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.712, 'kept': True}
+17:03:55 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Ottawa', 'piece': ' Ottawa', 'expected': 'O', 'P_expected': 0.992, 'P_original_on_hop2': 0.0, 'distance_cos': 0.715, 'kept': True}
+17:03:56 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Montreal', 'piece': ' Montreal', 'expected': 'M', 'P_expected': 0.988, 'P_original_on_hop2': 0.0, 'distance_cos': 0.76, 'kept': True}
+17:03:56 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Calgary', 'piece': ' Calgary', 'expected': 'C', 'P_expected': 0.981, 'P_original_on_hop2': 0.0, 'distance_cos': 0.682, 'kept': True}
+17:03:56 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Edmonton', 'piece': ' Edmonton', 'expected': 'E', 'P_expected': 0.991, 'P_original_on_hop2': 0.0, 'distance_cos': 0.673, 'kept': True}
+17:03:57 S0 {'question': 'york', 'tier': 'tier1', 'partner': 'Winnipeg', 'piece': ' Winnipeg', 'expected': 'W', 'P_expected': 0.984, 'P_original_on_hop2': 0.0, 'distance_cos': 0.715, 'kept': True}
+17:03:57 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Ontario', 'piece': ' Ontario', 'expected': 'O', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.729, 'kept': True}
+17:03:58 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Quebec', 'piece': ' Quebec', 'expected': 'Q', 'P_expected': 0.992, 'P_original_on_hop2': 0.0, 'distance_cos': 0.623, 'kept': True}
+17:03:58 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Alberta', 'piece': ' Alberta', 'expected': 'A', 'P_expected': 0.996, 'P_original_on_hop2': 0.0, 'distance_cos': 0.564, 'kept': True}
+17:03:58 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Manitoba', 'piece': ' Manitoba', 'expected': 'M', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.543, 'kept': True}
+17:03:59 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Yukon', 'piece': ' Yuk', 'expected': 'Y', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.452, 'kept': True}
+17:03:59 S0 {'question': 'york', 'tier': 'tier2', 'partner': 'Labrador', 'piece': ' Labrador', 'expected': 'L', 'P_expected': 0.997, 'P_original_on_hop2': 0.0, 'distance_cos': 0.347, 'kept': True}
+17:03:59 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'apple', 'piece': ' apple', 'expected': 'A', 'P_expected': 0.546, 'P_original_on_hop2': 0.0, 'distance_cos': 0.291, 'kept': True}
+17:04:00 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'guitar', 'piece': ' guitar', 'expected': 'G', 'P_expected': 0.755, 'P_original_on_hop2': 0.0, 'distance_cos': 0.179, 'kept': True}
+17:04:00 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'window', 'piece': ' window', 'expected': 'W', 'P_expected': 0.435, 'P_original_on_hop2': 0.0, 'distance_cos': 0.341, 'kept': False}
+17:04:01 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'rabbit', 'piece': ' rabbit', 'expected': 'R', 'P_expected': 0.505, 'P_original_on_hop2': 0.0, 'distance_cos': 0.156, 'kept': True}
+17:04:01 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'kettle', 'piece': ' kettle', 'expected': 'K', 'P_expected': 0.607, 'P_original_on_hop2': 0.0, 'distance_cos': 0.115, 'kept': True}
+17:04:01 S0 {'question': 'york', 'tier': 'tier3', 'partner': 'mountain', 'piece': ' mountain', 'expected': 'M', 'P_expected': 0.42, 'P_original_on_hop2': 0.0, 'distance_cos': 0.132, 'kept': False}
+17:04:02 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'Spain', 'piece': ' Spain', 'expected': 'S', 'P_expected': 0.989, 'P_original_on_hop2': 0.001, 'distance_cos': 0.761, 'kept': True}
+17:04:02 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'France', 'piece': ' France', 'expected': 'F', 'P_expected': 0.988, 'P_original_on_hop2': 0.0, 'distance_cos': 0.782, 'kept': True}
+17:04:03 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'Germany', 'piece': ' Germany', 'expected': 'G', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.763, 'kept': True}
+17:04:03 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'Russia', 'piece': ' Russia', 'expected': 'R', 'P_expected': 0.989, 'P_original_on_hop2': 0.001, 'distance_cos': 0.661, 'kept': True}
+17:04:04 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'Greece', 'piece': ' Greece', 'expected': 'G', 'P_expected': 0.992, 'P_original_on_hop2': 0.0, 'distance_cos': 0.739, 'kept': True}
+17:04:04 S0 {'question': 'colosseum', 'tier': 'tier1', 'partner': 'Japan', 'piece': ' Japan', 'expected': 'J', 'P_expected': 0.992, 'P_original_on_hop2': 0.001, 'distance_cos': 0.659, 'kept': True}
+17:04:04 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'Paris', 'piece': ' Paris', 'expected': 'P', 'P_expected': 0.988, 'P_original_on_hop2': 0.001, 'distance_cos': 0.574, 'kept': True}
+17:04:05 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'Berlin', 'piece': ' Berlin', 'expected': 'B', 'P_expected': 0.991, 'P_original_on_hop2': 0.0, 'distance_cos': 0.507, 'kept': True}
+17:04:05 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'London', 'piece': ' London', 'expected': 'L', 'P_expected': 0.994, 'P_original_on_hop2': 0.001, 'distance_cos': 0.49, 'kept': True}
+17:04:05 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'Madrid', 'piece': ' Madrid', 'expected': 'M', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.488, 'kept': True}
+17:04:06 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'Tokyo', 'piece': ' Tokyo', 'expected': 'T', 'P_expected': 0.992, 'P_original_on_hop2': 0.0, 'distance_cos': 0.462, 'kept': True}
+17:04:06 S0 {'question': 'colosseum', 'tier': 'tier2', 'partner': 'Bavaria', 'piece': ' Bav', 'expected': 'B', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.471, 'kept': True}
+17:04:07 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'apple', 'piece': ' apple', 'expected': 'A', 'P_expected': 0.546, 'P_original_on_hop2': 0.0, 'distance_cos': 0.22, 'kept': True}
+17:04:07 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'guitar', 'piece': ' guitar', 'expected': 'G', 'P_expected': 0.755, 'P_original_on_hop2': 0.0, 'distance_cos': 0.202, 'kept': True}
+17:04:07 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'window', 'piece': ' window', 'expected': 'W', 'P_expected': 0.435, 'P_original_on_hop2': 0.001, 'distance_cos': 0.27, 'kept': False}
+17:04:08 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'rabbit', 'piece': ' rabbit', 'expected': 'R', 'P_expected': 0.505, 'P_original_on_hop2': 0.001, 'distance_cos': 0.166, 'kept': True}
+17:04:08 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'kettle', 'piece': ' kettle', 'expected': 'K', 'P_expected': 0.607, 'P_original_on_hop2': 0.0, 'distance_cos': 0.137, 'kept': True}
+17:04:08 S0 {'question': 'colosseum', 'tier': 'tier3', 'partner': 'mountain', 'piece': ' mountain', 'expected': 'M', 'P_expected': 0.42, 'P_original_on_hop2': 0.001, 'distance_cos': 0.306, 'kept': False}
+17:04:09 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Boston', 'piece': ' Boston', 'expected': 'B', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.722, 'kept': True}
+17:04:10 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Chicago', 'piece': ' Chicago', 'expected': 'C', 'P_expected': 0.989, 'P_original_on_hop2': 0.0, 'distance_cos': 0.737, 'kept': True}
+17:04:10 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Denver', 'piece': ' Denver', 'expected': 'D', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.662, 'kept': True}
+17:04:10 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Portland', 'piece': ' Portland', 'expected': 'P', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.679, 'kept': True}
+17:04:11 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Houston', 'piece': ' Houston', 'expected': 'H', 'P_expected': 0.991, 'P_original_on_hop2': 0.0, 'distance_cos': 0.627, 'kept': True}
+17:04:11 S0 {'question': 'gates', 'tier': 'tier1', 'partner': 'Miami', 'piece': ' Miami', 'expected': 'M', 'P_expected': 0.987, 'P_original_on_hop2': 0.0, 'distance_cos': 0.539, 'kept': True}
+17:04:12 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Texas', 'piece': ' Texas', 'expected': 'T', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.539, 'kept': True}
+17:04:12 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Ohio', 'piece': ' Ohio', 'expected': 'O', 'P_expected': 0.99, 'P_original_on_hop2': 0.0, 'distance_cos': 0.527, 'kept': True}
+17:04:12 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Florida', 'piece': ' Florida', 'expected': 'F', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.486, 'kept': True}
+17:04:13 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Oregon', 'piece': ' Oregon', 'expected': 'O', 'P_expected': 0.995, 'P_original_on_hop2': 0.0, 'distance_cos': 0.62, 'kept': True}
+17:04:13 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Nevada', 'piece': ' Nevada', 'expected': 'N', 'P_expected': 0.992, 'P_original_on_hop2': 0.0, 'distance_cos': 0.495, 'kept': True}
+17:04:13 S0 {'question': 'gates', 'tier': 'tier2', 'partner': 'Alaska', 'piece': ' Alaska', 'expected': 'A', 'P_expected': 0.995, 'P_original_on_hop2': 0.0, 'distance_cos': 0.654, 'kept': True}
+17:04:14 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'apple', 'piece': ' apple', 'expected': 'A', 'P_expected': 0.546, 'P_original_on_hop2': 0.0, 'distance_cos': 0.228, 'kept': True}
+17:04:14 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'guitar', 'piece': ' guitar', 'expected': 'G', 'P_expected': 0.755, 'P_original_on_hop2': 0.0, 'distance_cos': 0.226, 'kept': True}
+17:04:15 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'window', 'piece': ' window', 'expected': 'W', 'P_expected': 0.435, 'P_original_on_hop2': 0.0, 'distance_cos': 0.343, 'kept': False}
+17:04:15 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'rabbit', 'piece': ' rabbit', 'expected': 'R', 'P_expected': 0.505, 'P_original_on_hop2': 0.0, 'distance_cos': 0.103, 'kept': True}
+17:04:15 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'kettle', 'piece': ' kettle', 'expected': 'K', 'P_expected': 0.607, 'P_original_on_hop2': 0.0, 'distance_cos': 0.145, 'kept': True}
+17:04:16 S0 {'question': 'gates', 'tier': 'tier3', 'partner': 'mountain', 'piece': ' mountain', 'expected': 'M', 'P_expected': 0.42, 'P_original_on_hop2': 0.0, 'distance_cos': 0.216, 'kept': False}
+17:04:16 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Vienna', 'piece': ' Vienna', 'expected': 'V', 'P_expected': 0.988, 'P_original_on_hop2': 0.0, 'distance_cos': 0.604, 'kept': True}
+17:04:17 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Graz', 'piece': ' Graz', 'expected': 'G', 'P_expected': 0.995, 'P_original_on_hop2': 0.0, 'distance_cos': 0.367, 'kept': True}
+17:04:17 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Munich', 'piece': ' Munich', 'expected': 'M', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.547, 'kept': True}
+17:04:18 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Linz', 'piece': ' Lin', 'expected': 'L', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.13, 'kept': True}
+17:04:18 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Innsbruck', 'piece': ' Inns', 'expected': 'I', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.41, 'kept': True}
+17:04:18 S0 {'question': 'mozart', 'tier': 'tier1', 'partner': 'Prague', 'piece': ' Prague', 'expected': 'P', 'P_expected': 0.99, 'P_original_on_hop2': 0.0, 'distance_cos': 0.53, 'kept': True}
+17:04:19 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Austria', 'piece': ' Austria', 'expected': 'A', 'P_expected': 0.996, 'P_original_on_hop2': 0.0, 'distance_cos': 0.634, 'kept': True}
+17:04:19 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Bavaria', 'piece': ' Bav', 'expected': 'B', 'P_expected': 0.994, 'P_original_on_hop2': 0.0, 'distance_cos': 0.544, 'kept': True}
+17:04:19 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Tyrol', 'piece': ' Ty', 'expected': 'T', 'P_expected': 0.996, 'P_original_on_hop2': 0.0, 'distance_cos': 0.081, 'kept': True}
+17:04:20 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Hungary', 'piece': ' Hungary', 'expected': 'H', 'P_expected': 0.99, 'P_original_on_hop2': 0.0, 'distance_cos': 0.452, 'kept': True}
+17:04:20 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Bohemia', 'piece': ' Boh', 'expected': 'B', 'P_expected': 0.993, 'P_original_on_hop2': 0.0, 'distance_cos': 0.324, 'kept': True}
+17:04:21 S0 {'question': 'mozart', 'tier': 'tier2', 'partner': 'Poland', 'piece': ' Poland', 'expected': 'P', 'P_expected': 0.991, 'P_original_on_hop2': 0.0, 'distance_cos': 0.374, 'kept': True}
+17:04:21 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'apple', 'piece': ' apple', 'expected': 'A', 'P_expected': 0.546, 'P_original_on_hop2': 0.0, 'distance_cos': 0.112, 'kept': True}
+17:04:21 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'guitar', 'piece': ' guitar', 'expected': 'G', 'P_expected': 0.755, 'P_original_on_hop2': 0.0, 'distance_cos': 0.074, 'kept': True}
+17:04:22 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'window', 'piece': ' window', 'expected': 'W', 'P_expected': 0.435, 'P_original_on_hop2': 0.0, 'distance_cos': 0.08, 'kept': False}
+17:04:22 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'rabbit', 'piece': ' rabbit', 'expected': 'R', 'P_expected': 0.505, 'P_original_on_hop2': 0.0, 'distance_cos': 0.052, 'kept': True}
+17:04:22 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'kettle', 'piece': ' kettle', 'expected': 'K', 'P_expected': 0.607, 'P_original_on_hop2': 0.0, 'distance_cos': 0.0, 'kept': True}
+17:04:23 S0 {'question': 'mozart', 'tier': 'tier3', 'partner': 'mountain', 'piece': ' mountain', 'expected': 'M', 'P_expected': 0.42, 'P_original_on_hop2': 0.0, 'distance_cos': 0.271, 'kept': False}
+17:04:23 stage s0 done in 41s
+17:04:23 stage s1
+17:04:23 S1 spider a ant {'LD_A': -4.68, 'LD_B': 4.425, 'flip': 9.105, 'top1_B': '4', 'P_expected_B': 0.136, 'flips': False}
+17:04:24 S1 spider a bee {'LD_A': -4.68, 'LD_B': 6.531, 'flip': 11.211, 'top1_B': '6', 'P_expected_B': 0.872, 'flips': True}
+17:04:24 S1 spider a dog {'LD_A': -2.306, 'LD_B': 8.105, 'flip': 10.411, 'top1_B': '4', 'P_expected_B': 0.972, 'flips': True}
+17:04:25 S1 spider a beetle {'LD_A': -4.68, 'LD_B': 7.444, 'flip': 12.124, 'top1_B': '6', 'P_expected_B': 0.921, 'flips': True}
+17:04:25 S1 spider b ant {'LD_A': -4.68, 'LD_B': -3.4, 'flip': 1.279, 'top1_B': '8', 'P_expected_B': 0.031, 'flips': False}
+17:04:25 S1 spider b bee {'LD_A': -4.68, 'LD_B': -3.131, 'flip': 1.548, 'top1_B': '8', 'P_expected_B': 0.041, 'flips': False}
+17:04:26 S1 spider b dog {'LD_A': -2.306, 'LD_B': -1.717, 'flip': 0.589, 'top1_B': '8', 'P_expected_B': 0.134, 'flips': False}
+17:04:26 S1 spider b beetle {'LD_A': -4.68, 'LD_B': -3.274, 'flip': 1.406, 'top1_B': '8', 'P_expected_B': 0.038, 'flips': False}
+17:04:26 S1 spider c ant {'LD_A': -4.68, 'LD_B': -0.878, 'flip': 3.801, 'top1_B': '8', 'P_expected_B': 0.259, 'flips': False}
+17:04:27 S1 spider c bee {'LD_A': -4.68, 'LD_B': 1.795, 'flip': 6.475, 'top1_B': '6', 'P_expected_B': 0.776, 'flips': True}
+17:04:27 S1 spider c dog {'LD_A': -2.306, 'LD_B': 3.508, 'flip': 5.813, 'top1_B': '4', 'P_expected_B': 0.95, 'flips': True}
+17:04:27 S1 spider c beetle {'LD_A': -4.68, 'LD_B': 2.922, 'flip': 7.602, 'top1_B': '6', 'P_expected_B': 0.864, 'flips': True}
+17:04:28 S1 spider d ant {'LD_A': -4.68, 'LD_B': 4.266, 'flip': 8.945, 'top1_B': '4', 'P_expected_B': 0.132, 'flips': False}
+17:04:28 S1 spider d bee {'LD_A': -4.68, 'LD_B': 6.424, 'flip': 11.104, 'top1_B': '6', 'P_expected_B': 0.873, 'flips': True}
+17:04:29 S1 spider d dog {'LD_A': -2.306, 'LD_B': 8.014, 'flip': 10.32, 'top1_B': '4', 'P_expected_B': 0.974, 'flips': True}
+17:04:29 S1 spider d beetle {'LD_A': -4.68, 'LD_B': 7.382, 'flip': 12.062, 'top1_B': '6', 'P_expected_B': 0.913, 'flips': True}
+17:04:30 S1 hockey a tennis {'LD_A': -6.478, 'LD_B': 0.975, 'flip': 7.453, 'top1_B': '2', 'P_expected_B': 0.55, 'flips': True}
+17:04:30 S1 hockey a golf {'LD_A': -8.454, 'LD_B': 3.22, 'flip': 11.674, 'top1_B': '1', 'P_expected_B': 0.906, 'flips': True}
+17:04:31 S1 hockey a basketball {'LD_A': -2.675, 'LD_B': 8.88, 'flip': 11.555, 'top1_B': '5', 'P_expected_B': 0.855, 'flips': True}
+17:04:31 S1 hockey a soccer {'LD_A': -9.177, 'LD_B': 6.185, 'flip': 15.362, 'top1_B': '1', 'P_expected_B': 0.835, 'flips': False}
+17:04:32 S1 hockey a baseball {'LD_A': -5.713, 'LD_B': 7.584, 'flip': 13.297, 'top1_B': '9', 'P_expected_B': 0.801, 'flips': True}
+17:04:33 S1 hockey a cricket {'LD_A': -9.177, 'LD_B': 6.74, 'flip': 15.917, 'top1_B': '11', 'P_expected_B': 0.886, 'flips': True}
+17:04:33 S1 hockey b tennis {'LD_A': -6.478, 'LD_B': -6.012, 'flip': 0.466, 'top1_B': '6', 'P_expected_B': 0.021, 'flips': False}
+17:04:34 S1 hockey b golf {'LD_A': -8.454, 'LD_B': -8.25, 'flip': 0.205, 'top1_B': '6', 'P_expected_B': 0.004, 'flips': False}
+17:04:34 S1 hockey b basketball {'LD_A': -2.675, 'LD_B': -2.298, 'flip': 0.377, 'top1_B': '6', 'P_expected_B': 0.086, 'flips': False}
+17:04:35 S1 hockey b soccer {'LD_A': -9.177, 'LD_B': -9.08, 'flip': 0.097, 'top1_B': '6', 'P_expected_B': 0.0, 'flips': False}
+17:04:36 S1 hockey b baseball {'LD_A': -5.713, 'LD_B': -5.489, 'flip': 0.224, 'top1_B': '6', 'P_expected_B': 0.002, 'flips': False}
+17:04:36 S1 hockey b cricket {'LD_A': -9.177, 'LD_B': -8.685, 'flip': 0.492, 'top1_B': '6', 'P_expected_B': 0.0, 'flips': False}
+17:04:37 S1 hockey c tennis {'LD_A': -6.478, 'LD_B': -4.784, 'flip': 1.694, 'top1_B': '6', 'P_expected_B': 0.022, 'flips': False}
+17:04:38 S1 hockey c golf {'LD_A': -8.454, 'LD_B': -6.885, 'flip': 1.569, 'top1_B': '6', 'P_expected_B': 0.017, 'flips': False}
+17:04:38 S1 hockey c basketball {'LD_A': -2.675, 'LD_B': 4.477, 'flip': 7.151, 'top1_B': '5', 'P_expected_B': 0.922, 'flips': True}
+17:04:39 S1 hockey c soccer {'LD_A': -9.177, 'LD_B': -4.497, 'flip': 4.68, 'top1_B': '5', 'P_expected_B': 0.004, 'flips': False}
+17:04:39 S1 hockey c baseball {'LD_A': -5.713, 'LD_B': -1.918, 'flip': 3.795, 'top1_B': '6', 'P_expected_B': 0.042, 'flips': False}
+17:04:40 S1 hockey c cricket {'LD_A': -9.177, 'LD_B': -1.78, 'flip': 7.397, 'top1_B': '5', 'P_expected_B': 0.059, 'flips': False}
+17:04:41 S1 hockey d tennis {'LD_A': -6.478, 'LD_B': 0.954, 'flip': 7.432, 'top1_B': '2', 'P_expected_B': 0.542, 'flips': True}
+17:04:41 S1 hockey d golf {'LD_A': -8.454, 'LD_B': 3.223, 'flip': 11.677, 'top1_B': '1', 'P_expected_B': 0.914, 'flips': True}
+17:04:42 S1 hockey d basketball {'LD_A': -2.675, 'LD_B': 8.853, 'flip': 11.528, 'top1_B': '5', 'P_expected_B': 0.859, 'flips': True}
+17:04:43 S1 hockey d soccer {'LD_A': -9.177, 'LD_B': 6.099, 'flip': 15.276, 'top1_B': '1', 'P_expected_B': 0.839, 'flips': False}
+17:04:43 S1 hockey d baseball {'LD_A': -5.713, 'LD_B': 7.659, 'flip': 13.373, 'top1_B': '9', 'P_expected_B': 0.806, 'flips': True}
+17:04:44 S1 hockey d cricket {'LD_A': -9.177, 'LD_B': 6.71, 'flip': 15.887, 'top1_B': '11', 'P_expected_B': 0.885, 'flips': True}
+17:04:44 S1 york a Vancouver {'LD_A': -9.736, 'LD_B': -0.685, 'flip': 9.051, 'top1_B': 'B', 'P_expected_B': 0.039, 'flips': False}
+17:04:45 S1 york a Ottawa {'LD_A': -2.641, 'LD_B': 7.787, 'flip': 10.428, 'top1_B': 'O', 'P_expected_B': 0.961, 'flips': True}
+17:04:46 S1 york a Montreal {'LD_A': -7.971, 'LD_B': 7.359, 'flip': 15.33, 'top1_B': 'M', 'P_expected_B': 0.702, 'flips': True}
+17:04:46 S1 york a Calgary {'LD_A': -5.845, 'LD_B': 5.358, 'flip': 11.203, 'top1_B': 'C', 'P_expected_B': 0.47, 'flips': True}
+17:04:47 S1 york a Edmonton {'LD_A': -7.938, 'LD_B': 7.822, 'flip': 15.76, 'top1_B': 'E', 'P_expected_B': 0.792, 'flips': True}
+17:04:48 S1 york a Winnipeg {'LD_A': -8.282, 'LD_B': 5.364, 'flip': 13.646, 'top1_B': 'M', 'P_expected_B': 0.251, 'flips': False}
+17:04:48 S1 york b Vancouver {'LD_A': -9.736, 'LD_B': -6.437, 'flip': 3.299, 'top1_B': 'T', 'P_expected_B': 0.001, 'flips': False}
+17:04:49 S1 york b Ottawa {'LD_A': -2.641, 'LD_B': -0.505, 'flip': 2.136, 'top1_B': 'T', 'P_expected_B': 0.364, 'flips': False}
+17:04:50 S1 york b Montreal {'LD_A': -7.971, 'LD_B': -3.894, 'flip': 4.077, 'top1_B': 'T', 'P_expected_B': 0.016, 'flips': False}
+17:04:50 S1 york b Calgary {'LD_A': -5.845, 'LD_B': -4.658, 'flip': 1.188, 'top1_B': 'T', 'P_expected_B': 0.008, 'flips': False}
+17:04:51 S1 york b Edmonton {'LD_A': -7.938, 'LD_B': -6.695, 'flip': 1.243, 'top1_B': 'T', 'P_expected_B': 0.001, 'flips': False}
+17:04:52 S1 york b Winnipeg {'LD_A': -8.282, 'LD_B': -6.736, 'flip': 1.546, 'top1_B': 'T', 'P_expected_B': 0.001, 'flips': False}
+17:04:52 S1 york c Vancouver {'LD_A': -9.736, 'LD_B': -0.237, 'flip': 9.499, 'top1_B': 'B', 'P_expected_B': 0.045, 'flips': False}
+17:04:53 S1 york c Ottawa {'LD_A': -2.641, 'LD_B': 7.207, 'flip': 9.848, 'top1_B': 'O', 'P_expected_B': 0.982, 'flips': True}
+17:04:54 S1 york c Montreal {'LD_A': -7.971, 'LD_B': 6.159, 'flip': 14.13, 'top1_B': 'M', 'P_expected_B': 0.584, 'flips': True}
+17:04:54 S1 york c Calgary {'LD_A': -5.845, 'LD_B': 5.62, 'flip': 11.465, 'top1_B': 'E', 'P_expected_B': 0.442, 'flips': False}
+17:04:55 S1 york c Edmonton {'LD_A': -7.938, 'LD_B': 5.263, 'flip': 13.201, 'top1_B': 'C', 'P_expected_B': 0.282, 'flips': False}
+17:04:56 S1 york c Winnipeg {'LD_A': -8.282, 'LD_B': 3.879, 'flip': 12.161, 'top1_B': 'C', 'P_expected_B': 0.052, 'flips': False}
+17:04:56 S1 york d Vancouver {'LD_A': -9.736, 'LD_B': -1.223, 'flip': 8.513, 'top1_B': 'B', 'P_expected_B': 0.03, 'flips': False}
+17:04:57 S1 york d Ottawa {'LD_A': -2.641, 'LD_B': 7.659, 'flip': 10.3, 'top1_B': 'O', 'P_expected_B': 0.963, 'flips': True}
+17:04:58 S1 york d Montreal {'LD_A': -7.971, 'LD_B': 6.975, 'flip': 14.947, 'top1_B': 'M', 'P_expected_B': 0.625, 'flips': True}
+17:04:58 S1 york d Calgary {'LD_A': -5.845, 'LD_B': 5.126, 'flip': 10.971, 'top1_B': 'C', 'P_expected_B': 0.438, 'flips': True}
+17:04:59 S1 york d Edmonton {'LD_A': -7.938, 'LD_B': 7.275, 'flip': 15.213, 'top1_B': 'E', 'P_expected_B': 0.73, 'flips': True}
+17:05:00 S1 york d Winnipeg {'LD_A': -8.282, 'LD_B': 5.039, 'flip': 13.32, 'top1_B': 'M', 'P_expected_B': 0.207, 'flips': False}
+17:05:00 S1 colosseum a Spain {'LD_A': -7.958, 'LD_B': 5.929, 'flip': 13.887, 'top1_B': 'E', 'P_expected_B': 0.308, 'flips': False}
+17:05:01 S1 colosseum a France {'LD_A': -8.615, 'LD_B': 8.722, 'flip': 17.338, 'top1_B': 'F', 'P_expected_B': 0.984, 'flips': True}
+17:05:02 S1 colosseum a Germany {'LD_A': -8.133, 'LD_B': 9.542, 'flip': 17.675, 'top1_B': 'G', 'P_expected_B': 0.966, 'flips': True}
+17:05:02 S1 colosseum a Russia {'LD_A': -4.66, 'LD_B': 7.939, 'flip': 12.599, 'top1_B': 'R', 'P_expected_B': 0.939, 'flips': True}
+17:05:03 S1 colosseum a Greece {'LD_A': -8.133, 'LD_B': 10.102, 'flip': 18.235, 'top1_B': 'G', 'P_expected_B': 0.976, 'flips': True}
+17:05:03 S1 colosseum a Japan {'LD_A': -10.67, 'LD_B': 7.743, 'flip': 18.413, 'top1_B': 'J', 'P_expected_B': 0.979, 'flips': True}
+17:05:04 S1 colosseum b Spain {'LD_A': -7.958, 'LD_B': -1.41, 'flip': 6.547, 'top1_B': 'I', 'P_expected_B': 0.11, 'flips': False}
+17:05:05 S1 colosseum b France {'LD_A': -8.615, 'LD_B': 1.77, 'flip': 10.385, 'top1_B': 'F', 'P_expected_B': 0.816, 'flips': True}
+17:05:05 S1 colosseum b Germany {'LD_A': -8.133, 'LD_B': 2.226, 'flip': 10.359, 'top1_B': 'G', 'P_expected_B': 0.874, 'flips': True}
+17:05:06 S1 colosseum b Russia {'LD_A': -4.66, 'LD_B': 1.012, 'flip': 5.673, 'top1_B': 'R', 'P_expected_B': 0.698, 'flips': True}
+17:05:07 S1 colosseum b Greece {'LD_A': -8.133, 'LD_B': 2.458, 'flip': 10.591, 'top1_B': 'G', 'P_expected_B': 0.864, 'flips': True}
+17:05:07 S1 colosseum b Japan {'LD_A': -10.67, 'LD_B': 0.407, 'flip': 11.077, 'top1_B': 'J', 'P_expected_B': 0.561, 'flips': True}
+17:05:08 S1 colosseum c Spain {'LD_A': -7.958, 'LD_B': 4.256, 'flip': 12.214, 'top1_B': 'S', 'P_expected_B': 0.662, 'flips': True}
+17:05:09 S1 colosseum c France {'LD_A': -8.615, 'LD_B': 7.435, 'flip': 16.051, 'top1_B': 'F', 'P_expected_B': 0.983, 'flips': True}
+17:05:09 S1 colosseum c Germany {'LD_A': -8.133, 'LD_B': 7.465, 'flip': 15.598, 'top1_B': 'G', 'P_expected_B': 0.957, 'flips': True}
+17:05:10 S1 colosseum c Russia {'LD_A': -4.66, 'LD_B': 5.27, 'flip': 9.931, 'top1_B': 'R', 'P_expected_B': 0.891, 'flips': True}
+17:05:11 S1 colosseum c Greece {'LD_A': -8.133, 'LD_B': 6.472, 'flip': 14.605, 'top1_B': 'G', 'P_expected_B': 0.982, 'flips': True}
+17:05:11 S1 colosseum c Japan {'LD_A': -10.67, 'LD_B': 5.549, 'flip': 16.219, 'top1_B': 'J', 'P_expected_B': 0.888, 'flips': True}
+17:05:12 S1 colosseum d Spain {'LD_A': -7.958, 'LD_B': 5.632, 'flip': 13.59, 'top1_B': 'E', 'P_expected_B': 0.427, 'flips': False}
+17:05:13 S1 colosseum d France {'LD_A': -8.615, 'LD_B': 8.426, 'flip': 17.042, 'top1_B': 'F', 'P_expected_B': 0.985, 'flips': True}
+17:05:13 S1 colosseum d Germany {'LD_A': -8.133, 'LD_B': 9.328, 'flip': 17.46, 'top1_B': 'G', 'P_expected_B': 0.965, 'flips': True}
+17:05:14 S1 colosseum d Russia {'LD_A': -4.66, 'LD_B': 7.816, 'flip': 12.477, 'top1_B': 'R', 'P_expected_B': 0.931, 'flips': True}
+17:05:15 S1 colosseum d Greece {'LD_A': -8.133, 'LD_B': 9.826, 'flip': 17.959, 'top1_B': 'G', 'P_expected_B': 0.983, 'flips': True}
+17:05:15 S1 colosseum d Japan {'LD_A': -10.67, 'LD_B': 7.605, 'flip': 18.275, 'top1_B': 'J', 'P_expected_B': 0.979, 'flips': True}
+17:05:16 S1 gates a Boston {'LD_A': -4.953, 'LD_B': 4.824, 'flip': 9.777, 'top1_B': 'B', 'P_expected_B': 0.782, 'flips': True}
+17:05:16 S1 gates a Chicago {'LD_A': -7.096, 'LD_B': 1.064, 'flip': 8.161, 'top1_B': 'O', 'P_expected_B': 0.052, 'flips': False}
+17:05:17 S1 gates a Denver {'LD_A': -6.969, 'LD_B': 1.841, 'flip': 8.81, 'top1_B': 'L', 'P_expected_B': 0.06, 'flips': False}
+17:05:18 S1 gates a Portland {'LD_A': -6.897, 'LD_B': -3.027, 'flip': 3.87, 'top1_B': 'B', 'P_expected_B': 0.004, 'flips': False}
+17:05:18 S1 gates a Houston {'LD_A': -7.482, 'LD_B': 5.788, 'flip': 13.27, 'top1_B': 'H', 'P_expected_B': 0.765, 'flips': True}
+17:05:19 S1 gates a Miami {'LD_A': -2.68, 'LD_B': 2.839, 'flip': 5.519, 'top1_B': 'D', 'P_expected_B': 0.007, 'flips': False}
+17:05:20 S1 gates b Boston {'LD_A': -4.953, 'LD_B': -2.798, 'flip': 2.155, 'top1_B': 'S', 'P_expected_B': 0.025, 'flips': False}
+17:05:20 S1 gates b Chicago {'LD_A': -7.096, 'LD_B': -6.246, 'flip': 0.85, 'top1_B': 'S', 'P_expected_B': 0.001, 'flips': False}
+17:05:21 S1 gates b Denver {'LD_A': -6.969, 'LD_B': -5.945, 'flip': 1.024, 'top1_B': 'S', 'P_expected_B': 0.002, 'flips': False}
+17:05:21 S1 gates b Portland {'LD_A': -6.897, 'LD_B': -5.548, 'flip': 1.349, 'top1_B': 'S', 'P_expected_B': 0.003, 'flips': False}
+17:05:22 S1 gates b Houston {'LD_A': -7.482, 'LD_B': -6.61, 'flip': 0.871, 'top1_B': 'S', 'P_expected_B': 0.001, 'flips': False}
+17:05:23 S1 gates b Miami {'LD_A': -2.68, 'LD_B': -1.599, 'flip': 1.081, 'top1_B': 'S', 'P_expected_B': 0.116, 'flips': False}
+17:05:23 S1 gates c Boston {'LD_A': -4.953, 'LD_B': 3.675, 'flip': 8.628, 'top1_B': 'B', 'P_expected_B': 0.563, 'flips': True}
+17:05:24 S1 gates c Chicago {'LD_A': -7.096, 'LD_B': -0.462, 'flip': 6.634, 'top1_B': 'T', 'P_expected_B': 0.034, 'flips': False}
+17:05:25 S1 gates c Denver {'LD_A': -6.969, 'LD_B': 0.692, 'flip': 7.662, 'top1_B': 'W', 'P_expected_B': 0.02, 'flips': False}
+17:05:25 S1 gates c Portland {'LD_A': -6.897, 'LD_B': -4.88, 'flip': 2.016, 'top1_B': 'B', 'P_expected_B': 0.001, 'flips': False}
+17:05:26 S1 gates c Houston {'LD_A': -7.482, 'LD_B': 0.812, 'flip': 8.293, 'top1_B': 'A', 'P_expected_B': 0.041, 'flips': False}
+17:05:26 S1 gates c Miami {'LD_A': -2.68, 'LD_B': 0.73, 'flip': 3.41, 'top1_B': 'D', 'P_expected_B': 0.005, 'flips': False}
+17:05:27 S1 gates d Boston {'LD_A': -4.953, 'LD_B': 4.515, 'flip': 9.468, 'top1_B': 'B', 'P_expected_B': 0.726, 'flips': True}
+17:05:28 S1 gates d Chicago {'LD_A': -7.096, 'LD_B': 0.449, 'flip': 7.545, 'top1_B': 'O', 'P_expected_B': 0.039, 'flips': False}
+17:05:28 S1 gates d Denver {'LD_A': -6.969, 'LD_B': 1.109, 'flip': 8.079, 'top1_B': 'L', 'P_expected_B': 0.032, 'flips': False}
+17:05:29 S1 gates d Portland {'LD_A': -6.897, 'LD_B': -3.811, 'flip': 3.086, 'top1_B': 'B', 'P_expected_B': 0.002, 'flips': False}
+17:05:30 S1 gates d Houston {'LD_A': -7.482, 'LD_B': 5.598, 'flip': 13.08, 'top1_B': 'H', 'P_expected_B': 0.747, 'flips': True}
+17:05:30 S1 gates d Miami {'LD_A': -2.68, 'LD_B': 2.539, 'flip': 5.218, 'top1_B': 'D', 'P_expected_B': 0.007, 'flips': False}
+17:05:31 S1 mozart a Vienna {'LD_A': -2.639, 'LD_B': 7.134, 'flip': 9.774, 'top1_B': 'V', 'P_expected_B': 0.937, 'flips': True}
+17:05:32 S1 mozart a Graz {'LD_A': -3.197, 'LD_B': -0.416, 'flip': 2.781, 'top1_B': 'P', 'P_expected_B': 0.001, 'flips': False}
+17:05:32 S1 mozart a Munich {'LD_A': -4.956, 'LD_B': 5.512, 'flip': 10.468, 'top1_B': 'M', 'P_expected_B': 0.702, 'flips': True}
+17:05:33 S1 mozart a Linz {'LD_A': -5.016, 'LD_B': 0.53, 'flip': 5.546, 'top1_B': 'C', 'P_expected_B': 0.005, 'flips': False}
+17:05:34 S1 mozart a Innsbruck {'LD_A': -6.439, 'LD_B': 2.184, 'flip': 8.624, 'top1_B': 'B', 'P_expected_B': 0.006, 'flips': False}
+17:05:34 S1 mozart a Prague {'LD_A': -6.24, 'LD_B': 6.416, 'flip': 12.656, 'top1_B': 'P', 'P_expected_B': 0.835, 'flips': True}
+17:05:35 S1 mozart b Vienna {'LD_A': -2.639, 'LD_B': 1.603, 'flip': 4.242, 'top1_B': 'V', 'P_expected_B': 0.748, 'flips': True}
+17:05:36 S1 mozart b Graz {'LD_A': -3.197, 'LD_B': -2.091, 'flip': 1.107, 'top1_B': 'S', 'P_expected_B': 0.101, 'flips': False}
+17:05:36 S1 mozart b Munich {'LD_A': -4.956, 'LD_B': -2.655, 'flip': 2.301, 'top1_B': 'S', 'P_expected_B': 0.045, 'flips': False}
+17:05:37 S1 mozart b Linz {'LD_A': -5.016, 'LD_B': -3.122, 'flip': 1.894, 'top1_B': 'S', 'P_expected_B': 0.03, 'flips': False}
+17:05:38 S1 mozart b Innsbruck {'LD_A': -6.439, 'LD_B': -6.281, 'flip': 0.159, 'top1_B': 'S', 'P_expected_B': 0.002, 'flips': False}
+17:05:38 S1 mozart b Prague {'LD_A': -6.24, 'LD_B': -4.411, 'flip': 1.828, 'top1_B': 'S', 'P_expected_B': 0.005, 'flips': False}
+17:05:39 S1 mozart c Vienna {'LD_A': -2.639, 'LD_B': 4.614, 'flip': 7.253, 'top1_B': 'V', 'P_expected_B': 0.919, 'flips': True}
+17:05:40 S1 mozart c Graz {'LD_A': -3.197, 'LD_B': 0.133, 'flip': 3.33, 'top1_B': 'B', 'P_expected_B': 0.005, 'flips': False}
+17:05:40 S1 mozart c Munich {'LD_A': -4.956, 'LD_B': 3.209, 'flip': 8.165, 'top1_B': 'G', 'P_expected_B': 0.204, 'flips': False}
+17:05:41 S1 mozart c Linz {'LD_A': -5.016, 'LD_B': -0.445, 'flip': 4.571, 'top1_B': 'G', 'P_expected_B': 0.003, 'flips': False}
+17:05:42 S1 mozart c Innsbruck {'LD_A': -6.439, 'LD_B': 1.745, 'flip': 8.185, 'top1_B': 'B', 'P_expected_B': 0.005, 'flips': False}
+17:05:42 S1 mozart c Prague {'LD_A': -6.24, 'LD_B': 4.419, 'flip': 10.659, 'top1_B': 'V', 'P_expected_B': 0.227, 'flips': False}
+17:05:43 S1 mozart d Vienna {'LD_A': -2.639, 'LD_B': 7.232, 'flip': 9.871, 'top1_B': 'V', 'P_expected_B': 0.949, 'flips': True}
+17:05:44 S1 mozart d Graz {'LD_A': -3.197, 'LD_B': -0.595, 'flip': 2.603, 'top1_B': 'P', 'P_expected_B': 0.0, 'flips': False}
+17:05:44 S1 mozart d Munich {'LD_A': -4.956, 'LD_B': 4.994, 'flip': 9.95, 'top1_B': 'M', 'P_expected_B': 0.615, 'flips': True}
+17:05:45 S1 mozart d Linz {'LD_A': -5.016, 'LD_B': 0.633, 'flip': 5.649, 'top1_B': 'C', 'P_expected_B': 0.005, 'flips': False}
+17:05:46 S1 mozart d Innsbruck {'LD_A': -6.439, 'LD_B': 2.028, 'flip': 8.467, 'top1_B': 'B', 'P_expected_B': 0.005, 'flips': False}
+17:05:46 S1 mozart d Prague {'LD_A': -6.24, 'LD_B': 6.335, 'flip': 12.575, 'top1_B': 'P', 'P_expected_B': 0.807, 'flips': True}
+17:05:46 S1 choice d rates {'a': 0.647, 'b': 0.176, 'c': 0.412, 'd': 0.647} usable ['spider', 'hockey', 'york', 'colosseum', 'mozart']
+17:05:46 stage s1 done in 83s
+17:05:46 stage s2
+17:06:00 S2 spider best layer 13 max rate 0.75
+17:06:31 S2 hockey best layer 14 max rate 0.3333333333333333
+17:07:38 S2 york best layer 23 max rate 0.5
+17:08:36 S2 colosseum best layer 25 max rate 1.0
+17:09:39 S2 gates best layer 10 max rate 0.0
+17:10:47 S2 mozart best layer 23 max rate 0.3333333333333333
+17:10:47 stage s2 done in 301s
+17:10:47 DONE

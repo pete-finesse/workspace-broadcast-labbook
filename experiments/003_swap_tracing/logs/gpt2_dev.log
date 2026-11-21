@@ -1,0 +1,124 @@
+17:00:06 loading gpt2
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 117/148 [00:00<00:00, 1139.87it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1315.93it/s]
+17:01:10 stage s0
+17:01:11 S0 {'question': 'france', 'tier': 'tier1', 'partner': 'Spain', 'piece': ' Spain', 'expected': ' Madrid', 'P_expected': 0.094, 'P_original_on_hop2': 0.002, 'distance_cos': 0.995, 'kept': True}
+17:01:11 S0 {'question': 'france', 'tier': 'tier1', 'partner': 'England', 'piece': ' England', 'expected': ' London', 'P_expected': 0.247, 'P_original_on_hop2': 0.002, 'distance_cos': 0.994, 'kept': True}
+17:01:11 S0 {'question': 'france', 'tier': 'tier1', 'partner': 'Russia', 'piece': ' Russia', 'expected': ' Moscow', 'P_expected': 0.051, 'P_original_on_hop2': 0.0, 'distance_cos': 0.992, 'kept': True}
+17:01:11 S0 {'question': 'france', 'tier': 'tier1', 'partner': 'Egypt', 'piece': ' Egypt', 'expected': ' Cairo', 'P_expected': 0.028, 'P_original_on_hop2': 0.0, 'distance_cos': 0.991, 'kept': True}
+17:01:11 S0 {'question': 'france', 'tier': 'tier2', 'partner': 'Madrid', 'piece': ' Madrid', 'expected': ' Madrid', 'P_expected': 0.108, 'P_original_on_hop2': 0.003, 'distance_cos': 0.991, 'kept': True}
+17:01:11 S0 {'question': 'france', 'tier': 'tier3', 'partner': 'table', 'piece': ' table', 'expected': ' Paris', 'P_expected': 0.008, 'P_original_on_hop2': 0.008, 'distance_cos': 0.987, 'kept': False}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier1', 'partner': 'Spain', 'piece': ' Spain', 'expected': ' Madrid', 'P_expected': 0.094, 'P_original_on_hop2': 0.0, 'distance_cos': 0.989, 'kept': True}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier1', 'partner': 'England', 'piece': ' England', 'expected': ' London', 'P_expected': 0.247, 'P_original_on_hop2': 0.0, 'distance_cos': 0.987, 'kept': True}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier1', 'partner': 'Russia', 'piece': ' Russia', 'expected': ' Moscow', 'P_expected': 0.051, 'P_original_on_hop2': 0.0, 'distance_cos': 0.989, 'kept': True}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier1', 'partner': 'Egypt', 'piece': ' Egypt', 'expected': ' Cairo', 'P_expected': 0.028, 'P_original_on_hop2': 0.0, 'distance_cos': 0.984, 'kept': True}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier2', 'partner': 'Madrid', 'piece': ' Madrid', 'expected': ' Madrid', 'P_expected': 0.108, 'P_original_on_hop2': 0.0, 'distance_cos': 0.986, 'kept': True}
+17:01:11 S0 {'question': 'japan', 'tier': 'tier3', 'partner': 'table', 'piece': ' table', 'expected': ' Paris', 'P_expected': 0.008, 'P_original_on_hop2': 0.001, 'distance_cos': 0.984, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier1', 'partner': 'Spain', 'piece': ' Spain', 'expected': ' Madrid', 'P_expected': 0.094, 'P_original_on_hop2': 0.005, 'distance_cos': 0.994, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier1', 'partner': 'England', 'piece': ' England', 'expected': ' London', 'P_expected': 0.247, 'P_original_on_hop2': 0.006, 'distance_cos': 0.992, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier1', 'partner': 'Russia', 'piece': ' Russia', 'expected': ' Moscow', 'P_expected': 0.051, 'P_original_on_hop2': 0.0, 'distance_cos': 0.99, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier1', 'partner': 'Egypt', 'piece': ' Egypt', 'expected': ' Cairo', 'P_expected': 0.028, 'P_original_on_hop2': 0.0, 'distance_cos': 0.99, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier2', 'partner': 'Madrid', 'piece': ' Madrid', 'expected': ' Madrid', 'P_expected': 0.108, 'P_original_on_hop2': 0.003, 'distance_cos': 0.991, 'kept': True}
+17:01:11 S0 {'question': 'italy', 'tier': 'tier3', 'partner': 'table', 'piece': ' table', 'expected': ' Paris', 'P_expected': 0.008, 'P_original_on_hop2': 0.008, 'distance_cos': 0.988, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier1', 'partner': 'Spain', 'piece': ' Spain', 'expected': ' Madrid', 'P_expected': 0.094, 'P_original_on_hop2': 0.0, 'distance_cos': 0.993, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier1', 'partner': 'England', 'piece': ' England', 'expected': ' London', 'P_expected': 0.247, 'P_original_on_hop2': 0.001, 'distance_cos': 0.992, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier1', 'partner': 'Russia', 'piece': ' Russia', 'expected': ' Moscow', 'P_expected': 0.051, 'P_original_on_hop2': 0.001, 'distance_cos': 0.992, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier1', 'partner': 'Egypt', 'piece': ' Egypt', 'expected': ' Cairo', 'P_expected': 0.028, 'P_original_on_hop2': 0.0, 'distance_cos': 0.988, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier2', 'partner': 'Madrid', 'piece': ' Madrid', 'expected': ' Madrid', 'P_expected': 0.108, 'P_original_on_hop2': 0.0, 'distance_cos': 0.989, 'kept': True}
+17:01:11 S0 {'question': 'germany', 'tier': 'tier3', 'partner': 'table', 'piece': ' table', 'expected': ' Paris', 'P_expected': 0.008, 'P_original_on_hop2': 0.003, 'distance_cos': 0.986, 'kept': True}
+17:01:11 stage s0 done in 1s
+17:01:11 stage s1
+17:01:11 S1 france a Spain {'LD_A': -5.354, 'LD_B': -7.48, 'flip': -2.126, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france a England {'LD_A': -5.051, 'LD_B': -6.423, 'flip': -1.371, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france a Russia {'LD_A': -8.051, 'LD_B': -11.006, 'flip': -2.955, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france a Egypt {'LD_A': -6.524, 'LD_B': -10.262, 'flip': -3.738, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france b Spain {'LD_A': -5.354, 'LD_B': -5.339, 'flip': 0.014, 'top1_B': ' Paris', 'P_expected_B': 0.001, 'flips': False}
+17:01:11 S1 france b England {'LD_A': -5.051, 'LD_B': -5.043, 'flip': 0.008, 'top1_B': ' Paris', 'P_expected_B': 0.001, 'flips': False}
+17:01:11 S1 france b Russia {'LD_A': -8.051, 'LD_B': -8.037, 'flip': 0.014, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france b Egypt {'LD_A': -6.524, 'LD_B': -6.494, 'flip': 0.03, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france c Spain {'LD_A': -5.354, 'LD_B': -5.34, 'flip': 0.013, 'top1_B': ' Paris', 'P_expected_B': 0.001, 'flips': False}
+17:01:11 S1 france c England {'LD_A': -5.051, 'LD_B': -5.047, 'flip': 0.005, 'top1_B': ' Paris', 'P_expected_B': 0.001, 'flips': False}
+17:01:11 S1 france c Russia {'LD_A': -8.051, 'LD_B': -8.034, 'flip': 0.017, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france c Egypt {'LD_A': -6.524, 'LD_B': -6.507, 'flip': 0.017, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france d Spain {'LD_A': -5.354, 'LD_B': -7.493, 'flip': -2.139, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france d England {'LD_A': -5.051, 'LD_B': -6.431, 'flip': -1.379, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france d Russia {'LD_A': -8.051, 'LD_B': -11.016, 'flip': -2.965, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 france d Egypt {'LD_A': -6.524, 'LD_B': -10.293, 'flip': -3.769, 'top1_B': ' Paris', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 japan a Spain {'LD_A': -9.96, 'LD_B': -12.725, 'flip': -2.765, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 japan a England {'LD_A': -6.398, 'LD_B': -7.938, 'flip': -1.54, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 japan a Russia {'LD_A': -9.566, 'LD_B': -12.285, 'flip': -2.719, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 japan a Egypt {'LD_A': -11.763, 'LD_B': -15.877, 'flip': -4.115, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:11 S1 japan b Spain {'LD_A': -9.96, 'LD_B': -9.947, 'flip': 0.013, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan b England {'LD_A': -6.398, 'LD_B': -6.385, 'flip': 0.013, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan b Russia {'LD_A': -9.566, 'LD_B': -9.555, 'flip': 0.01, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan b Egypt {'LD_A': -11.763, 'LD_B': -11.738, 'flip': 0.025, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan c Spain {'LD_A': -9.96, 'LD_B': -9.846, 'flip': 0.114, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan c England {'LD_A': -6.398, 'LD_B': -6.306, 'flip': 0.091, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan c Russia {'LD_A': -9.566, 'LD_B': -9.43, 'flip': 0.136, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan c Egypt {'LD_A': -11.763, 'LD_B': -11.62, 'flip': 0.143, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan d Spain {'LD_A': -9.96, 'LD_B': -12.736, 'flip': -2.775, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan d England {'LD_A': -6.398, 'LD_B': -7.949, 'flip': -1.552, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan d Russia {'LD_A': -9.566, 'LD_B': -12.294, 'flip': -2.728, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 japan d Egypt {'LD_A': -11.763, 'LD_B': -15.902, 'flip': -4.14, 'top1_B': ' Tokyo', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy a Spain {'LD_A': -6.125, 'LD_B': -7.73, 'flip': -1.604, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy a England {'LD_A': -5.984, 'LD_B': -6.968, 'flip': -0.984, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy a Russia {'LD_A': -8.681, 'LD_B': -11.148, 'flip': -2.467, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy a Egypt {'LD_A': -7.611, 'LD_B': -10.344, 'flip': -2.733, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy b Spain {'LD_A': -6.125, 'LD_B': -6.109, 'flip': 0.016, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy b England {'LD_A': -5.984, 'LD_B': -5.973, 'flip': 0.011, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy b Russia {'LD_A': -8.681, 'LD_B': -8.653, 'flip': 0.028, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy b Egypt {'LD_A': -7.611, 'LD_B': -7.577, 'flip': 0.034, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy c Spain {'LD_A': -6.125, 'LD_B': -6.102, 'flip': 0.024, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy c England {'LD_A': -5.984, 'LD_B': -5.971, 'flip': 0.013, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy c Russia {'LD_A': -8.681, 'LD_B': -8.643, 'flip': 0.038, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy c Egypt {'LD_A': -7.611, 'LD_B': -7.577, 'flip': 0.033, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy d Spain {'LD_A': -6.125, 'LD_B': -7.746, 'flip': -1.621, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy d England {'LD_A': -5.984, 'LD_B': -6.976, 'flip': -0.992, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy d Russia {'LD_A': -8.681, 'LD_B': -11.172, 'flip': -2.491, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 italy d Egypt {'LD_A': -7.611, 'LD_B': -10.381, 'flip': -2.77, 'top1_B': ' Rome', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany a Spain {'LD_A': -7.806, 'LD_B': -9.883, 'flip': -2.078, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany a England {'LD_A': -5.158, 'LD_B': -6.494, 'flip': -1.336, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany a Russia {'LD_A': -7.856, 'LD_B': -10.121, 'flip': -2.265, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany a Egypt {'LD_A': -9.798, 'LD_B': -13.291, 'flip': -3.493, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany b Spain {'LD_A': -7.806, 'LD_B': -7.79, 'flip': 0.016, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany b England {'LD_A': -5.158, 'LD_B': -5.15, 'flip': 0.008, 'top1_B': ' Berlin', 'P_expected_B': 0.001, 'flips': False}
+17:01:12 S1 germany b Russia {'LD_A': -7.856, 'LD_B': -7.838, 'flip': 0.018, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany b Egypt {'LD_A': -9.798, 'LD_B': -9.766, 'flip': 0.033, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany c Spain {'LD_A': -7.806, 'LD_B': -7.705, 'flip': 0.1, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany c England {'LD_A': -5.158, 'LD_B': -5.118, 'flip': 0.04, 'top1_B': ' Berlin', 'P_expected_B': 0.001, 'flips': False}
+17:01:12 S1 germany c Russia {'LD_A': -7.856, 'LD_B': -7.75, 'flip': 0.106, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany c Egypt {'LD_A': -9.798, 'LD_B': -9.631, 'flip': 0.167, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany d Spain {'LD_A': -7.806, 'LD_B': -9.899, 'flip': -2.093, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany d England {'LD_A': -5.158, 'LD_B': -6.501, 'flip': -1.343, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany d Russia {'LD_A': -7.856, 'LD_B': -10.141, 'flip': -2.285, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 germany d Egypt {'LD_A': -9.798, 'LD_B': -13.326, 'flip': -3.528, 'top1_B': ' Berlin', 'P_expected_B': 0.0, 'flips': False}
+17:01:12 S1 choice c rates {'a': 0.0, 'b': 0.0, 'c': 0.0, 'd': 0.0} usable ['france', 'japan', 'italy', 'germany']
+17:01:12 stage s1 done in 2s
+17:01:12 stage s2
+17:01:13 S2 france best layer 7 max rate 0.0
+17:01:13 S2 japan best layer 7 max rate 0.0
+17:01:14 S2 italy best layer 7 max rate 0.0
+17:01:14 S2 germany best layer 7 max rate 0.0
+17:01:14 stage s2 done in 2s
+17:01:14 stage s4
+17:01:15 S4 france window Spain F=0.01 traced in 1s
+17:01:15 S4 france window England F=0.00 traced in 1s
+17:01:16 S4 france window Russia F=0.02 traced in 1s
+17:01:16 S4 france window Egypt F=0.02 traced in 2s
+17:01:19 S4 france window {'n_heads': 1, 'n_neurons': 0, 'reached_half': True, 'sufficiency': 0.875, 'necessity': 0.876, 'ctrl_sufficiency_p95': 0.009, 'ctrl_necessity_p95': 0.006, 'ctrl_sufficiency_median': 0.002, 'ctrl_necessity_median': -0.002, 'n_relay': 1, 'n_softmax_heads': 1, 'n_linear_heads': 0, 'n_amplify': 0, 'seconds': 4.86, 'real': True}
+17:01:19 S4 japan window Spain F=0.11 traced in 0s
+17:01:20 S4 japan window England F=0.09 traced in 1s
+17:01:20 S4 japan window Russia F=0.14 traced in 1s
+17:01:21 S4 japan window Egypt F=0.14 traced in 2s
+17:01:24 S4 japan window {'n_heads': 1, 'n_neurons': 0, 'reached_half': True, 'sufficiency': 0.603, 'necessity': 0.605, 'ctrl_sufficiency_p95': 0.027, 'ctrl_necessity_p95': 0.027, 'ctrl_sufficiency_median': 0.003, 'ctrl_necessity_median': 0.003, 'n_relay': 1, 'n_softmax_heads': 1, 'n_linear_heads': 0, 'n_amplify': 0, 'seconds': 4.725, 'real': True}
+17:01:24 S4 italy window Spain F=0.02 traced in 0s
+17:01:25 S4 italy window England F=0.01 traced in 1s
+17:01:25 S4 italy window Russia F=0.04 traced in 1s
+17:01:26 S4 italy window Egypt F=0.03 traced in 2s
+17:01:28 S4 italy window {'n_heads': 1, 'n_neurons': 0, 'reached_half': True, 'sufficiency': 0.702, 'necessity': 0.706, 'ctrl_sufficiency_p95': 0.012, 'ctrl_necessity_p95': 0.014, 'ctrl_sufficiency_median': -0.001, 'ctrl_necessity_median': 0.001, 'n_relay': 1, 'n_softmax_heads': 1, 'n_linear_heads': 0, 'n_amplify': 0, 'seconds': 4.757, 'real': True}
+17:01:29 S4 germany window Spain F=0.10 traced in 0s
+17:01:29 S4 germany window England F=0.04 traced in 1s
+17:01:30 S4 germany window Russia F=0.11 traced in 1s
+17:01:30 S4 germany window Egypt F=0.17 traced in 2s
+17:01:33 S4 germany window {'n_heads': 1, 'n_neurons': 0, 'reached_half': True, 'sufficiency': 0.654, 'necessity': 0.672, 'ctrl_sufficiency_p95': 0.007, 'ctrl_necessity_p95': 0.008, 'ctrl_sufficiency_median': -0.0, 'ctrl_necessity_median': 0.0, 'n_relay': 1, 'n_softmax_heads': 1, 'n_linear_heads': 0, 'n_amplify': 0, 'seconds': 4.766, 'real': True}
+17:01:33 stage s4 done in 19s
+17:01:33 DONE
