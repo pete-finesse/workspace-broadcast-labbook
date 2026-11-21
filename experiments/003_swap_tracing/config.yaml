@@ -141,7 +141,7 @@ s4:
   real: "mean sufficiency and mean necessity both above the controls' 95th percentile"
   relay: "softmax head: over half its delta (projected on delta) comes from source positions in the swapped set (attention weight x value per source position, gates included)"
   amplify: "neuron: its delta write has a positive projection on (b - a) at its layer"
-  batch: 256                   # rows per patching pass (speed only; raised from 64 during S4, before hockey)
+  batch: 128                   # rows per patching pass (speed only; raised from 64 during S4, before hockey)
 
 s5:
   patch: "the carrier set's (kind, layer, index) at the last position, run C -> run A; share = (LD - LD_A) / (LD_C - LD_A)"
