@@ -1,0 +1,27 @@
+{
+ "spider": {
+  "n_pairs": 4,
+  "n_beat": 4,
+  "reads_like_real": true
+ },
+ "hockey": {
+  "n_pairs": 6,
+  "n_beat": 6,
+  "reads_like_real": true
+ },
+ "york": {
+  "n_pairs": 5,
+  "n_beat": 5,
+  "reads_like_real": true
+ },
+ "colosseum": {
+  "n_pairs": 6,
+  "n_beat": 6,
+  "reads_like_real": true
+ },
+ "mozart": {
+  "n_pairs": 2,
+  "n_beat": 2,
+  "reads_like_real": true
+ }
+}

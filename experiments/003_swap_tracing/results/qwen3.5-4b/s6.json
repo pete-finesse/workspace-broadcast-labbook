@@ -1,0 +1,12 @@
+{
+ "usable": [
+  "spider",
+  "hockey",
+  "york",
+  "colosseum",
+  "mozart"
+ ],
+ "shared_min": 2,
+ "n_passing": 2,
+ "shared_mechanism": false
+}

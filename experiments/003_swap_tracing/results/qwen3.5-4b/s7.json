@@ -1,0 +1,67 @@
+{
+ "spider": {
+  "mean_carrier_sufficiency": {
+   "tier1": 0.8490853369792077,
+   "tier2": 0.5655651072410152,
+   "tier3": 0.731411291843883
+  },
+  "n_flipping": {
+   "tier1": 3,
+   "tier2": 6,
+   "tier3": 6
+  },
+  "label": "general"
+ },
+ "hockey": {
+  "mean_carrier_sufficiency": {
+   "tier1": 0.6954472889762124,
+   "tier2": 0.6475474715978676,
+   "tier3": null
+  },
+  "n_flipping": {
+   "tier1": 5,
+   "tier2": 2,
+   "tier3": 0
+  },
+  "label": "graded"
+ },
+ "york": {
+  "mean_carrier_sufficiency": {
+   "tier1": 0.5422302232967225,
+   "tier2": 0.4280263180292357,
+   "tier3": null
+  },
+  "n_flipping": {
+   "tier1": 4,
+   "tier2": 3,
+   "tier3": 0
+  },
+  "label": "local"
+ },
+ "colosseum": {
+  "mean_carrier_sufficiency": {
+   "tier1": 0.7724425364842467,
+   "tier2": 0.2747655475169399,
+   "tier3": null
+  },
+  "n_flipping": {
+   "tier1": 5,
+   "tier2": 6,
+   "tier3": 0
+  },
+  "label": "local"
+ },
+ "mozart": {
+  "mean_carrier_sufficiency": {
+   "tier1": 0.7158449273376518,
+   "tier2": 0.6546979032403242,
+   "tier3": 0.6119937246071333
+  },
+  "n_flipping": {
+   "tier1": 3,
+   "tier2": 2,
+   "tier3": 1
+  },
+  "label": "general"
+ }
+}
