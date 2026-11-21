@@ -1,0 +1,49 @@
+{
+ "A1": {
+  "replicates": false,
+  "J_band_peak": 1.9257763028144836,
+  "peak_layer": 29,
+  "mlp_rows_band_max": 1.9330291152000427
+ },
+ "A2_by_pool": {
+  "full": {
+   "replicates": false,
+   "checks": {
+    "J_rot": {
+     "gain": true,
+     "lp": true
+    },
+    "mlp_rows": {
+     "gain": false,
+     "lp": true
+    },
+    "random": {
+     "gain": true,
+     "lp": true
+    }
+   }
+  },
+  "linear": {
+   "replicates": false,
+   "checks": {
+    "J_rot": {
+     "gain": true,
+     "lp": true
+    },
+    "mlp_rows": {
+     "gain": false,
+     "lp": false
+    },
+    "random": {
+     "gain": true,
+     "lp": true
+    }
+   }
+  }
+ },
+ "A2": {
+  "replicates": false,
+  "pool": "full"
+ },
+ "stop": true
+}

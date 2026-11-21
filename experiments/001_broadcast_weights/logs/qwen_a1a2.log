@@ -1,0 +1,196 @@
+02:32:25 loading qwen3.5-4b
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/426 [00:00<00:14, 29.54it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:04, 95.23it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:04, 77.62it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:05, 67.86it/s]Loading weights:  17%|█▋        | 73/426 [00:00<00:04, 78.85it/s]Loading weights:  19%|█▉        | 82/426 [00:01<00:06, 56.41it/s]Loading weights:  22%|██▏       | 93/426 [00:01<00:05, 66.18it/s]Loading weights:  24%|██▍       | 102/426 [00:01<00:04, 70.04it/s]Loading weights:  26%|██▌       | 111/426 [00:01<00:04, 73.97it/s]Loading weights:  28%|██▊       | 120/426 [00:01<00:06, 45.55it/s]Loading weights:  31%|███       | 132/426 [00:02<00:05, 56.75it/s]Loading weights:  34%|███▍      | 145/426 [00:02<00:05, 52.01it/s]Loading weights:  36%|███▌      | 152/426 [00:02<00:05, 46.72it/s]Loading weights:  37%|███▋      | 158/426 [00:02<00:06, 41.95it/s]Loading weights:  38%|███▊      | 163/426 [00:02<00:07, 37.12it/s]Loading weights:  39%|███▉      | 168/426 [00:03<00:06, 39.25it/s]Loading weights:  41%|████      | 173/426 [00:03<00:06, 41.05it/s]Loading weights:  42%|████▏     | 181/426 [00:03<00:06, 35.24it/s]Loading weights:  44%|████▎     | 186/426 [00:03<00:07, 31.11it/s]Loading weights:  46%|████▌     | 195/426 [00:03<00:06, 35.97it/s]Loading weights:  47%|████▋     | 199/426 [00:04<00:07, 30.73it/s]Loading weights:  48%|████▊     | 205/426 [00:04<00:08, 27.04it/s]Loading weights:  51%|█████▏    | 219/426 [00:04<00:04, 44.36it/s]Loading weights:  53%|█████▎    | 225/426 [00:04<00:06, 30.73it/s]Loading weights:  55%|█████▍    | 234/426 [00:05<00:06, 27.44it/s]Loading weights:  56%|█████▌    | 239/426 [00:05<00:06, 30.12it/s]Loading weights:  58%|█████▊    | 248/426 [00:05<00:04, 38.60it/s]Loading weights:  60%|█████▉    | 254/426 [00:05<00:05, 31.43it/s]Loading weights:  61%|██████    | 259/426 [00:05<00:05, 30.38it/s]Loading weights:  64%|██████▍   | 273/426 [00:06<00:03, 41.51it/s]Loading weights:  65%|██████▌   | 278/426 [00:06<00:04, 36.73it/s]Loading weights:  67%|██████▋   | 285/426 [00:06<00:03, 42.41it/s]Loading weights:  68%|██████▊   | 291/426 [00:06<00:02, 45.37it/s]Loading weights:  70%|██████▉   | 297/426 [00:06<00:03, 40.51it/s]Loading weights:  71%|███████▏  | 304/426 [00:06<00:02, 46.42it/s]Loading weights:  73%|███████▎  | 310/426 [00:07<00:02, 39.71it/s]Loading weights:  74%|███████▍  | 317/426 [00:07<00:02, 45.79it/s]Loading weights:  76%|███████▌  | 323/426 [00:07<00:03, 34.03it/s]Loading weights:  77%|███████▋  | 330/426 [00:07<00:02, 40.46it/s]Loading weights:  80%|████████  | 341/426 [00:07<00:01, 45.95it/s]Loading weights:  81%|████████▏ | 347/426 [00:07<00:01, 48.61it/s]Loading weights:  83%|████████▎ | 355/426 [00:07<00:01, 55.07it/s]Loading weights:  85%|████████▍ | 362/426 [00:08<00:01, 47.54it/s]Loading weights:  86%|████████▋ | 368/426 [00:08<00:01, 49.79it/s]Loading weights:  89%|████████▉ | 379/426 [00:08<00:00, 52.57it/s]Loading weights:  90%|█████████ | 385/426 [00:08<00:00, 44.27it/s]Loading weights:  92%|█████████▏| 390/426 [00:08<00:00, 45.02it/s]Loading weights:  94%|█████████▍| 400/426 [00:08<00:00, 57.22it/s]Loading weights:  97%|█████████▋| 412/426 [00:09<00:00, 49.38it/s]Loading weights:  98%|█████████▊| 418/426 [00:09<00:00, 50.81it/s]Loading weights: 100%|██████████| 426/426 [00:09<00:00, 45.91it/s]
+02:33:52 stage a1
+02:33:52 A1 0 {'J': 0.95, 'mlp_rows': 1.06, 'random': 1.0}
+02:33:52 A1 1 {'J': 0.86, 'mlp_rows': 1.2, 'random': 1.0}
+02:33:52 A1 2 {'J': 0.76, 'mlp_rows': 1.2, 'random': 1.0}
+02:33:52 A1 3 {'J': 0.55, 'mlp_rows': 1.22, 'random': 1.0}
+02:33:52 A1 4 {'J': 0.6, 'mlp_rows': 1.33, 'random': 1.0}
+02:33:52 A1 5 {'J': 0.88, 'mlp_rows': 1.47, 'random': 1.0}
+02:33:52 A1 6 {'J': 0.38, 'mlp_rows': 1.47, 'random': 1.0}
+02:33:52 A1 7 {'J': 0.4, 'mlp_rows': 1.58, 'random': 1.0}
+02:33:52 A1 8 {'J': 0.47, 'mlp_rows': 1.55, 'random': 1.0}
+02:33:52 A1 9 {'J': 0.65, 'mlp_rows': 1.63, 'random': 1.0}
+02:33:52 A1 10 {'J': 0.61, 'mlp_rows': 1.55, 'random': 1.0}
+02:33:52 A1 11 {'J': 0.55, 'mlp_rows': 1.62, 'random': 1.0}
+02:33:52 A1 12 {'J': 0.59, 'mlp_rows': 1.7, 'random': 1.0}
+02:33:52 A1 13 {'J': 0.62, 'mlp_rows': 1.88, 'random': 1.0}
+02:33:52 A1 14 {'J': 0.73, 'mlp_rows': 1.71, 'random': 1.0}
+02:33:52 A1 15 {'J': 0.79, 'mlp_rows': 1.93, 'random': 1.0}
+02:33:52 A1 16 {'J': 0.97, 'mlp_rows': 1.86, 'random': 1.0}
+02:33:52 A1 17 {'J': 1.11, 'mlp_rows': 1.66, 'random': 1.0}
+02:33:52 A1 18 {'J': 1.25, 'mlp_rows': 1.36, 'random': 1.0}
+02:33:52 A1 19 {'J': 0.98, 'mlp_rows': 1.37, 'random': 1.0}
+02:33:53 A1 20 {'J': 0.93, 'mlp_rows': 1.31, 'random': 1.0}
+02:33:53 A1 21 {'J': 0.93, 'mlp_rows': 1.35, 'random': 1.0}
+02:33:53 A1 22 {'J': 1.08, 'mlp_rows': 1.3, 'random': 1.0}
+02:33:53 A1 23 {'J': 1.0, 'mlp_rows': 1.25, 'random': 1.0}
+02:33:53 A1 24 {'J': 1.05, 'mlp_rows': 1.24, 'random': 1.0}
+02:33:53 A1 25 {'J': 1.11, 'mlp_rows': 1.28, 'random': 1.0}
+02:33:53 A1 26 {'J': 1.16, 'mlp_rows': 1.21, 'random': 1.0}
+02:33:53 A1 27 {'J': 1.45, 'mlp_rows': 1.18, 'random': 1.01}
+02:33:53 A1 28 {'J': 1.6, 'mlp_rows': 1.14, 'random': 1.0}
+02:33:53 A1 29 {'J': 1.93, 'mlp_rows': 1.22, 'random': 1.01}
+02:33:53 stage a2
+02:33:53 A2 1 linear {'J': 0.97, 'J_rot': 1.01, 'mlp_rows': 1.03, 'random': 1.0}
+02:33:53 A2 2 linear {'J': 0.89, 'J_rot': 0.99, 'mlp_rows': 1.02, 'random': 1.0}
+02:33:53 A2 3 full {'J': 0.93, 'J_rot': 1.0, 'mlp_rows': 1.12, 'random': 1.0}
+02:33:53 A2 4 linear {'J': 0.73, 'J_rot': 1.0, 'mlp_rows': 1.02, 'random': 1.0}
+02:33:54 A2 5 linear {'J': 0.74, 'J_rot': 1.0, 'mlp_rows': 1.02, 'random': 1.0}
+02:33:54 A2 6 linear {'J': 0.61, 'J_rot': 1.0, 'mlp_rows': 1.05, 'random': 1.0}
+02:33:54 A2 7 full {'J': 0.82, 'J_rot': 1.0, 'mlp_rows': 1.09, 'random': 1.0}
+02:33:54 A2 8 linear {'J': 0.67, 'J_rot': 1.0, 'mlp_rows': 1.06, 'random': 1.0}
+02:33:54 A2 9 linear {'J': 0.65, 'J_rot': 1.0, 'mlp_rows': 1.08, 'random': 1.0}
+02:33:54 A2 10 linear {'J': 0.7, 'J_rot': 1.0, 'mlp_rows': 1.09, 'random': 1.0}
+02:33:55 A2 11 full {'J': 0.83, 'J_rot': 1.01, 'mlp_rows': 1.2, 'random': 1.0}
+02:33:55 A2 12 linear {'J': 0.71, 'J_rot': 1.0, 'mlp_rows': 1.13, 'random': 1.0}
+02:33:55 A2 13 linear {'J': 0.7, 'J_rot': 1.0, 'mlp_rows': 1.13, 'random': 1.0}
+02:33:55 A2 14 linear {'J': 0.75, 'J_rot': 1.0, 'mlp_rows': 1.15, 'random': 1.0}
+02:33:55 A2 15 full {'J': 0.77, 'J_rot': 1.0, 'mlp_rows': 1.13, 'random': 1.0}
+02:33:55 A2 16 linear {'J': 0.82, 'J_rot': 1.0, 'mlp_rows': 1.15, 'random': 1.0}
+02:33:56 A2 17 linear {'J': 0.87, 'J_rot': 1.0, 'mlp_rows': 1.0, 'random': 1.0}
+02:33:56 A2 18 linear {'J': 0.93, 'J_rot': 1.0, 'mlp_rows': 0.99, 'random': 1.0}
+02:33:56 A2 19 full {'J': 1.09, 'J_rot': 0.99, 'mlp_rows': 0.78, 'random': 1.0}
+02:33:56 A2 20 linear {'J': 1.0, 'J_rot': 1.0, 'mlp_rows': 0.97, 'random': 1.0}
+02:33:56 A2 21 linear {'J': 1.0, 'J_rot': 1.0, 'mlp_rows': 1.0, 'random': 1.0}
+02:33:56 A2 22 linear {'J': 0.98, 'J_rot': 1.0, 'mlp_rows': 1.0, 'random': 1.0}
+02:33:56 A2 23 full {'J': 1.02, 'J_rot': 1.0, 'mlp_rows': 0.83, 'random': 1.0}
+02:33:57 A2 24 linear {'J': 1.04, 'J_rot': 1.0, 'mlp_rows': 1.01, 'random': 1.0}
+02:33:57 A2 25 linear {'J': 1.02, 'J_rot': 1.0, 'mlp_rows': 1.02, 'random': 1.0}
+02:33:57 A2 26 linear {'J': 1.01, 'J_rot': 1.0, 'mlp_rows': 1.02, 'random': 1.0}
+02:33:57 A2 27 full {'J': 0.83, 'J_rot': 1.0, 'mlp_rows': 0.62, 'random': 1.0}
+02:33:57 A2 28 linear {'J': 1.0, 'J_rot': 1.0, 'mlp_rows': 0.99, 'random': 1.0}
+02:33:57 A2 29 linear {'J': 1.0, 'J_rot': 1.0, 'mlp_rows': 1.0, 'random': 1.0}
+02:33:58 A2 30 linear {'J': 1.02, 'J_rot': 1.0, 'mlp_rows': 0.98, 'random': 1.0}
+02:33:58 A2 31 full {'J': 1.04, 'J_rot': 1.0, 'mlp_rows': 0.89, 'random': 1.0}
+02:33:58 stage summary
+# Part A on qwen3.5-4b
+
+Band (workspace layers): 12–29.
+
+## Architecture
+
+```
+{
+ "num_hidden_layers": 32,
+ "hidden_size": 2560,
+ "intermediate_size": 9216,
+ "num_attention_heads": 16,
+ "num_key_value_heads": 4,
+ "head_dim": 256,
+ "linear_num_value_heads": 32,
+ "linear_num_key_heads": 16,
+ "linear_key_head_dim": 128,
+ "linear_value_head_dim": 128,
+ "attn_output_gate": true,
+ "tie_word_embeddings": true,
+ "hidden_act": "silu",
+ "family": "qwen3_5",
+ "full_attention_layers": [
+  3,
+  7,
+  11,
+  15,
+  19,
+  23,
+  27,
+  31
+ ],
+ "linear_attention_layers": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  8,
+  9,
+  10,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  24,
+  25,
+  26,
+  28,
+  29,
+  30
+ ],
+ "mlp_class": "Qwen3_5MLP",
+ "mlp_dense": true,
+ "block_children": {
+  "0": {
+   "linear_attn": "Qwen3_5GatedDeltaNet",
+   "mlp": "Qwen3_5MLP",
+   "input_layernorm": "Qwen3_5RMSNorm",
+   "post_attention_layernorm": "Qwen3_5RMSNorm"
+  },
+  "3": {
+   "self_attn": "Qwen3_5Attention",
+   "mlp": "Qwen3_5MLP",
+   "input_layernorm": "Qwen3_5RMSNorm",
+   "post_attention_layernorm": "Qwen3_5RMSNorm"
+  }
+ },
+ "lens_layers": [
+  0,
+  30
+ ]
+}
+```
+
+## A1 · MLP gain, weights only
+
+Median gain (random = 1). Source layer l, MLP of layer l+1.
+
+| layer | in band | J | MLP rows | random |
+|---|---|---|---|---|
+| 0 |  | 0.95 | 1.06 | 1.00 |
+| 2 |  | 0.76 | 1.20 | 1.00 |
+| 4 |  | 0.60 | 1.33 | 1.00 |
+| 6 |  | 0.38 | 1.47 | 1.00 |
+| 8 |  | 0.47 | 1.55 | 1.00 |
+| 10 |  | 0.61 | 1.55 | 1.00 |
+| 12 | yes | 0.59 | 1.70 | 1.00 |
+| 14 | yes | 0.73 | 1.71 | 1.00 |
+| 16 | yes | 0.97 | 1.86 | 1.00 |
+| 18 | yes | 1.25 | 1.36 | 1.00 |
+| 20 | yes | 0.93 | 1.31 | 1.00 |
+| 22 | yes | 1.08 | 1.30 | 1.00 |
+| 24 | yes | 1.05 | 1.24 | 1.00 |
+| 26 | yes | 1.16 | 1.21 | 1.00 |
+| 28 | yes | 1.60 | 1.14 | 1.00 |
+| 29 | yes | 1.93 | 1.22 | 1.01 |
+
+**A1 rule:** J band peak 1.93 at L29 (needs ≥ 3); MLP-row gain max in band 1.93 (needs ≤ 1.5) → **does not replicate**.
+
+## A2 · Broadcast heads
+
+Per pool and population: its broadcast heads (best ceil(5%) by worse rank, ≥ 4), median [IQR] of their gain and label preservation on that population.
+
+| pool | population | pool size | heads | gain | label preservation |
+|---|---|---|---|---|---|
+| full | J | 64 | L19H0 L23H9 L19H12 L19H13 | 1.07 [1.05, 1.19] | 0.472 [0.420, 0.546] |
+| full | J_rot | 64 | L27H9 L23H12 L27H13 L27H1 | 1.01 [1.01, 1.01] | 0.000 [0.000, 0.000] |
+| full | mlp_rows | 64 | L15H6 L15H4 L15H10 L15H15 | 1.17 [1.12, 1.19] | 0.129 [0.093, 0.172] |
+| full | random | 64 | L27H9 L19H14 L27H6 L23H0 | 1.00 [1.00, 1.00] | 0.004 [0.002, 0.006] |
+| linear (approximate) | J | 448 | L16H12 L16H10 L20H3 L18H9 L20H5 L28H29 L20H29 L20H6 L28H20 L28H13 L24H25 L25H9 L22H2 L18H20 L16H14 L28H12 L29H23 L20H2 L24H4 L25H16 L17H6 L24H20 L20H7 | 1.12 [1.10, 1.17] | 0.018 [0.013, 0.023] |
+| linear (approximate) | J_rot | 448 | L16H22 L16H21 L14H25 L18H14 L18H5 L14H30 L13H8 L16H12 L18H24 L12H18 L13H31 L28H15 L22H18 L29H22 L24H4 L21H6 L16H18 L26H12 L21H17 L24H17 L26H15 L25H12 L29H23 | 1.01 [1.01, 1.02] | 0.001 [0.001, 0.002] |
+| linear (approximate) | mlp_rows | 448 | L16H22 L17H30 L18H31 L13H6 L18H27 L12H19 L14H22 L14H0 L18H2 L16H29 L14H5 L14H9 L12H18 L17H13 L16H23 L14H1 L13H30 L14H13 L16H16 L14H7 L14H31 L13H2 L17H17 | 1.19 [1.18, 1.23] | 0.017 [0.015, 0.021] |
+| linear (approximate) | random | 448 | L12H28 L12H13 L26H11 L12H14 L22H19 L13H9 L13H22 L17H0 L22H30 L16H10 L12H18 L12H9 L21H5 L28H31 L25H31 L25H12 L18H15 L25H24 L12H7 L24H30 L16H6 L21H12 L17H19 | 1.00 [1.00, 1.00] | 0.001 [0.001, 0.002] |
+
+A2 rule on the full pool: vs J_rot: gain above, LP above; vs mlp_rows: gain not above, LP above; vs random: gain above, LP above → **does not replicate**.
+
+A2 rule on the linear pool: vs J_rot: gain above, LP above; vs mlp_rows: gain not above, LP not above; vs random: gain above, LP above → **does not replicate**.
+
+**A2 verdict (judged on the full pool): does not replicate.**
+
+**Stop point (A1 and A2 both fail): yes.**
+
+02:33:58 DONE
