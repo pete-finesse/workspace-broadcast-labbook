@@ -65,3 +65,7 @@ posthoc:                       # added AFTER seeing A1/A2; does not change any v
     token_filter: "decoded token matches ' [A-Za-z]{3,}' (an English-like whole word with a leading space)"
     seed_offset: 40
     stages: [a1, a2, summary]
+  diagnostic:                  # posthoc_diag.py, added after A1 failed; describes, does not re-judge
+    why: "is the low weights-only J gain about the population (anisotropy, shared mean direction, pre-norm gain) rather than broadcast?"
+    layers: "every 2nd source layer"
+    device: cpu
