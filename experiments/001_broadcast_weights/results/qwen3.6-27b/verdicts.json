@@ -1,0 +1,61 @@
+{
+ "A1": {
+  "replicates": false,
+  "J_band_peak": 1.5082007050514221,
+  "peak_layer": 32,
+  "mlp_rows_band_max": 2.2343344688415527
+ },
+ "A1c": {
+  "J_band_peak": 1.0193437933921814,
+  "peak_layer": 54,
+  "mlp_rows_band_max": 1.26718407869339
+ },
+ "A2_by_pool": {
+  "full": {
+   "replicates": false,
+   "checks": {
+    "J_rot": {
+     "gain": true,
+     "lp": true
+    },
+    "mlp_rows": {
+     "gain": false,
+     "lp": true
+    },
+    "random": {
+     "gain": true,
+     "lp": true
+    }
+   }
+  },
+  "linear": {
+   "replicates": false,
+   "checks": {
+    "J_rot": {
+     "gain": true,
+     "lp": true
+    },
+    "mlp_rows": {
+     "gain": false,
+     "lp": false
+    },
+    "random": {
+     "gain": true,
+     "lp": true
+    }
+   }
+  }
+ },
+ "A2": {
+  "replicates": false,
+  "pool": "full"
+ },
+ "A3": {
+  "replicates": false,
+  "layers_below_p5": [],
+  "top1_changed_broadcast": 0.05132812261581421,
+  "top1_changed_controls_median": 0.0442968737334013,
+  "min_recall_broadcast": 0.9190599918365479
+ },
+ "stop": true
+}
