@@ -133,3 +133,12 @@ def test_lens_readouts_consistent(arch):
     v = arch.lens_vectors(l, toks)
     assert torch.allclose(v, raw / raw.norm(dim=-1, keepdim=True), atol=1e-5)
     assert torch.allclose(raw @ h[-1], b[-1, toks], rtol=1e-3, atol=1e-2)
+
+
+def test_jvp_norms_fast_path(arch):
+    from wsb.measures import mlp_jvp_norms, mlp_jvp_norms_generic
+    mlp = arch.mlp(5)
+    X = torch.randn(7, arch.d, device=DEV) * 3
+    V = random_unit(9, arch.d, 1, DEV)
+    a, b = mlp_jvp_norms(mlp, X, V, budget=3e5), mlp_jvp_norms_generic(mlp, X, V)
+    assert torch.allclose(a, b, rtol=1e-3, atol=1e-4)

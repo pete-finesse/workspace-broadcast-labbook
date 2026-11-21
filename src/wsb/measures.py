@@ -65,9 +65,59 @@ def mlp_jvp(mlp: MLPParts, X: torch.Tensor, V: torch.Tensor) -> torch.Tensor:
     return dz @ mlp.Wd.T
 
 
+def _rms_eps(norm) -> float | None:
+    for k in ("eps", "variance_epsilon"):
+        if hasattr(norm, k):
+            return float(getattr(norm, k))
+    return None
+
+
+@torch.no_grad()
+def mlp_jvp_norms_rms(mlp: MLPParts, X: torch.Tensor, V: torch.Tensor, budget: float = 2.5e8) -> torch.Tensor:
+    """Same as mlp_jvp_norms for an RMS pre-norm and a SwiGLU MLP, exactly, but cheaper: with
+    n(x) = g * x / r, r = sqrt(mean(x^2) + eps), the tangent is (g / r) * (v - x (x.v) / (d r^2)), so
+    W (g * v) is computed once per direction and only a rank-1 term per position."""
+    from .arch import norm_gain
+    d = X.shape[1]
+    g = norm_gain(mlp.norm)
+    eps = _rms_eps(mlp.norm)
+    X = X.float()
+    r = torch.sqrt(X.pow(2).mean(-1) + eps)                              # [P]
+    pre = X / r[:, None] * g[None]
+    G = pre @ mlp.Wg.T
+    a, s = _act_and_slope(mlp.act, G)
+    U = pre @ mlp.Wu.T
+    Vg = V.float() * g[None]
+    Ag, Au = Vg @ mlp.Wg.T, Vg @ mlp.Wu.T                                 # [K, n]
+    Xg = X * g[None]
+    Bg, Bu = Xg @ mlp.Wg.T, Xg @ mlp.Wu.T                                 # [P, n]
+    C = X @ V.float().T                                                   # [P, K]  x_p . v_k
+    n = mlp.Wg.shape[0]
+    out = torch.empty(X.shape[0], V.shape[0], device=X.device)
+    kc = min(V.shape[0], max(1, int(budget // n)))
+    pc = max(1, int(budget // (n * kc)))
+    for k0 in range(0, V.shape[0], kc):
+        ks = slice(k0, k0 + kc)
+        for p0 in range(0, X.shape[0], pc):
+            ps = slice(p0, p0 + pc)
+            coef = (C[ps, ks] / (d * r[ps, None] ** 2))[..., None]        # [p, k, 1]
+            dg = (Ag[None, ks] - coef * Bg[ps, None]) / r[ps, None, None]
+            du = (Au[None, ks] - coef * Bu[ps, None]) / r[ps, None, None]
+            dz = (s[ps] * U[ps])[:, None] * dg + a[ps][:, None] * du
+            out[ps, ks] = (dz @ mlp.Wd.T).norm(dim=-1)
+    return out
+
+
 @torch.no_grad()
 def mlp_jvp_norms(mlp: MLPParts, X: torch.Tensor, V: torch.Tensor, budget: float = 2.5e8) -> torch.Tensor:
     """||J_MLP(x_p) v_k|| as [P, K], chunked so the [p, k, n] intermediate stays near `budget` floats."""
+    if mlp.kind == "swiglu" and _rms_eps(mlp.norm) is not None and not isinstance(mlp.norm, torch.nn.LayerNorm):
+        return mlp_jvp_norms_rms(mlp, X, V, budget)
+    return mlp_jvp_norms_generic(mlp, X, V, budget)
+
+
+@torch.no_grad()
+def mlp_jvp_norms_generic(mlp: MLPParts, X: torch.Tensor, V: torch.Tensor, budget: float = 2.5e8) -> torch.Tensor:
     n = mlp.Wg.shape[0]
     out = torch.empty(X.shape[0], V.shape[0], device=X.device)
     kc = min(V.shape[0], max(1, int(budget // n)))

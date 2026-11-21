@@ -1,0 +1,51 @@
+# Part A: the weight measures of broadcast (MLP gain, broadcast heads) on Qwen3.5-4B.
+# Every sample is fixed by prepare.py into samples_<model>.json before any measure runs.
+model: qwen3.5-4b
+dtype: float32
+seed: 20261120
+
+band:                          # workspace layers, the paper's range (L38-92 of 100) mapped by depth; not measured here
+  qwen3.5-4b: [12, 29]
+  gpt2: [5, 10]                # development only
+source_layers:                 # A1 / A1c: source layer l, MLP of layer l+1
+  qwen3.5-4b: [0, 29]
+  gpt2: [0, 9]
+
+populations:
+  n: 2000                      # unit directions per population
+  # J-lens tokens: uniform sample without replacement from the tokenizer's regular vocabulary
+  # (special and added tokens removed) restricted to tokens whose decoded text has a letter in any script
+  token_filter: has_letter
+  # MLP output-weight rows: one fixed sample of neuron indices, used at every layer
+  # random: isotropic Gaussian directions. R0 (seed + 1) is the normaliser; R1 (seed + 2) is the population
+  rotation_seed_offset: 3      # J_rot = R v, R a fixed Haar orthogonal matrix
+
+text:                          # A1c and A3
+  source: Salesforce/wikitext wikitext-103-raw-v1 validation (local parquet)
+  n_passages: 200
+  passage_tokens: 128          # first 128 tokens of the article (BOS first if the tokenizer has one)
+  article_rule: "an article starts at a line ' = Title = ' (single '='); kept if it has >= 128 tokens"
+  positions_per_passage: 20    # sampled without replacement from positions 8..127
+  first_position: 8
+
+a1c:
+  matmul_tf32: true            # JVP matmuls in TF32 (norm ratios, not ranks)
+
+a2:
+  head_input_lens_layer: "l-1" # a head at layer l reads the residual after block l-1: populations at l-1
+  frac: 0.05                   # broadcast heads = best ceil(5%) of band-layer heads ...
+  min_k: 4                     # ... at least 4
+  pools: [full, linear]        # separate; linear-attention OV ignores state update, gate, conv: approximate
+  verdict_pool: full           # the A2 rule is judged on the full-attention pool; linear reported alongside
+
+a3:
+  heads_from: J / full pool broadcast heads
+  topk: 25                     # recall@25 of band-layer lens readouts at the sampled positions
+  top1_positions: all          # top-1 next token change over every position of every passage
+  n_controls: 20               # random head sets matched in layer and size, from the other full-attention heads
+  batch: 25
+
+rules:                         # fixed in advance
+  A1: "median J gain at its band peak >= 3 and MLP-row gain <= 1.5 at every band layer (weights-only A1)"
+  A2: "medians of gain and of label preservation of J's broadcast heads both above the 75th percentile of every control population's broadcast heads"
+  A3: "recall under broadcast-head ablation below the 5th percentile of the 20 control sets at one band layer or more"
