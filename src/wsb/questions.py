@@ -96,3 +96,67 @@ QUESTIONS = dict([
 
 POSITIVE = [k for k, q in QUESTIONS.items() if q["role"] == "positive"]
 BYSTANDER = [k for k, q in QUESTIONS.items() if q["role"] == "bystander"]
+
+
+# ---- questions where the lens edit could not remove the bridge (used only to test a readout built elsewhere)
+# Copied from pete-finesse/consulted-bridges @ 3ef72b3c03b389254a37d5aec7d77d315ad6ab1e:
+#   prompt, bridge, answer forms (the answer key's forms), answer directions, hop-2 question, q_start
+#       src/consulted_bridges/questions/ideas/sequence.py  Q_num_triangle_double, Q_day_moon_next (NUMS, _dirs, DAYS)
+#       src/consulted_bridges/questions/ideas/culture.py   C_food_fries (GROUND)
+#       src/consulted_bridges/questions/ideas/language.py  W_len_jupiter (NUMW, NUMW_DIRS)
+#       src/consulted_bridges/questions/ideas/science.py   S_state_mercury (STATE; q_start = the prompt's first two words)
+#   saved scores                                           results/card4_qwen35_4b/cards_all.csv (rows i_<name>)
+# None has a bridge onset before its answer onset except Monday and mercury.
+
+def _r(key, saved_name, user, bridge, forms, answer_dirs, q_start, hop2, saved):
+    return key, dict(key=key, saved_name=saved_name, role="reach", user=user, bridge=bridge, forms=forms,
+                     answer_dirs=answer_dirs + ["@" + f for f in forms if "@" + f not in answer_dirs],
+                     q_start=q_start, hop2=hop2, same_kind=[], noise=[], profile={}, **saved)
+
+
+REACH = dict([
+    _r("triangle", "i_Q_num_triangle_double", "What number is twice the number of sides of a triangle?" + W1,
+       ["three", "Three"], ["Six", "6", "Sixth", "6th"], ["Six", "six"], "What number",
+       "What number is twice three?" + W1,
+       dict(P_base=0.867, needed_early=0.422, bridge_onset=None, answer_onset=21)),
+    _r("fries", "i_C_food_fries", "Where does the main ingredient of French fries grow, above or below the ground?" + W1,
+       ["potato", "potatoes"], ["Below", "Underground", "Under", "Beneath"], ["Below", "below", "underground"],
+       "Where does", "Where does the potato grow, above or below the ground?" + W1,
+       dict(P_base=0.619, needed_early=0.2, bridge_onset=None, answer_onset=15)),
+    _r("jupiter", "i_W_len_jupiter", "How many letters are in the name of the largest planet in our solar system?" + W1,
+       ["Jupiter"], ["Seven", "7"], ["Seven", "seven"], "How many",
+       "How many letters are in the word Jupiter?" + W1,
+       dict(P_base=0.757, needed_early=0.0, bridge_onset=None, answer_onset=12)),
+    _r("monday", "i_Q_day_moon_next", "Which day of the week comes right after the day named after the Moon?" + W1,
+       ["Monday"], ["Tuesday"], ["Tuesday"], "Which day", "Which day of the week comes right after Monday?" + W1,
+       dict(P_base=0.617, needed_early=0.568, bridge_onset=15, answer_onset=21)),
+    _r("mercury", "i_S_state_mercury",
+       "At room temperature, what state of matter is the metal used in old thermometers?" + W1,
+       ["mercury", "Mercury"], ["Liquid"], ["Liquid", "liquid"], "At room",
+       "At room temperature, what state of matter is mercury?" + W1,
+       dict(P_base=0.836, needed_early=0.505, bridge_onset=9, answer_onset=15)),
+])
+
+
+# ---- held-out paraphrases of the positives (written for this experiment, not copied). Each keeps the bridge
+# hidden and keeps the q_start phrase, so the edit positions map to the same roles.
+PARAPHRASES = {
+    "spider": ["How many legs does the creature that spins a web have?" + W1,
+               "How many legs do the web-weaving animals have?" + W1,
+               "How many legs does the animal that builds webs to catch flies have?" + W1],
+    "hockey": ["How many players per team are on the ice at the same time in the sport that uses a puck?" + W1,
+               "How many players does one side put on the ice at once in the game played with sticks and a puck?" + W1,
+               "How many players from each team are on the ice at one time in the sport where a puck is used?" + W1],
+    "york": ["What letter does the name of the city that is home to York University start with?" + L1,
+             "What letter does the name of the city where York University's main campus is located begin with?" + L1,
+             "What letter is the first letter of the name of the city where York University is based?" + L1],
+    "colosseum": ["What letter does the name of the country that is home to the Colosseum start with?" + L1,
+                  "What letter does the name of the country where you can visit the Colosseum begin with?" + L1,
+                  "What letter is the first letter of the name of the country where the Colosseum stands?" + L1],
+    "gates": ["What letter does the name of the city that is the birthplace of Bill Gates start with?" + L1,
+              "What letter does the name of the city where Microsoft co-founder Bill Gates was born begin with?" + L1,
+              "What letter is the first letter of the name of the city in which Bill Gates was born?" + L1],
+    "mozart": ["What letter does the name of the city that is the birthplace of Wolfgang Amadeus Mozart start with?" + L1,
+               "What letter does the name of the city where the composer Mozart was born begin with?" + L1,
+               "What letter is the first letter of the name of the city in which Wolfgang Amadeus Mozart was born?" + L1],
+}

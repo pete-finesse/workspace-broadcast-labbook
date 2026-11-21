@@ -41,17 +41,64 @@ def zeroed(arch: Arch, components, positions=None):
 
 
 @contextmanager
-def _zero_input(mod, idx, positions):
+def replaced(arch: Arch, components, means: dict, positions=None):
+    """Mean-ablation: set the components' outputs (as in `zeroed`) to their mean values.
+    means[("head", l)] = [n_heads * head_dim] mean of the output projection's input at layer l;
+    means[("neuron", l)] = [n_neurons] mean activation. None in place of `means` = zero-ablation."""
+    if means is None:
+        with zeroed(arch, components, positions):
+            yield
+        return
+    heads, neurons = defaultdict(list), defaultdict(list)
+    for c in components:
+        (heads if c[0] == "head" else neurons)[c[1]].append(c[2])
+    with ExitStack() as st:
+        for l, hs in heads.items():
+            mod, H, hd = arch.head_layout(l)
+            idx = torch.cat([torch.arange(h * hd, (h + 1) * hd) for h in sorted(set(hs))])
+            st.enter_context(_zero_input(mod, idx, positions, means[("head", l)][idx]))
+        for l, ns in neurons.items():
+            idx = torch.tensor(sorted(set(ns)))
+            st.enter_context(_zero_input(arch.neuron_module(l), idx, positions, means[("neuron", l)][idx]))
+        yield
+
+
+@torch.no_grad()
+def component_means(arch: Arch, passages, batch: int = 20) -> dict:
+    """Mean over every position of every passage of each layer's head outputs (output projection input)
+    and neuron activations (down projection input), float32."""
+    sums, n = {}, 0
+    hs = []
+    for l in range(arch.n_layers):
+        for kind, mod in (("head", arch.head_layout(l)[0]), ("neuron", arch.neuron_module(l))):
+            def pre(_m, args, key=(kind, l)):
+                x = args[0].float().sum((0, 1))
+                sums[key] = sums[key] + x if key in sums else x
+            hs.append(mod.register_forward_pre_hook(pre))
+    try:
+        for i in range(0, len(passages), batch):
+            ids = torch.tensor(passages[i:i + batch], device=arch.device)
+            arch.model(input_ids=ids)
+            n += ids.numel()
+    finally:
+        for h in hs:
+            h.remove()
+    return {k: v / n for k, v in sums.items()}
+
+
+@contextmanager
+def _zero_input(mod, idx, positions, value=None):
     def pre(_m, args):
         x = args[0].clone()
         i = idx.to(x.device)
+        val = 0 if value is None else value.to(x.device, x.dtype)
         if positions is None:
-            x[..., i] = 0
+            x[..., i] = val
         else:
             p = torch.tensor([q for q in positions if q < x.shape[1]], device=x.device, dtype=torch.long)
             if len(p):
                 sub = x[:, p]
-                sub[..., i] = 0
+                sub[..., i] = val
                 x[:, p] = sub
         return (x,) + tuple(args[1:])
 

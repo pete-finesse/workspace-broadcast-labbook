@@ -1,45 +1,90 @@
-# Part B: which components carry the consulted bridges, and are they shared?
-# Questions and saved scores: src/wsb/questions.py (copied from consulted-bridges @ 3ef72b3c).
+# Experiment 002: start from the consulted bridges and find what amplifies and relays them.
+# Questions, saved scores, paraphrases: src/wsb/questions.py. All values below are fixed before any run.
 model: qwen3.5-4b
 seed: 20261121
 
 windows:
-  # window of a question = bridge onset .. answer onset - 1, both from the saved v4 card
-  # (answer onset from the answer's own part, sustained rule). Edit positions: q_start to the end.
-  source: saved card4 values in questions.py
+  rule: "bridge onset .. answer onset - 1, from the saved card (answer onset from the answer's own part)"
+  fallback: "if the card has no bridge onset before the answer onset: layer 3 .. answer onset - 1"
+  fallback_start: 3            # the earliest bridge onset among the positives
+  l_star: "middle layer of the window, rounded down"
+  edit_positions: "from the first token of q_start to the end of the prompt"
 
-b0:
+passages:
+  source: experiments/001_broadcast_weights/samples_<model>.json    # the 200 WikiText passages of 001 (128 tokens)
+  mean_ablation: all 200       # component means over every position of every passage
+  kl: first 50                 # the 50 fixed passages for the C1 objective and the WikiText KL
+
+c0:
   dtypes: [bfloat16, float32]  # the saved scores were made in bfloat16
   tolerance: 0.10
-  # Pass = for every positive question, P_base and the like-for-like needed-early drop (best 6-layer
-  # scorecard window ending before the answer onset) are both within 0.10 of the saved values.
-  # Also reported against the saved needed-early value: the drop from removing the bridge over the
-  # whole window (bridge onset .. answer onset - 1).
-  analysis_dtype_rule: "B1-B3 run in float32 if float32 also passes B0, else in bfloat16"
+  pass_positive: "|P_base - saved| <= 0.10 and |window drop - saved needed-early| <= 0.10"
+  pass_bystander: "|P_base - saved| <= 0.10 and |like-for-like needed-early - saved| <= 0.10 (no saved window)"
+  also_reported: "like-for-like needed-early (best 6-layer scorecard window ending before the answer onset)"
+  analysis_dtype_rule: "C1-C4 run in float32 if float32 also passes C0, else in bfloat16"
+  min_positives: 4
 
-b1:
-  n_random: 2000               # isotropic random directions; their median in-context gain is the unit
-  svd_k: 10                    # top right singular vectors of the local MLP Jacobian (randomised SVD)
-  svd_q: 30                    # randomised SVD oversampled rank
-  svd_niter: 6
-  # vectors: each bridge word, each same-kind control, the 12 saved everyday words (first piece of " w")
+c1:
+  lambda: 1.0
+  lr: 0.01
+  steps: 300
+  n_random_starts: 3           # plus one run from the lens vector v
+  loss: "log P(answer) after h <- h - (h.u)u at L* at the edit positions + lambda * (KL_prompt + KL_wiki)"
+  kl_prompt: "mean KL(clean || edited) of next-token distributions at prompt positions first edit .. n-2 (the positions the edit can change, the answer position excluded)"
+  kl_wiki: "mean KL(clean || edited) over all positions of the 50 passages, edit at every position at L*"
+  wiki_batch: 50               # passages per step (all 50); gradient accumulated over chunks
+  wiki_chunk: 10
+  parametrisation: "u = w / |w|, Adam on w"
+  matmul_tf32_during_fit: true # evaluation after fitting is in plain float32
+  choose: "u = the run with the lowest final objective (re-evaluated in float32)"
+  sign: "u is oriented so that the mean of h.u over the edit positions at L* is positive"
+  v: "unit lens vector at L* of the first piece of the first bridge word"
+  answer_dirs: "lens vectors at L* of the answer's directions (as consulted-bridges), and unit W_U rows of the same tokens"
+  readout_top: 10
+  labels:
+    lens_like: "|cos(u, v)| >= 0.5"
+    refined: "0.2 <= |cos(u, v)| < 0.5 and a bridge token in u's top-10 lens readout at L*"
+    off_lens: "otherwise"
+    answer_direction: "|cos| >= 0.5 with any answer lens vector or W_U row"
 
-b2:
-  target: "<v_bridge, h> at the last prompt position, after block (answer onset - 1); v_bridge = unit lens vector of the bridge's first word's first piece at that layer"
-  attribution: "gradient x output, summed over prompt positions; heads at the input of their output projection (after the output gate), neurons at the input of the MLP down projection; layers 0..(answer onset - 1); ranked by signed value, largest first"
+c1h:
+  n_per_positive: 3
+  keep: "greedy answer unchanged (greedy text starts with one of the answer forms, '*' stripped) and P(answer) >= 0.5"
+  edit_positions: "q_start to the end of the prompt (every paraphrase keeps the q_start phrase)"
+
+c2:
+  targets: [lens, fit]         # T_lens = <v, h_L*[last]>, T_fit = <u, h_L*[last]>
+  attribution: "gradient x output, layers 0..L*: softmax heads at the output projection's input (after the gate), gated-delta heads at the output projection's input, neurons at the down projection's input; signed, largest first"
   n_heads: 8                   # heads of both kinds ranked together
   n_neurons: 256
-  zero_positions: prompt       # zeroed at every prompt position
-  n_controls: 20               # random sets matched in layer and size (excluding the carriers)
-  pass_rule: "carrier drop above the controls' 95th percentile for the target AND for P(answer)"
+  ablation: mean               # mean over the 200 passages, at every prompt position; zero-ablation reported too
+  n_controls: 20               # random sets matched in layer and component type, excluding the carriers
+  pass_rule: "drop in the target AND in P(answer) above the controls' 95th percentile (mean-ablation)"
   drop: "1 - after / before (unclamped)"
+  relay: "softmax heads: share of the head's attribution from source positions other than the output position (attention weight x OV); > 0.5 = relay"
 
-b3:
-  null_draws: 1000             # (a) Jaccard null: components relabelled at random within each layer
-  shared_min: 3                # (b) leave-one-out shared set: in the carrier sets of >= 3 of the other 5
+c2g:
+  n_random: 2000
+  svd_k: 10
+  svd_q: 30
+  svd_niter: 6
+  layers: "L* and every window layer; the MLP of the next layer, at the edit positions"
+  vectors: "u (the L* fit, at every layer), v at each layer, each same-kind control's lens vector, the 12 everyday words, random"
+
+c3:
+  null_draws: 1000
+  shared_min: "at least half of the other positives (6 positives: 3 of 5)"
   n_controls: 20
   rules:
-    shared: "in >= 4 of 6 questions: (i) the LOO shared set drops two-hop P(answer) by more than its controls' 95th percentile and (ii) its hop-2 drop is less than half its two-hop drop"
-    separate: "(i) fails in >= 3 of 6 while each question's own carrier set passes B2"
-    no_carriers: "most (>= 4 of 6) own carrier sets fail B2; then the other two readings don't apply"
+    shared: "in >= 2/3 of the positives (6: 4): (i) the LOO shared set drops two-hop P(answer) by more than its controls' 95th percentile and (ii) its hop-2 drop is less than half its two-hop drop"
+    separate: "(i) fails in >= half the positives while each question's own carrier set passes C2"
+    no_carriers: "most own carrier sets fail C2"
     empty_shared_set: "counts as failing (i)"
+
+c4:
+  run_if: "C3 finds a shared mechanism for that target"
+  k: [8, 32]
+  components: "the LOO shared set (reach-failure questions: components in >= 3 of the 6 positives' carrier sets)"
+  writes: "summed writes of the set's components at layers <= l to the residual, over the 200 passages; top-k right singular vectors (uncentred)"
+  n_controls: 20               # each: random k-dim subspaces; S_k from random components matched in layer, type and write norm
+  verdict: "per k, reported separately"
