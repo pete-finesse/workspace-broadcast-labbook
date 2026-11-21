@@ -1,14 +1,19 @@
 # Part A: the weight measures of broadcast (MLP gain, broadcast heads) on Qwen3.5-4B.
 # Every sample is fixed by prepare.py into samples_<model>.json before any measure runs.
 model: qwen3.5-4b
-dtype: float32
+dtype:                         # model weights; every measure computes in float32 copies of the layer weights
+  qwen3.5-4b: float32
+  qwen3.6-27b: bfloat16        # float32 (~110 GB) does not fit in 80 GB
+  gpt2: float32
 seed: 20261120
 
 band:                          # workspace layers, the paper's range (L38-92 of 100) mapped by depth; not measured here
   qwen3.5-4b: [12, 29]
+  qwen3.6-27b: [24, 58]        # added model: part A on Qwen3.6-27B, same measures and rules
   gpt2: [5, 10]                # development only
 source_layers:                 # A1 / A1c: source layer l, MLP of layer l+1
   qwen3.5-4b: [0, 29]
+  qwen3.6-27b: [0, 58]         # up to the band's end, as for the 4B
   gpt2: [0, 9]
 
 populations:

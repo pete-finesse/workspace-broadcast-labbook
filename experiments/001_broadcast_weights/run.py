@@ -58,7 +58,8 @@ class Ctx:
             self.out = self.out / f"posthoc_{variant}"
         self.out.mkdir(parents=True, exist_ok=True)
         log("loading", model)
-        self.arch = load(model, cfg["dtype"])
+        dt = cfg["dtype"]
+        self.arch = load(model, dt[model] if isinstance(dt, dict) else dt)
         a = self.arch
         self.band = list(range(cfg["band"][model][0], cfg["band"][model][1] + 1))
         s0, s1 = cfg["source_layers"][model]
@@ -123,7 +124,7 @@ def mlp_inputs(c: Ctx, layers):
             a.model(input_ids=ids)
         for l in layers:
             for b, p in enumerate(chunk):
-                out[l].append(st[l][b, p["positions"]].float())
+                out[l].append(st[l][b, p["positions"]].float().cpu())
     return {l: torch.cat(v) for l, v in out.items()}
 
 
@@ -136,9 +137,10 @@ def stage_a1c(c: Ctx):
     for l in c.source_layers:
         mlp = c.arch.mlp(l + 1)
         t0 = time.time()
-        base = float(mlp_jvp_norms(mlp, X[l + 1], c.R0).mean(0).median())
+        Xl = X[l + 1].to(c.arch.device)
+        base = float(mlp_jvp_norms(mlp, Xl, c.R0).mean(0).median())
         for p in POPS_A1:
-            g = (mlp_jvp_norms(mlp, X[l + 1], c.pop(p, l)).mean(0) / base).cpu().numpy()
+            g = (mlp_jvp_norms(mlp, Xl, c.pop(p, l)).mean(0) / base).cpu().numpy()
             rows.append(dict(layer=l, population=p, **stats(g), mean=float(g.mean())))
         log("A1c", l, f"{time.time() - t0:.0f}s", {r["population"]: round(r["median"], 2) for r in rows[-3:]})
         write_csv(c.out / "a1c.csv", rows)

@@ -13,6 +13,9 @@ MODELS = {
     "qwen3.5-4b": dict(name="Qwen/Qwen3.5-4B", lens_repo="neuronpedia/jacobian-lens",
                        lens_file="qwen3.5-4b/jlens/Salesforce-wikitext/Qwen3.5-4B_jacobian_lens_n1000.pt",
                        lens_revision="qwen-n1000"),
+    "qwen3.6-27b": dict(name="Qwen/Qwen3.6-27B", lens_repo="neuronpedia/jacobian-lens",
+                        lens_file="qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt",
+                        lens_revision="qwen-n1000"),
 }
 
 
