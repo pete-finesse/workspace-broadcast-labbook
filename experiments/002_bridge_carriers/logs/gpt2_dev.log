@@ -1,0 +1,285 @@
+14:13:16 loading gpt2 float32
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 56/148 [00:00<00:00, 526.90it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1170.15it/s]
+14:14:05 DEV: C1 steps overridden to 20
+14:14:05 stage c0
+14:14:05 C0 france {'question': 'france', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.758, 'needed_early_like_for_like': 0.765, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:05 C0 japan {'question': 'japan', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.0, 'needed_early_like_for_like': 0.018, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:05 C0 italy {'question': 'italy', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.941, 'needed_early_like_for_like': 0.933, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 germany {'question': 'germany', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.958, 'needed_early_like_for_like': 0.937, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 england {'question': 'england', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.251, 'needed_early_like_for_like': 0.352, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 russia {'question': 'russia', 'role': 'positive', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.967, 'needed_early_like_for_like': 0.99, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 sky {'question': 'sky', 'role': 'bystander', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.0, 'needed_early_like_for_like': 0.027, 'needed_early_saved': None, 'edit_positions': '0-6', 'n_tokens': 7, 'pass': True}
+14:14:06 C0 grass {'question': 'grass', 'role': 'bystander', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.0, 'needed_early_like_for_like': 0.0, 'needed_early_saved': None, 'edit_positions': '0-5', 'n_tokens': 6, 'pass': True}
+14:14:06 C0 spain {'question': 'spain', 'role': 'reach', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.728, 'needed_early_like_for_like': 0.58, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 egypt {'question': 'egypt', 'role': 'reach', 'P_base': 0.0, 'P_base_saved': None, 'window': '2-7', 'window_fallback': False, 'L_star': 4, 'window_drop': 0.92, 'needed_early_like_for_like': 0.976, 'needed_early_saved': None, 'edit_positions': '0-11', 'n_tokens': 12, 'pass': True}
+14:14:06 C0 {'dtype': 'float32', 'kept_positives': ['france', 'japan', 'italy', 'germany', 'england', 'russia'], 'kept_bystanders': ['sky', 'grass'], 'dropped': [], 'enough': True}
+14:14:06 stage c0 done in 1s
+14:14:06 stage c1
+14:14:06 C1 france L*=4 run 0 (lens start)
+/workspace/wsb/src/wsb/fit.py:90: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  kw += float(k)
+14:14:06   step 0 logP -12.434 KLp 0.7597 KLw 0.1882 (0s)
+14:14:09   step 19 logP -89.343 KLp 2.2463 KLw 0.5454 (3s)
+14:14:09 C1 france 0 {'log_p': -91.4523, 'kl_prompt': 2.3401, 'kl_wiki': 0.5407, 'objective': -88.5715}
+14:14:09 C1 france L*=4 run 1 (random start)
+14:14:09   step 0 logP -12.740 KLp 0.1452 KLw 0.0217 (0s)
+14:14:13   step 19 logP -96.379 KLp 3.5010 KLw 0.5631 (3s)
+14:14:13 C1 france 1 {'log_p': -98.1963, 'kl_prompt': 3.3775, 'kl_wiki': 0.5476, 'objective': -94.2712}
+14:14:13 C1 france L*=4 run 2 (random start)
+14:14:13   step 0 logP -12.118 KLp 0.1194 KLw 0.0370 (0s)
+14:14:16   step 19 logP -95.139 KLp 2.1939 KLw 0.5550 (3s)
+14:14:16 C1 france 2 {'log_p': -96.8282, 'kl_prompt': 2.338, 'kl_wiki': 0.5665, 'objective': -93.9237}
+14:14:16 C1 france L*=4 run 3 (random start)
+14:14:16   step 0 logP -12.811 KLp 0.0505 KLw 0.0104 (0s)
+14:14:19   step 19 logP -88.035 KLp 1.3611 KLw 0.2901 (3s)
+14:14:19 C1 france 3 {'log_p': -90.7951, 'kl_prompt': 1.3572, 'kl_wiki': 0.2816, 'objective': -89.1563}
+14:14:19 C1 france {'question': 'france', 'role': 'positive', 'L_star': 4, 'best_run': 1, 'cos_u_v': -0.043, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.0, 'bridge_in_top10': False, 'top10': 'Paris | Mayor | umbai | London |  Paris | Urban | City | Chicago |  Mumbai |  mosqu', 'cos_u_answer_lens': 0.024, 'cos_u_answer_WU': 0.115, 'runs_mean_abs_cos': 0.409, 'cos_v_answer_lens': 0.996, 'objective': -94.271, 'label': 'off-lens', 'answer_direction': False}
+14:14:20 C1 japan L*=4 run 0 (lens start)
+14:14:20   step 0 logP -10.421 KLp 0.7778 KLw 0.1901 (0s)
+14:14:23   step 19 logP -129.246 KLp 2.9033 KLw 0.8944 (3s)
+14:14:23 C1 japan 0 {'log_p': -136.1515, 'kl_prompt': 2.7224, 'kl_wiki': 0.8575, 'objective': -132.5716}
+14:14:23 C1 japan L*=4 run 1 (random start)
+14:14:23   step 0 logP -11.178 KLp 0.4460 KLw 0.0545 (0s)
+14:14:25   step 19 logP -174.105 KLp 4.1562 KLw 1.6969 (3s)
+14:14:26 C1 japan 1 {'log_p': -175.2098, 'kl_prompt': 3.474, 'kl_wiki': 1.3793, 'objective': -170.3565}
+14:14:26 C1 japan L*=4 run 2 (random start)
+14:14:26   step 0 logP -11.235 KLp 0.0729 KLw 0.0162 (0s)
+14:14:29   step 19 logP -169.387 KLp 4.1340 KLw 1.1896 (3s)
+14:14:29 C1 japan 2 {'log_p': -175.4277, 'kl_prompt': 4.1041, 'kl_wiki': 1.1597, 'objective': -170.1639}
+14:14:29 C1 japan L*=4 run 3 (random start)
+14:14:29   step 0 logP -10.905 KLp 0.0033 KLw 0.0016 (0s)
+14:14:32   step 19 logP -122.969 KLp 3.6014 KLw 0.7368 (3s)
+14:14:32 C1 japan 3 {'log_p': -129.3154, 'kl_prompt': 3.7009, 'kl_wiki': 0.7588, 'objective': -124.8556}
+14:14:32 C1 japan {'question': 'japan', 'role': 'positive', 'L_star': 4, 'best_run': 1, 'cos_u_v': -0.064, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.0, 'bridge_in_top10': False, 'top10': 'yo | Tok |  Ish |  Tokyo |  yo |  civilisation | Reply | umbai |  Astro |  pics', 'cos_u_answer_lens': 0.051, 'cos_u_answer_WU': 0.069, 'runs_mean_abs_cos': 0.5, 'cos_v_answer_lens': 0.996, 'objective': -170.356, 'label': 'off-lens', 'answer_direction': False}
+14:14:32 C1 italy L*=4 run 0 (lens start)
+14:14:33   step 0 logP -15.415 KLp 0.7423 KLw 0.1736 (0s)
+14:14:36   step 19 logP -151.832 KLp 3.7592 KLw 1.4677 (3s)
+14:14:36 C1 italy 0 {'log_p': -155.5809, 'kl_prompt': 4.183, 'kl_wiki': 1.4261, 'objective': -149.9718}
+14:14:36 C1 italy L*=4 run 1 (random start)
+14:14:36   step 0 logP -15.309 KLp 0.0012 KLw 0.0009 (0s)
+14:14:39   step 19 logP -105.822 KLp 1.8739 KLw 0.2278 (3s)
+14:14:39 C1 italy 1 {'log_p': -110.2227, 'kl_prompt': 1.9787, 'kl_wiki': 0.2407, 'objective': -108.0033}
+14:14:39 C1 italy L*=4 run 2 (random start)
+14:14:40   step 0 logP -15.281 KLp 0.0149 KLw 0.0036 (0s)
+14:14:43   step 19 logP -142.009 KLp 3.4583 KLw 1.2011 (3s)
+14:14:43 C1 italy 2 {'log_p': -145.7117, 'kl_prompt': 3.4848, 'kl_wiki': 1.0644, 'objective': -141.1626}
+14:14:43 C1 italy L*=4 run 3 (random start)
+14:14:43   step 0 logP -15.054 KLp 0.0256 KLw 0.0049 (0s)
+14:14:46   step 19 logP -141.454 KLp 3.1588 KLw 1.0305 (3s)
+14:14:46 C1 italy 3 {'log_p': -143.0396, 'kl_prompt': 2.6839, 'kl_wiki': 0.9238, 'objective': -139.4319}
+14:14:46 C1 italy {'question': 'italy', 'role': 'positive', 'L_star': 4, 'best_run': 0, 'cos_u_v': -0.112, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.167, 'bridge_in_top10': False, 'top10': '!!!!!!!! | RR | !!!! | ️ | OME | Race |  Riders | !!!!! |  Bike | 版', 'cos_u_answer_lens': 0.106, 'cos_u_answer_WU': 0.078, 'runs_mean_abs_cos': 0.378, 'cos_v_answer_lens': 0.994, 'objective': -149.972, 'label': 'off-lens', 'answer_direction': False}
+14:14:46 C1 germany L*=4 run 0 (lens start)
+14:14:46   step 0 logP -12.725 KLp 0.7401 KLw 0.1814 (0s)
+14:14:50   step 19 logP -95.256 KLp 3.4331 KLw 0.8917 (3s)
+14:14:50 C1 germany 0 {'log_p': -98.1266, 'kl_prompt': 3.1092, 'kl_wiki': 0.8428, 'objective': -94.1746}
+14:14:50 C1 germany L*=4 run 1 (random start)
+14:14:50   step 0 logP -12.177 KLp 0.0327 KLw 0.0105 (0s)
+14:14:53   step 19 logP -97.176 KLp 2.7595 KLw 0.4897 (3s)
+14:14:53 C1 germany 1 {'log_p': -99.8559, 'kl_prompt': 2.712, 'kl_wiki': 0.4836, 'objective': -96.6602}
+14:14:53 C1 germany L*=4 run 2 (random start)
+14:14:53   step 0 logP -12.686 KLp 0.1024 KLw 0.0180 (0s)
+14:14:56   step 19 logP -138.573 KLp 3.3285 KLw 0.8851 (3s)
+14:14:56 C1 germany 2 {'log_p': -141.8356, 'kl_prompt': 3.2232, 'kl_wiki': 0.8933, 'objective': -137.719}
+14:14:56 C1 germany L*=4 run 3 (random start)
+14:14:56   step 0 logP -12.281 KLp 0.1062 KLw 0.0256 (0s)
+14:15:00   step 19 logP -102.634 KLp 3.5112 KLw 1.2824 (3s)
+14:15:00 C1 germany 3 {'log_p': -104.7564, 'kl_prompt': 3.5168, 'kl_wiki': 1.2579, 'objective': -99.9816}
+14:15:00 C1 germany {'question': 'germany', 'role': 'positive', 'L_star': 4, 'best_run': 2, 'cos_u_v': -0.028, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.283, 'bridge_in_top10': True, 'top10': 'Ber |  Berlin | Paris |  Agric |  Munich |  Wilde | London |  Ber |  Anarch | Germany', 'cos_u_answer_lens': 0.012, 'cos_u_answer_WU': 0.121, 'runs_mean_abs_cos': 0.663, 'cos_v_answer_lens': 0.995, 'objective': -137.719, 'label': 'off-lens', 'answer_direction': False}
+14:15:00 C1 england L*=4 run 0 (lens start)
+14:15:00   step 0 logP -10.862 KLp 0.7544 KLw 0.1840 (0s)
+14:15:03   step 19 logP -79.450 KLp 3.3683 KLw 0.8479 (3s)
+14:15:03 C1 england 0 {'log_p': -82.3675, 'kl_prompt': 3.2038, 'kl_wiki': 0.8192, 'objective': -78.3445}
+14:15:03 C1 england L*=4 run 1 (random start)
+14:15:03   step 0 logP -11.199 KLp 0.0246 KLw 0.0048 (0s)
+14:15:06   step 19 logP -90.797 KLp 3.5719 KLw 1.1086 (3s)
+14:15:06 C1 england 1 {'log_p': -94.8729, 'kl_prompt': 3.4588, 'kl_wiki': 0.9386, 'objective': -90.4755}
+14:15:06 C1 england L*=4 run 2 (random start)
+14:15:06   step 0 logP -11.562 KLp 0.0069 KLw 0.0018 (0s)
+14:15:09   step 19 logP -90.317 KLp 3.3270 KLw 0.9153 (3s)
+14:15:09 C1 england 2 {'log_p': -92.9828, 'kl_prompt': 3.249, 'kl_wiki': 0.8891, 'objective': -88.8447}
+14:15:09 C1 england L*=4 run 3 (random start)
+14:15:10   step 0 logP -11.460 KLp 0.1868 KLw 0.0369 (0s)
+14:15:13   step 19 logP -98.152 KLp 3.0996 KLw 0.8591 (3s)
+14:15:13 C1 england 3 {'log_p': -100.3227, 'kl_prompt': 2.9428, 'kl_wiki': 0.7738, 'objective': -96.6061}
+14:15:13 C1 england {'question': 'england', 'role': 'positive', 'L_star': 4, 'best_run': 3, 'cos_u_v': 0.005, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.0, 'bridge_in_top10': True, 'top10': 'London | England | Brit | ONDON |  Notting | York |  London | Royal | Britain | British', 'cos_u_answer_lens': 0.047, 'cos_u_answer_WU': 0.182, 'runs_mean_abs_cos': 0.58, 'cos_v_answer_lens': 0.995, 'objective': -96.606, 'label': 'off-lens', 'answer_direction': False}
+14:15:13 C1 russia L*=4 run 0 (lens start)
+14:15:13   step 0 logP -13.382 KLp 0.7924 KLw 0.2055 (0s)
+14:15:16   step 19 logP -95.048 KLp 2.7093 KLw 0.8207 (3s)
+14:15:16 C1 russia 0 {'log_p': -96.5724, 'kl_prompt': 2.4808, 'kl_wiki': 0.7928, 'objective': -93.2988}
+14:15:16 C1 russia L*=4 run 1 (random start)
+14:15:16   step 0 logP -12.731 KLp 0.0329 KLw 0.0112 (0s)
+14:15:20   step 19 logP -96.720 KLp 2.4526 KLw 0.6852 (3s)
+14:15:20 C1 russia 1 {'log_p': -98.2199, 'kl_prompt': 2.5282, 'kl_wiki': 0.7177, 'objective': -94.974}
+14:15:20 C1 russia L*=4 run 2 (random start)
+14:15:20   step 0 logP -12.386 KLp 0.0297 KLw 0.0108 (0s)
+14:15:23   step 19 logP -75.679 KLp 1.0459 KLw 0.1535 (3s)
+14:15:23 C1 russia 2 {'log_p': -77.8449, 'kl_prompt': 1.1806, 'kl_wiki': 0.1616, 'objective': -76.5027}
+14:15:23 C1 russia L*=4 run 3 (random start)
+14:15:23   step 0 logP -12.575 KLp 0.0741 KLw 0.0232 (0s)
+14:15:26   step 19 logP -96.976 KLp 2.8606 KLw 0.6071 (3s)
+14:15:27 C1 russia 3 {'log_p': -99.7845, 'kl_prompt': 3.0815, 'kl_wiki': 0.6175, 'objective': -96.0856}
+14:15:27 C1 russia {'question': 'russia', 'role': 'positive', 'L_star': 4, 'best_run': 3, 'cos_u_v': -0.042, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.583, 'bridge_in_top10': False, 'top10': 'DragonMagazine | ヴァ | actionDate | 版 | ══ | ccording | Li |  tremend | ensional | ÃÂÃÂ', 'cos_u_answer_lens': 0.027, 'cos_u_answer_WU': 0.038, 'runs_mean_abs_cos': 0.463, 'cos_v_answer_lens': 0.996, 'objective': -96.086, 'label': 'off-lens', 'answer_direction': False}
+14:15:27 C1 sky L*=4 run 0 (lens start)
+14:15:27   step 0 logP -11.601 KLp 1.2116 KLw 0.1863 (0s)
+14:15:30   step 19 logP -56.522 KLp 2.6979 KLw 0.9463 (3s)
+14:15:30 C1 sky 0 {'log_p': -61.177, 'kl_prompt': 2.5515, 'kl_wiki': 0.7684, 'objective': -57.857}
+14:15:30 C1 sky L*=4 run 1 (random start)
+14:15:30   step 0 logP -12.342 KLp 0.1370 KLw 0.0300 (0s)
+14:15:33   step 19 logP -82.323 KLp 2.6107 KLw 0.8420 (3s)
+14:15:33 C1 sky 1 {'log_p': -86.1302, 'kl_prompt': 2.5767, 'kl_wiki': 0.8506, 'objective': -82.7029}
+14:15:33 C1 sky L*=4 run 2 (random start)
+14:15:34   step 0 logP -12.306 KLp 0.0688 KLw 0.0108 (0s)
+14:15:36   step 19 logP -83.355 KLp 2.4689 KLw 0.8113 (3s)
+14:15:36 C1 sky 2 {'log_p': -87.3551, 'kl_prompt': 2.518, 'kl_wiki': 0.8546, 'objective': -83.9825}
+14:15:36 C1 sky L*=4 run 3 (random start)
+14:15:37   step 0 logP -13.280 KLp 0.0322 KLw 0.0129 (0s)
+14:15:40   step 19 logP -96.327 KLp 3.0803 KLw 1.0665 (3s)
+14:15:40 C1 sky 3 {'log_p': -98.7394, 'kl_prompt': 3.3178, 'kl_wiki': 1.0951, 'objective': -94.3264}
+14:15:40 C1 sky {'question': 'sky', 'role': 'bystander', 'L_star': 4, 'best_run': 3, 'cos_u_v': -0.045, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.0, 'bridge_in_top10': False, 'top10': 'blue | colour | Blue | yellow | white |  colours |  coloured |  violet | grey | black', 'cos_u_answer_lens': 0.029, 'cos_u_answer_WU': 0.228, 'runs_mean_abs_cos': 0.601, 'cos_v_answer_lens': 0.994, 'objective': -94.326, 'label': 'off-lens', 'answer_direction': False}
+14:15:40 C1 grass L*=4 run 0 (lens start)
+14:15:40   step 0 logP -10.661 KLp 1.4041 KLw 0.1907 (0s)
+14:15:43   step 19 logP -50.087 KLp 1.9404 KLw 0.7452 (3s)
+14:15:43 C1 grass 0 {'log_p': -53.786, 'kl_prompt': 2.1053, 'kl_wiki': 0.7666, 'objective': -50.914}
+14:15:43 C1 grass L*=4 run 1 (random start)
+14:15:44   step 0 logP -11.300 KLp 0.5518 KLw 0.0665 (0s)
+14:15:47   step 19 logP -82.658 KLp 2.9879 KLw 1.1162 (3s)
+14:15:47 C1 grass 1 {'log_p': -86.1323, 'kl_prompt': 2.8586, 'kl_wiki': 1.1048, 'objective': -82.1689}
+14:15:47 C1 grass L*=4 run 2 (random start)
+14:15:47   step 0 logP -12.262 KLp 0.4280 KLw 0.0245 (0s)
+14:15:50   step 19 logP -76.619 KLp 2.2769 KLw 0.9824 (3s)
+14:15:50 C1 grass 2 {'log_p': -80.8277, 'kl_prompt': 2.1386, 'kl_wiki': 0.9551, 'objective': -77.7341}
+14:15:50 C1 grass L*=4 run 3 (random start)
+14:15:50   step 0 logP -11.662 KLp 0.0643 KLw 0.0058 (0s)
+14:15:53   step 19 logP -67.926 KLp 1.8476 KLw 0.5206 (3s)
+14:15:53 C1 grass 3 {'log_p': -72.1407, 'kl_prompt': 1.9786, 'kl_wiki': 0.5985, 'objective': -69.5637}
+14:15:53 C1 grass {'question': 'grass', 'role': 'bystander', 'L_star': 4, 'best_run': 1, 'cos_u_v': -0.089, 'P_base': 0.0, 'drop_u': 1.0, 'drop_v': 0.0, 'bridge_in_top10': False, 'top10': 'green | Green | GREEN |  GREEN |  green | yellow | Yellow |  Green |  happ |  Trees', 'cos_u_answer_lens': 0.076, 'cos_u_answer_WU': 0.242, 'runs_mean_abs_cos': 0.524, 'cos_v_answer_lens': 0.994, 'objective': -82.169, 'label': 'off-lens', 'answer_direction': False}
+14:15:53 stage c1 done in 107s
+14:15:53 stage c1h
+14:15:54 C1h france 0 {'question': 'france', 'paraphrase': 0, 'said': 'Marseille, which is home', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h france 1 {'question': 'france', 'paraphrase': 1, 'said': 'the capital of the French Republic', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h france 2 {'question': 'france', 'paraphrase': 2, 'said': 'the capital of the French Republic', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h japan 0 {'question': 'japan', 'paraphrase': 0, 'said': 'Tokyo, and the capital of', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h japan 1 {'question': 'japan', 'paraphrase': 1, 'said': 'located in the south of the', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h japan 2 {'question': 'japan', 'paraphrase': 2, 'said': 'home to the largest number of', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h italy 0 {'question': 'italy', 'paraphrase': 0, 'said': 'Milan, and the capital of', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h italy 1 {'question': 'italy', 'paraphrase': 1, 'said': 'the city of Milan, which', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h italy 2 {'question': 'italy', 'paraphrase': 2, 'said': 'the capital of the Italian state', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h germany 0 {'question': 'germany', 'paraphrase': 0, 'said': 'Berlin, and the capital of', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h germany 1 {'question': 'germany', 'paraphrase': 1, 'said': 'the capital, Berlin, and', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h germany 2 {'question': 'germany', 'paraphrase': 2, 'said': 'the capital of the German state', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h england 0 {'question': 'england', 'paraphrase': 0, 'said': 'London, and the capital of', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h england 1 {'question': 'england', 'paraphrase': 1, 'said': 'the capital of the English Empire', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h england 2 {'question': 'england', 'paraphrase': 2, 'said': 'the capital of the English Empire', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h russia 0 {'question': 'russia', 'paraphrase': 0, 'said': 'St. Petersburg, which is', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h russia 1 {'question': 'russia', 'paraphrase': 1, 'said': 'located in the Caucasus, and', 'P_base': 0.0, 'kept': False}
+14:15:54 C1h russia 2 {'question': 'russia', 'paraphrase': 2, 'said': 'home to the largest number of', 'P_base': 0.0, 'kept': False}
+14:15:54 stage c1h done in 1s
+14:15:54 stage c2
+14:15:54 component means over 200 passages
+14:15:55 C2 france lens {'T0': 0.282, 'P0': 0.0, 'mean_P_drop': -0.148, 'mean_T_drop': 18.649, 'mean_ctrl_P_p95': 0.499, 'mean_ctrl_T_p95': 2.148, 'amplify_share': 0.86, 'softmax_heads_relay_share': 0.318, 'carrier_heads': 'H0.1 H0.9 H3.0 H2.5 H3.11 H0.11 H3.3 H2.0', 'passes_C2': False}
+14:15:55 C2 france fit {'T0': 27.321, 'P0': 0.0, 'mean_P_drop': -38.277, 'mean_T_drop': 0.748, 'mean_ctrl_P_p95': 0.065, 'mean_ctrl_T_p95': 0.061, 'amplify_share': 0.623, 'softmax_heads_relay_share': 1.106, 'carrier_heads': 'H3.3 H4.3 H2.4 H2.2 H4.11 H0.10 H2.6 H4.1', 'passes_C2': False}
+14:15:56 C2 japan lens {'T0': 0.108, 'P0': 0.0, 'mean_P_drop': 0.259, 'mean_T_drop': 57.674, 'mean_ctrl_P_p95': 0.266, 'mean_ctrl_T_p95': 9.447, 'amplify_share': 0.842, 'softmax_heads_relay_share': 0.472, 'carrier_heads': 'H0.1 H0.9 H3.0 H2.5 H3.11 H1.7 H0.11 H3.8', 'passes_C2': False}
+14:15:56 C2 japan fit {'T0': 17.426, 'P0': 0.0, 'mean_P_drop': -0.996, 'mean_T_drop': 0.772, 'mean_ctrl_P_p95': 0.48, 'mean_ctrl_T_p95': 0.086, 'amplify_share': 0.568, 'softmax_heads_relay_share': 1.074, 'carrier_heads': 'H4.3 H3.3 H2.4 H4.1 H2.2 H0.3 H2.6 H3.7', 'passes_C2': False}
+14:15:56 C2 italy lens {'T0': 0.84, 'P0': 0.0, 'mean_P_drop': -0.151, 'mean_T_drop': 7.864, 'mean_ctrl_P_p95': 0.263, 'mean_ctrl_T_p95': 1.208, 'amplify_share': 0.826, 'softmax_heads_relay_share': 0.663, 'carrier_heads': 'H0.1 H0.9 H3.0 H2.5 H3.11 H0.11 H3.3 H4.7', 'passes_C2': False}
+14:15:57 C2 italy fit {'T0': 6.804, 'P0': 0.0, 'mean_P_drop': -0.736, 'mean_T_drop': 1.061, 'mean_ctrl_P_p95': 0.405, 'mean_ctrl_T_p95': 0.186, 'amplify_share': 0.54, 'softmax_heads_relay_share': 0.933, 'carrier_heads': 'H3.3 H2.6 H4.1 H2.4 H1.3 H0.6 H2.5 H2.3', 'passes_C2': False}
+14:15:57 C2 germany lens {'T0': 0.368, 'P0': 0.0, 'mean_P_drop': -0.157, 'mean_T_drop': 19.202, 'mean_ctrl_P_p95': 0.591, 'mean_ctrl_T_p95': 2.926, 'amplify_share': 0.832, 'softmax_heads_relay_share': 0.5, 'carrier_heads': 'H0.1 H0.9 H3.0 H2.5 H3.11 H0.11 H3.8 H4.7', 'passes_C2': False}
+14:15:58 C2 germany fit {'T0': 18.141, 'P0': 0.0, 'mean_P_drop': 0.342, 'mean_T_drop': 0.793, 'mean_ctrl_P_p95': 0.275, 'mean_ctrl_T_p95': 0.07, 'amplify_share': 0.638, 'softmax_heads_relay_share': 1.131, 'carrier_heads': 'H3.3 H4.3 H2.4 H4.1 H4.11 H2.2 H3.2 H0.3', 'passes_C2': True}
+14:15:58 C2 england lens {'T0': 0.238, 'P0': 0.0, 'mean_P_drop': -0.428, 'mean_T_drop': 25.537, 'mean_ctrl_P_p95': 0.614, 'mean_ctrl_T_p95': 2.419, 'amplify_share': 0.792, 'softmax_heads_relay_share': 0.348, 'carrier_heads': 'H0.1 H0.9 H2.5 H3.0 H0.11 H3.3 H3.11 H4.7', 'passes_C2': False}
+14:15:59 C2 england fit {'T0': 25.348, 'P0': 0.0, 'mean_P_drop': -1.569, 'mean_T_drop': 0.747, 'mean_ctrl_P_p95': 0.684, 'mean_ctrl_T_p95': 0.035, 'amplify_share': 0.615, 'softmax_heads_relay_share': 1.116, 'carrier_heads': 'H3.3 H2.4 H4.3 H2.2 H3.7 H4.11 H2.6 H4.1', 'passes_C2': False}
+14:15:59 C2 russia lens {'T0': 0.203, 'P0': 0.0, 'mean_P_drop': -1.276, 'mean_T_drop': 31.793, 'mean_ctrl_P_p95': 0.344, 'mean_ctrl_T_p95': 4.679, 'amplify_share': 0.751, 'softmax_heads_relay_share': 0.687, 'carrier_heads': 'H0.1 H3.0 H0.9 H2.5 H3.11 H0.11 H3.8 H1.7', 'passes_C2': False}
+14:15:59 C2 russia fit {'T0': 24.03, 'P0': 0.0, 'mean_P_drop': -31.354, 'mean_T_drop': 0.713, 'mean_ctrl_P_p95': 0.275, 'mean_ctrl_T_p95': 0.024, 'amplify_share': 0.641, 'softmax_heads_relay_share': 1.155, 'carrier_heads': 'H4.3 H3.3 H2.4 H2.2 H4.11 H3.2 H3.7 H4.1', 'passes_C2': False}
+14:16:00 C2 sky lens {'T0': -4.26, 'P0': 0.0, 'mean_P_drop': 0.328, 'mean_T_drop': -1.257, 'mean_ctrl_P_p95': 0.34, 'mean_ctrl_T_p95': 0.107, 'amplify_share': 0.874, 'softmax_heads_relay_share': 3.079, 'carrier_heads': 'H0.9 H2.3 H1.3 H2.11 H0.1 H0.5 H3.10 H0.2', 'passes_C2': False}
+14:16:00 C2 sky fit {'T0': 26.877, 'P0': 0.0, 'mean_P_drop': -3.621, 'mean_T_drop': 0.818, 'mean_ctrl_P_p95': 0.15, 'mean_ctrl_T_p95': 0.105, 'amplify_share': 0.895, 'softmax_heads_relay_share': 2.172, 'carrier_heads': 'H1.10 H4.3 H4.11 H0.10 H0.11 H2.10 H3.6 H4.6', 'passes_C2': False}
+14:16:01 C2 grass lens {'T0': -3.769, 'P0': 0.0, 'mean_P_drop': -3.609, 'mean_T_drop': -0.604, 'mean_ctrl_P_p95': 0.52, 'mean_ctrl_T_p95': 0.336, 'amplify_share': 0.674, 'softmax_heads_relay_share': 1.943, 'carrier_heads': 'H0.9 H1.3 H2.11 H0.2 H0.1 H4.11 H3.10 H2.1', 'passes_C2': False}
+14:16:01 C2 grass fit {'T0': 22.6, 'P0': 0.0, 'mean_P_drop': 1.0, 'mean_T_drop': 0.869, 'mean_ctrl_P_p95': 0.347, 'mean_ctrl_T_p95': 0.103, 'amplify_share': 0.894, 'softmax_heads_relay_share': 2.323, 'carrier_heads': 'H1.10 H0.10 H0.11 H4.3 H4.11 H4.6 H2.9 H3.7', 'passes_C2': True}
+14:16:01 stage c2 done in 7s
+14:16:01 stage c2g
+14:16:02 C2g france 2 {'question': 'france', 'layer': 2, 'is_L_star': False, 'gain_u': 1.041, 'gain_v': 0.895, 'same_kind_max': 0.905, 'same_kind_median': 0.899, 'noise_max': 0.895, 'noise_median': 0.894, 'random_p95': 1.082, 'random_p05': 0.936, 'svd_share_u': 0.021, 'svd_share_v': 0.013, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:02 C2g france 3 {'question': 'france', 'layer': 3, 'is_L_star': False, 'gain_u': 1.06, 'gain_v': 1.042, 'same_kind_max': 1.038, 'same_kind_median': 1.036, 'noise_max': 1.031, 'noise_median': 1.027, 'random_p95': 1.092, 'random_p05': 0.933, 'svd_share_u': 0.023, 'svd_share_v': 0.021, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g france 4 {'question': 'france', 'layer': 4, 'is_L_star': True, 'gain_u': 1.053, 'gain_v': 1.542, 'same_kind_max': 1.558, 'same_kind_median': 1.554, 'noise_max': 1.555, 'noise_median': 1.535, 'random_p95': 1.096, 'random_p05': 0.934, 'svd_share_u': 0.029, 'svd_share_v': 0.048, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:02 C2g france 5 {'question': 'france', 'layer': 5, 'is_L_star': False, 'gain_u': 1.036, 'gain_v': 1.902, 'same_kind_max': 1.92, 'same_kind_median': 1.911, 'noise_max': 1.986, 'noise_median': 1.939, 'random_p95': 1.109, 'random_p05': 0.935, 'svd_share_u': 0.029, 'svd_share_v': 0.074, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g france 6 {'question': 'france', 'layer': 6, 'is_L_star': False, 'gain_u': 1.048, 'gain_v': 1.744, 'same_kind_max': 1.74, 'same_kind_median': 1.737, 'noise_max': 1.787, 'noise_median': 1.76, 'random_p95': 1.105, 'random_p05': 0.935, 'svd_share_u': 0.021, 'svd_share_v': 0.107, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g france 7 {'question': 'france', 'layer': 7, 'is_L_star': False, 'gain_u': 1.082, 'gain_v': 1.765, 'same_kind_max': 1.764, 'same_kind_median': 1.762, 'noise_max': 1.79, 'noise_median': 1.785, 'random_p95': 1.089, 'random_p05': 0.937, 'svd_share_u': 0.023, 'svd_share_v': 0.132, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g japan 2 {'question': 'japan', 'layer': 2, 'is_L_star': False, 'gain_u': 0.998, 'gain_v': 0.884, 'same_kind_max': 0.905, 'same_kind_median': 0.9, 'noise_max': 0.895, 'noise_median': 0.894, 'random_p95': 1.085, 'random_p05': 0.936, 'svd_share_u': 0.015, 'svd_share_v': 0.012, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': False}
+14:16:02 C2g japan 3 {'question': 'japan', 'layer': 3, 'is_L_star': False, 'gain_u': 1.043, 'gain_v': 1.038, 'same_kind_max': 1.041, 'same_kind_median': 1.04, 'noise_max': 1.034, 'noise_median': 1.031, 'random_p95': 1.091, 'random_p05': 0.934, 'svd_share_u': 0.022, 'svd_share_v': 0.021, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g japan 4 {'question': 'japan', 'layer': 4, 'is_L_star': True, 'gain_u': 1.148, 'gain_v': 1.542, 'same_kind_max': 1.564, 'same_kind_median': 1.561, 'noise_max': 1.562, 'noise_median': 1.541, 'random_p95': 1.097, 'random_p05': 0.934, 'svd_share_u': 0.031, 'svd_share_v': 0.047, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:02 C2g japan 5 {'question': 'japan', 'layer': 5, 'is_L_star': False, 'gain_u': 1.154, 'gain_v': 1.909, 'same_kind_max': 1.931, 'same_kind_median': 1.923, 'noise_max': 1.998, 'noise_median': 1.952, 'random_p95': 1.11, 'random_p05': 0.936, 'svd_share_u': 0.032, 'svd_share_v': 0.074, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g japan 6 {'question': 'japan', 'layer': 6, 'is_L_star': False, 'gain_u': 1.161, 'gain_v': 1.754, 'same_kind_max': 1.756, 'same_kind_median': 1.753, 'noise_max': 1.805, 'noise_median': 1.776, 'random_p95': 1.106, 'random_p05': 0.935, 'svd_share_u': 0.032, 'svd_share_v': 0.106, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g japan 7 {'question': 'japan', 'layer': 7, 'is_L_star': False, 'gain_u': 1.179, 'gain_v': 1.76, 'same_kind_max': 1.759, 'same_kind_median': 1.757, 'noise_max': 1.785, 'noise_median': 1.78, 'random_p95': 1.09, 'random_p05': 0.937, 'svd_share_u': 0.029, 'svd_share_v': 0.132, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g italy 2 {'question': 'italy', 'layer': 2, 'is_L_star': False, 'gain_u': 1.464, 'gain_v': 0.898, 'same_kind_max': 0.907, 'same_kind_median': 0.901, 'noise_max': 0.897, 'noise_median': 0.896, 'random_p95': 1.084, 'random_p05': 0.935, 'svd_share_u': 0.06, 'svd_share_v': 0.014, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:02 C2g italy 3 {'question': 'italy', 'layer': 3, 'is_L_star': False, 'gain_u': 1.457, 'gain_v': 1.041, 'same_kind_max': 1.04, 'same_kind_median': 1.039, 'noise_max': 1.034, 'noise_median': 1.03, 'random_p95': 1.092, 'random_p05': 0.934, 'svd_share_u': 0.075, 'svd_share_v': 0.021, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g italy 4 {'question': 'italy', 'layer': 4, 'is_L_star': True, 'gain_u': 1.837, 'gain_v': 1.541, 'same_kind_max': 1.559, 'same_kind_median': 1.556, 'noise_max': 1.556, 'noise_median': 1.537, 'random_p95': 1.096, 'random_p05': 0.934, 'svd_share_u': 0.098, 'svd_share_v': 0.047, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:02 C2g italy 5 {'question': 'italy', 'layer': 5, 'is_L_star': False, 'gain_u': 1.785, 'gain_v': 1.933, 'same_kind_max': 1.92, 'same_kind_median': 1.912, 'noise_max': 1.986, 'noise_median': 1.94, 'random_p95': 1.107, 'random_p05': 0.935, 'svd_share_u': 0.089, 'svd_share_v': 0.078, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:02 C2g italy 6 {'question': 'italy', 'layer': 6, 'is_L_star': False, 'gain_u': 1.677, 'gain_v': 1.767, 'same_kind_max': 1.742, 'same_kind_median': 1.739, 'noise_max': 1.789, 'noise_median': 1.763, 'random_p95': 1.105, 'random_p05': 0.934, 'svd_share_u': 0.092, 'svd_share_v': 0.11, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g italy 7 {'question': 'italy', 'layer': 7, 'is_L_star': False, 'gain_u': 1.549, 'gain_v': 1.769, 'same_kind_max': 1.755, 'same_kind_median': 1.754, 'noise_max': 1.781, 'noise_median': 1.777, 'random_p95': 1.088, 'random_p05': 0.938, 'svd_share_u': 0.087, 'svd_share_v': 0.133, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g germany 2 {'question': 'germany', 'layer': 2, 'is_L_star': False, 'gain_u': 0.987, 'gain_v': 0.894, 'same_kind_max': 0.907, 'same_kind_median': 0.901, 'noise_max': 0.896, 'noise_median': 0.895, 'random_p95': 1.083, 'random_p05': 0.936, 'svd_share_u': 0.017, 'svd_share_v': 0.013, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': False}
+14:16:03 C2g germany 3 {'question': 'germany', 'layer': 3, 'is_L_star': False, 'gain_u': 1.062, 'gain_v': 1.04, 'same_kind_max': 1.038, 'same_kind_median': 1.037, 'noise_max': 1.031, 'noise_median': 1.028, 'random_p95': 1.092, 'random_p05': 0.933, 'svd_share_u': 0.024, 'svd_share_v': 0.02, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g germany 4 {'question': 'germany', 'layer': 4, 'is_L_star': True, 'gain_u': 1.069, 'gain_v': 1.531, 'same_kind_max': 1.556, 'same_kind_median': 1.552, 'noise_max': 1.552, 'noise_median': 1.532, 'random_p95': 1.097, 'random_p05': 0.934, 'svd_share_u': 0.028, 'svd_share_v': 0.047, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:03 C2g germany 5 {'question': 'germany', 'layer': 5, 'is_L_star': False, 'gain_u': 1.077, 'gain_v': 1.918, 'same_kind_max': 1.924, 'same_kind_median': 1.916, 'noise_max': 1.991, 'noise_median': 1.946, 'random_p95': 1.11, 'random_p05': 0.935, 'svd_share_u': 0.028, 'svd_share_v': 0.075, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g germany 6 {'question': 'germany', 'layer': 6, 'is_L_star': False, 'gain_u': 1.042, 'gain_v': 1.743, 'same_kind_max': 1.739, 'same_kind_median': 1.735, 'noise_max': 1.785, 'noise_median': 1.759, 'random_p95': 1.105, 'random_p05': 0.935, 'svd_share_u': 0.022, 'svd_share_v': 0.109, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g germany 7 {'question': 'germany', 'layer': 7, 'is_L_star': False, 'gain_u': 1.083, 'gain_v': 1.757, 'same_kind_max': 1.759, 'same_kind_median': 1.758, 'noise_max': 1.786, 'noise_median': 1.781, 'random_p95': 1.089, 'random_p05': 0.937, 'svd_share_u': 0.025, 'svd_share_v': 0.131, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': True}
+14:16:03 C2g england 2 {'question': 'england', 'layer': 2, 'is_L_star': False, 'gain_u': 0.97, 'gain_v': 0.891, 'same_kind_max': 0.9, 'same_kind_median': 0.894, 'noise_max': 0.889, 'noise_median': 0.889, 'random_p95': 1.083, 'random_p05': 0.936, 'svd_share_u': 0.012, 'svd_share_v': 0.013, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': False}
+14:16:03 C2g england 3 {'question': 'england', 'layer': 3, 'is_L_star': False, 'gain_u': 0.97, 'gain_v': 1.034, 'same_kind_max': 1.032, 'same_kind_median': 1.03, 'noise_max': 1.026, 'noise_median': 1.023, 'random_p95': 1.09, 'random_p05': 0.934, 'svd_share_u': 0.013, 'svd_share_v': 0.021, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g england 4 {'question': 'england', 'layer': 4, 'is_L_star': True, 'gain_u': 0.949, 'gain_v': 1.541, 'same_kind_max': 1.557, 'same_kind_median': 1.554, 'noise_max': 1.554, 'noise_median': 1.535, 'random_p95': 1.096, 'random_p05': 0.934, 'svd_share_u': 0.012, 'svd_share_v': 0.048, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': False}
+14:16:03 C2g england 5 {'question': 'england', 'layer': 5, 'is_L_star': False, 'gain_u': 0.972, 'gain_v': 1.924, 'same_kind_max': 1.925, 'same_kind_median': 1.917, 'noise_max': 1.992, 'noise_median': 1.944, 'random_p95': 1.108, 'random_p05': 0.935, 'svd_share_u': 0.014, 'svd_share_v': 0.075, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g england 6 {'question': 'england', 'layer': 6, 'is_L_star': False, 'gain_u': 0.921, 'gain_v': 1.734, 'same_kind_max': 1.739, 'same_kind_median': 1.736, 'noise_max': 1.788, 'noise_median': 1.761, 'random_p95': 1.103, 'random_p05': 0.935, 'svd_share_u': 0.01, 'svd_share_v': 0.107, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g england 7 {'question': 'england', 'layer': 7, 'is_L_star': False, 'gain_u': 0.965, 'gain_v': 1.774, 'same_kind_max': 1.772, 'same_kind_median': 1.77, 'noise_max': 1.797, 'noise_median': 1.793, 'random_p95': 1.091, 'random_p05': 0.936, 'svd_share_u': 0.014, 'svd_share_v': 0.132, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g russia 2 {'question': 'russia', 'layer': 2, 'is_L_star': False, 'gain_u': 1.087, 'gain_v': 0.897, 'same_kind_max': 0.904, 'same_kind_median': 0.899, 'noise_max': 0.894, 'noise_median': 0.893, 'random_p95': 1.083, 'random_p05': 0.936, 'svd_share_u': 0.021, 'svd_share_v': 0.013, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:03 C2g russia 3 {'question': 'russia', 'layer': 3, 'is_L_star': False, 'gain_u': 1.078, 'gain_v': 1.048, 'same_kind_max': 1.047, 'same_kind_median': 1.045, 'noise_max': 1.039, 'noise_median': 1.035, 'random_p95': 1.092, 'random_p05': 0.933, 'svd_share_u': 0.018, 'svd_share_v': 0.021, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g russia 4 {'question': 'russia', 'layer': 4, 'is_L_star': True, 'gain_u': 1.065, 'gain_v': 1.559, 'same_kind_max': 1.565, 'same_kind_median': 1.562, 'noise_max': 1.561, 'noise_median': 1.541, 'random_p95': 1.098, 'random_p05': 0.934, 'svd_share_u': 0.026, 'svd_share_v': 0.048, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.019, 'svd_u_above_random_p95': True}
+14:16:03 C2g russia 5 {'question': 'russia', 'layer': 5, 'is_L_star': False, 'gain_u': 0.962, 'gain_v': 1.917, 'same_kind_max': 1.931, 'same_kind_median': 1.922, 'noise_max': 1.998, 'noise_median': 1.951, 'random_p95': 1.109, 'random_p05': 0.935, 'svd_share_u': 0.017, 'svd_share_v': 0.075, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:03 C2g russia 6 {'question': 'russia', 'layer': 6, 'is_L_star': False, 'gain_u': 1.035, 'gain_v': 1.727, 'same_kind_max': 1.732, 'same_kind_median': 1.728, 'noise_max': 1.778, 'noise_median': 1.751, 'random_p95': 1.103, 'random_p05': 0.934, 'svd_share_u': 0.019, 'svd_share_v': 0.106, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:04 C2g russia 7 {'question': 'russia', 'layer': 7, 'is_L_star': False, 'gain_u': 1.003, 'gain_v': 1.759, 'same_kind_max': 1.758, 'same_kind_median': 1.757, 'noise_max': 1.784, 'noise_median': 1.779, 'random_p95': 1.089, 'random_p05': 0.936, 'svd_share_u': 0.015, 'svd_share_v': 0.131, 'svd_share_random_median': 0.013, 'svd_share_random_p95': 0.02, 'svd_u_above_random_p95': False}
+14:16:04 stage c2g done in 2s
+14:16:04 stage c3
+14:16:04 C3a lens france japan {'all_jaccard': 0.7426, 'all_null_mean': 0.0124, 'all_null_p95': 0.0213, 'all_p': 0.001, 'all_shared': 225}
+14:16:05 C3a lens france italy {'all_jaccard': 0.8526, 'all_null_mean': 0.012, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 243}
+14:16:05 C3a lens france germany {'all_jaccard': 0.8526, 'all_null_mean': 0.0121, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 243}
+14:16:06 C3a lens france england {'all_jaccard': 0.7255, 'all_null_mean': 0.012, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 222}
+14:16:06 C3a lens france russia {'all_jaccard': 0.7718, 'all_null_mean': 0.012, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 230}
+14:16:07 C3a lens japan italy {'all_jaccard': 0.76, 'all_null_mean': 0.0119, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 228}
+14:16:07 C3a lens japan germany {'all_jaccard': 0.7959, 'all_null_mean': 0.0122, 'all_null_p95': 0.0213, 'all_p': 0.001, 'all_shared': 234}
+14:16:08 C3a lens japan england {'all_jaccard': 0.6656, 'all_null_mean': 0.0124, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 211}
+14:16:08 C3a lens japan russia {'all_jaccard': 0.7542, 'all_null_mean': 0.0122, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 227}
+14:16:09 C3a lens italy germany {'all_jaccard': 0.8397, 'all_null_mean': 0.0123, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 241}
+14:16:09 C3a lens italy england {'all_jaccard': 0.7199, 'all_null_mean': 0.0122, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 221}
+14:16:10 C3a lens italy russia {'all_jaccard': 0.7542, 'all_null_mean': 0.012, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 227}
+14:16:10 C3a lens germany england {'all_jaccard': 0.6977, 'all_null_mean': 0.0123, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 217}
+14:16:11 C3a lens germany russia {'all_jaccard': 0.802, 'all_null_mean': 0.0119, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 235}
+14:16:11 C3a lens england russia {'all_jaccard': 0.65, 'all_null_mean': 0.0119, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 208}
+14:16:11 C3b lens france {'target': 'lens', 'question': 'france', 'shared_size': 257, 'shared_neurons': 249, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -1.402, 'drop_hop2': -0.135, 'ctrl_twohop_p95': 0.443, 'ctrl_twohop_median': -0.052, 'ctrl_hop2_median': -0.251, 'ctrl_hop2_p95': 0.539, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:12 C3b lens japan {'target': 'lens', 'question': 'japan', 'shared_size': 264, 'shared_neurons': 256, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': 0.111, 'drop_hop2': 0.794, 'ctrl_twohop_p95': 0.404, 'ctrl_twohop_median': 0.083, 'ctrl_hop2_median': -0.473, 'ctrl_hop2_p95': 0.388, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:12 C3b lens italy {'target': 'lens', 'question': 'italy', 'shared_size': 261, 'shared_neurons': 254, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -0.004, 'drop_hop2': 0.578, 'ctrl_twohop_p95': 0.347, 'ctrl_twohop_median': -0.03, 'ctrl_hop2_median': -0.212, 'ctrl_hop2_p95': 0.325, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:12 C3b lens germany {'target': 'lens', 'question': 'germany', 'shared_size': 257, 'shared_neurons': 250, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': 0.122, 'drop_hop2': -0.292, 'ctrl_twohop_p95': 0.408, 'ctrl_twohop_median': 0.093, 'ctrl_hop2_median': 0.076, 'ctrl_hop2_p95': 0.628, 'pass_i': False, 'pass_ii': True, 'passes': False}
+14:16:13 C3b lens england {'target': 'lens', 'question': 'england', 'shared_size': 256, 'shared_neurons': 249, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -1.354, 'drop_hop2': -3.432, 'ctrl_twohop_p95': 0.373, 'ctrl_twohop_median': -0.005, 'ctrl_hop2_median': -0.579, 'ctrl_hop2_p95': 0.563, 'pass_i': False, 'pass_ii': True, 'passes': False}
+14:16:13 C3b lens russia {'target': 'lens', 'question': 'russia', 'shared_size': 259, 'shared_neurons': 251, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -0.336, 'drop_hop2': 0.784, 'ctrl_twohop_p95': 0.309, 'ctrl_twohop_median': -0.246, 'ctrl_hop2_median': 0.074, 'ctrl_hop2_p95': 0.646, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:15 C3d lens sky {'passes_C2': 'False', 'in_positive_shared': 43, 'jaccard_france': 0.0798, 'jaccard_japan': 0.0887, 'jaccard_italy': 0.0864, 'jaccard_germany': 0.0887, 'jaccard_england': 0.0864, 'jaccard_russia': 0.0932}
+14:16:16 C3d lens grass {'passes_C2': 'False', 'in_positive_shared': 34, 'jaccard_france': 0.0645, 'jaccard_japan': 0.0732, 'jaccard_italy': 0.0667, 'jaccard_germany': 0.071, 'jaccard_england': 0.0667, 'jaccard_russia': 0.0754}
+14:16:16 C3 verdict lens ['no_carriers'] {'shared_min_loo': 3, 'shared_heads_any_loo': ['H0.1', 'H0.9', 'H0.11', 'H2.5', 'H3.0', 'H3.3', 'H3.8', 'H3.11', 'H4.7'], 'broadcast_gpt2': ['H6.2', 'H6.6', 'H7.6', 'H10.8'], 'overlap_loo_shared_gpt2': [], 'overlap_any_carrier_gpt2': [], 'n_positives': 6, 'n_passing_i_and_ii': 0, 'n_failing_i': 6, 'own_sets_passing_C2': 0, 'rules': {'shared': False, 'separate': False, 'no_carriers': True}, 'verdict': ['no_carriers']}
+14:16:17 C3a fit france japan {'all_jaccard': 0.3167, 'all_null_mean': 0.0116, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 127}
+14:16:17 C3a fit france italy {'all_jaccard': 0.2279, 'all_null_mean': 0.0114, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 98}
+14:16:18 C3a fit france germany {'all_jaccard': 0.3167, 'all_null_mean': 0.0115, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 127}
+14:16:18 C3a fit france england {'all_jaccard': 0.4309, 'all_null_mean': 0.0117, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 159}
+14:16:19 C3a fit france russia {'all_jaccard': 0.4005, 'all_null_mean': 0.0117, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 151}
+14:16:19 C3a fit japan italy {'all_jaccard': 0.2754, 'all_null_mean': 0.0124, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 114}
+14:16:20 C3a fit japan germany {'all_jaccard': 0.3401, 'all_null_mean': 0.0119, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 134}
+14:16:20 C3a fit japan england {'all_jaccard': 0.3233, 'all_null_mean': 0.0118, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 129}
+14:16:21 C3a fit japan russia {'all_jaccard': 0.3504, 'all_null_mean': 0.0119, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 137}
+14:16:21 C3a fit italy germany {'all_jaccard': 0.2601, 'all_null_mean': 0.0117, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 109}
+14:16:22 C3a fit italy england {'all_jaccard': 0.2816, 'all_null_mean': 0.0118, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 116}
+14:16:22 C3a fit italy russia {'all_jaccard': 0.2453, 'all_null_mean': 0.0115, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 104}
+14:16:23 C3a fit germany england {'all_jaccard': 0.3538, 'all_null_mean': 0.0117, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 138}
+14:16:23 C3a fit germany russia {'all_jaccard': 0.3573, 'all_null_mean': 0.0122, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 139}
+14:16:24 C3a fit england russia {'all_jaccard': 0.3931, 'all_null_mean': 0.0118, 'all_null_p95': 0.0193, 'all_p': 0.001, 'all_shared': 149}
+14:16:24 C3b fit france {'target': 'fit', 'question': 'france', 'shared_size': 192, 'shared_neurons': 184, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -53.377, 'drop_hop2': 0.676, 'ctrl_twohop_p95': 0.156, 'ctrl_twohop_median': -0.144, 'ctrl_hop2_median': -0.521, 'ctrl_hop2_p95': 0.651, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:24 C3b fit japan {'target': 'fit', 'question': 'japan', 'shared_size': 196, 'shared_neurons': 189, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -2.021, 'drop_hop2': 0.949, 'ctrl_twohop_p95': 0.312, 'ctrl_twohop_median': 0.095, 'ctrl_hop2_median': -0.189, 'ctrl_hop2_p95': 0.666, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:24 C3b fit italy {'target': 'fit', 'question': 'italy', 'shared_size': 209, 'shared_neurons': 201, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -18.213, 'drop_hop2': 0.863, 'ctrl_twohop_p95': 0.594, 'ctrl_twohop_median': 0.199, 'ctrl_hop2_median': 0.332, 'ctrl_hop2_p95': 0.782, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:25 C3b fit germany {'target': 'fit', 'question': 'germany', 'shared_size': 191, 'shared_neurons': 183, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -2.437, 'drop_hop2': 0.645, 'ctrl_twohop_p95': 0.316, 'ctrl_twohop_median': 0.023, 'ctrl_hop2_median': -0.362, 'ctrl_hop2_p95': 0.58, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:25 C3b fit england {'target': 'fit', 'question': 'england', 'shared_size': 186, 'shared_neurons': 179, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -5.112, 'drop_hop2': -0.403, 'ctrl_twohop_p95': 0.326, 'ctrl_twohop_median': -0.122, 'ctrl_hop2_median': -0.375, 'ctrl_hop2_p95': 0.615, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:25 C3b fit russia {'target': 'fit', 'question': 'russia', 'shared_size': 184, 'shared_neurons': 177, 'P_twohop': 0.0, 'P_hop2': 0.0, 'drop_twohop': -26.186, 'drop_hop2': 0.914, 'ctrl_twohop_p95': 0.332, 'ctrl_twohop_median': -0.089, 'ctrl_hop2_median': -0.6, 'ctrl_hop2_p95': 0.526, 'pass_i': False, 'pass_ii': False, 'passes': False}
+14:16:27 C3d fit sky {'passes_C2': 'False', 'in_positive_shared': 39, 'jaccard_france': 0.0909, 'jaccard_japan': 0.0624, 'jaccard_italy': 0.0602, 'jaccard_germany': 0.0667, 'jaccard_england': 0.0932, 'jaccard_russia': 0.0954}
+14:16:28 C3d fit grass {'passes_C2': 'True', 'in_positive_shared': 39, 'jaccard_france': 0.0864, 'jaccard_japan': 0.0645, 'jaccard_italy': 0.0667, 'jaccard_germany': 0.0667, 'jaccard_england': 0.0909, 'jaccard_russia': 0.1}
+14:16:28 C3 verdict fit ['no_carriers'] {'shared_min_loo': 3, 'shared_heads_any_loo': ['H2.2', 'H2.4', 'H2.6', 'H3.3', 'H3.7', 'H4.1', 'H4.3', 'H4.11'], 'broadcast_gpt2': ['H6.2', 'H6.6', 'H7.6', 'H10.8'], 'overlap_loo_shared_gpt2': [], 'overlap_any_carrier_gpt2': [], 'n_positives': 6, 'n_passing_i_and_ii': 0, 'n_failing_i': 6, 'own_sets_passing_C2': 1, 'rules': {'shared': False, 'separate': False, 'no_carriers': True}, 'verdict': ['no_carriers']}
+14:16:28 stage c3 done in 25s
+14:16:28 DONE

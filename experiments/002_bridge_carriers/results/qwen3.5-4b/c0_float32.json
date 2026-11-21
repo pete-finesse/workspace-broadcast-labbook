@@ -1,0 +1,18 @@
+{
+ "dtype": "float32",
+ "kept_positives": [
+  "spider",
+  "hockey",
+  "york",
+  "colosseum",
+  "gates",
+  "mozart"
+ ],
+ "kept_bystanders": [
+  "federer",
+  "mishima",
+  "halloween"
+ ],
+ "dropped": [],
+ "enough": true
+}
