@@ -53,14 +53,14 @@ def main():
         return
 
     if args.text and "passages" not in out:
-        from wsb.text import articles, passage_ids, wikitext_lines
+        from wsb.text import articles, chunks, wikitext_lines
         t = cfg["text"]
         arts = articles(wikitext_lines())
-        keep = [(i, ids) for i, a in enumerate(arts) if (ids := passage_ids(tok, a, t["passage_tokens"])) is not None]
+        keep = [((i, j), ids) for i, a in enumerate(arts) for j, ids in enumerate(chunks(tok, a, t["passage_tokens"]))]
         rng = random.Random(seed + 20)
         chosen = sorted(rng.sample(keep, t["n_passages"]))
-        out["n_articles"], out["n_articles_long_enough"] = len(arts), len(keep)
-        out["passages"] = [dict(article=i, ids=ids,
+        out["n_articles"], out["n_chunks"] = len(arts), len(keep)
+        out["passages"] = [dict(article=i[0], chunk=i[1], ids=ids,
                                 positions=sorted(rng.sample(range(t["first_position"], t["passage_tokens"]),
                                                             t["positions_per_passage"])))
                            for i, ids in chosen]

@@ -23,8 +23,12 @@ populations:
 text:                          # A1c and A3
   source: Salesforce/wikitext wikitext-103-raw-v1 validation (local parquet)
   n_passages: 200
-  passage_tokens: 128          # first 128 tokens of the article (BOS first if the tokenizer has one)
-  article_rule: "an article starts at a line ' = Title = ' (single '='); kept if it has >= 128 tokens"
+  passage_tokens: 128          # 128 consecutive tokens (BOS first if the tokenizer has one; Qwen3.5 has none)
+  article_rule: "an article starts at a line ' = Title = ' (single '=')"
+  # Changed before any A1c/A3 run: the validation split has only 60 articles with >= 128 tokens, so
+  # one passage per article cannot give 200. Passages = a uniform sample of the article chunks
+  # (consecutive non-overlapping 128-token pieces from each article's start; 2015 chunks for Qwen3.5).
+  passage_rule: "uniform sample (seed + 20) of 200 article chunks"
   positions_per_passage: 20    # sampled without replacement from positions 8..127
   first_position: 8
 

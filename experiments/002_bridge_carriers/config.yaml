@@ -1,0 +1,45 @@
+# Part B: which components carry the consulted bridges, and are they shared?
+# Questions and saved scores: src/wsb/questions.py (copied from consulted-bridges @ 3ef72b3c).
+model: qwen3.5-4b
+seed: 20261121
+
+windows:
+  # window of a question = bridge onset .. answer onset - 1, both from the saved v4 card
+  # (answer onset from the answer's own part, sustained rule). Edit positions: q_start to the end.
+  source: saved card4 values in questions.py
+
+b0:
+  dtypes: [bfloat16, float32]  # the saved scores were made in bfloat16
+  tolerance: 0.10
+  # Pass = for every positive question, P_base and the like-for-like needed-early drop (best 6-layer
+  # scorecard window ending before the answer onset) are both within 0.10 of the saved values.
+  # Also reported against the saved needed-early value: the drop from removing the bridge over the
+  # whole window (bridge onset .. answer onset - 1).
+  analysis_dtype_rule: "B1-B3 run in float32 if float32 also passes B0, else in bfloat16"
+
+b1:
+  n_random: 2000               # isotropic random directions; their median in-context gain is the unit
+  svd_k: 10                    # top right singular vectors of the local MLP Jacobian (randomised SVD)
+  svd_q: 30                    # randomised SVD oversampled rank
+  svd_niter: 6
+  # vectors: each bridge word, each same-kind control, the 12 saved everyday words (first piece of " w")
+
+b2:
+  target: "<v_bridge, h> at the last prompt position, after block (answer onset - 1); v_bridge = unit lens vector of the bridge's first word's first piece at that layer"
+  attribution: "gradient x output, summed over prompt positions; heads at the input of their output projection (after the output gate), neurons at the input of the MLP down projection; layers 0..(answer onset - 1); ranked by signed value, largest first"
+  n_heads: 8                   # heads of both kinds ranked together
+  n_neurons: 256
+  zero_positions: prompt       # zeroed at every prompt position
+  n_controls: 20               # random sets matched in layer and size (excluding the carriers)
+  pass_rule: "carrier drop above the controls' 95th percentile for the target AND for P(answer)"
+  drop: "1 - after / before (unclamped)"
+
+b3:
+  null_draws: 1000             # (a) Jaccard null: components relabelled at random within each layer
+  shared_min: 3                # (b) leave-one-out shared set: in the carrier sets of >= 3 of the other 5
+  n_controls: 20
+  rules:
+    shared: "in >= 4 of 6 questions: (i) the LOO shared set drops two-hop P(answer) by more than its controls' 95th percentile and (ii) its hop-2 drop is less than half its two-hop drop"
+    separate: "(i) fails in >= 3 of 6 while each question's own carrier set passes B2"
+    no_carriers: "most (>= 4 of 6) own carrier sets fail B2; then the other two readings don't apply"
+    empty_shared_set: "counts as failing (i)"

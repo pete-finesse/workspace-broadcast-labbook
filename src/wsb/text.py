@@ -32,6 +32,14 @@ def articles(lines: list[str]) -> list[str]:
     return [a.strip() for a in out]
 
 
+def chunks(tok, text: str, n_tokens: int) -> list[list[int]]:
+    """Consecutive non-overlapping n_tokens-token chunks of an article, from its start (BOS first if any)."""
+    bos = [tok.bos_token_id] if tok.bos_token_id is not None else []
+    ids = tok(text, add_special_tokens=False)["input_ids"]
+    m = n_tokens - len(bos)
+    return [bos + ids[i:i + m] for i in range(0, len(ids) - m + 1, m)]
+
+
 def passage_ids(tok, text: str, n_tokens: int) -> list[int] | None:
     bos = [tok.bos_token_id] if tok.bos_token_id is not None else []
     ids = bos + tok(text, add_special_tokens=False)["input_ids"]

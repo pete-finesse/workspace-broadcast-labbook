@@ -175,6 +175,10 @@ class Arch:
 
     # ---- lens ----------------------------------------------------------------------------------
     def J(self, l: int) -> torch.Tensor:
+        """J_l. The final layer has no fitted J (it is the fitting target): the identity, as in
+        consulted-bridges' JLens (layers without a J_l use the plain logit-lens direction)."""
+        if l not in self.lens.jacobians and l == self.n_layers - 1:
+            return torch.eye(self.d, device=self.device)
         return self.lens.jacobians[l].to(self.device).float()
 
     def lens_vectors(self, l: int, token_ids) -> torch.Tensor:
