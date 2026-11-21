@@ -199,3 +199,6 @@ S4 restart. S8 ran alongside S4, so the two shared the GPU.
 - **Natural prompts** for York use universities and for Gates and Mozart people born in the city. For four
   of Mozart's six, the model does not give the city's letter with P ≥ 0.5, so those pairs were dropped by
   the rule.
+- **S6 shared-set threshold.** The rule's worked case in config.yaml is "6 usable: 3 of 5". With Gates not usable,
+  only 4 other usable questions remain. The config, fixed before any run, says "at least half of the other
+  usable questions", so S6 used at least 2 of the other 4.
