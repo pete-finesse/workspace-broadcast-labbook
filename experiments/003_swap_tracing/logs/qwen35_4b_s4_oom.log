@@ -1,0 +1,81 @@
+17:46:58 loading qwen3.5-4b
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/426 [00:00<00:11, 37.11it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:06, 60.30it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:06, 59.33it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:06, 59.56it/s]Loading weights:  11%|█         | 46/426 [00:00<00:06, 59.04it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:05, 71.55it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:06, 55.92it/s]Loading weights:  21%|██        | 89/426 [00:01<00:06, 52.03it/s]Loading weights:  22%|██▏       | 95/426 [00:01<00:06, 53.27it/s]Loading weights:  24%|██▎       | 101/426 [00:01<00:05, 54.46it/s]Loading weights:  27%|██▋       | 117/426 [00:01<00:04, 63.72it/s]Loading weights:  30%|███       | 128/426 [00:02<00:04, 60.90it/s]Loading weights:  33%|███▎      | 142/426 [00:02<00:03, 74.29it/s]Loading weights:  35%|███▌      | 151/426 [00:02<00:05, 47.80it/s]Loading weights:  38%|███▊      | 162/426 [00:02<00:04, 57.46it/s]Loading weights:  40%|███▉      | 170/426 [00:02<00:04, 52.40it/s]Loading weights:  42%|████▏     | 181/426 [00:03<00:05, 46.15it/s]Loading weights:  44%|████▍     | 187/426 [00:03<00:05, 42.14it/s]Loading weights:  46%|████▌     | 195/426 [00:03<00:04, 48.38it/s]Loading weights:  47%|████▋     | 201/426 [00:03<00:06, 36.62it/s]Loading weights:  48%|████▊     | 206/426 [00:03<00:05, 38.18it/s]Loading weights:  52%|█████▏    | 220/426 [00:04<00:04, 42.12it/s]Loading weights:  55%|█████▍    | 234/426 [00:04<00:03, 50.14it/s]Loading weights:  58%|█████▊    | 248/426 [00:04<00:02, 63.92it/s]Loading weights:  60%|██████    | 256/426 [00:04<00:03, 48.49it/s]Loading weights:  64%|██████▍   | 273/426 [00:05<00:02, 51.23it/s]Loading weights:  67%|██████▋   | 287/426 [00:05<00:02, 56.96it/s]Loading weights:  72%|███████▏  | 305/426 [00:05<00:01, 66.33it/s]Loading weights:  73%|███████▎  | 313/426 [00:05<00:01, 66.34it/s]Loading weights:  77%|███████▋  | 326/426 [00:05<00:01, 66.66it/s]Loading weights:  78%|███████▊  | 333/426 [00:06<00:01, 56.90it/s]Loading weights:  81%|████████  | 343/426 [00:06<00:01, 55.35it/s]Loading weights:  82%|████████▏ | 351/426 [00:06<00:01, 58.53it/s]Loading weights:  84%|████████▍ | 359/426 [00:06<00:01, 53.66it/s]Loading weights:  86%|████████▌ | 365/426 [00:06<00:01, 53.65it/s]Loading weights:  89%|████████▉ | 379/426 [00:06<00:00, 60.92it/s]Loading weights:  91%|█████████ | 386/426 [00:07<00:00, 51.82it/s]Loading weights:  93%|█████████▎| 396/426 [00:07<00:00, 60.54it/s]Loading weights:  95%|█████████▍| 403/426 [00:07<00:00, 51.61it/s]Loading weights:  96%|█████████▋| 411/426 [00:07<00:00, 47.98it/s]Loading weights:  98%|█████████▊| 417/426 [00:07<00:00, 42.05it/s]Loading weights: 100%|██████████| 426/426 [00:07<00:00, 54.61it/s]
+17:49:06 stage s4
+17:49:06 S4 spider done already
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+Traceback (most recent call last):
+  File "/workspace/wsb/experiments/003_swap_tracing/run.py", line 840, in <module>
+    main()
+  File "/workspace/wsb/experiments/003_swap_tracing/run.py", line 834, in main
+    globals()[f"stage_{s}"](c)
+  File "/workspace/wsb/experiments/003_swap_tracing/run.py", line 449, in stage_s4
+    tr = trace_swap(c, k, pt, text, pos, layers)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/wsb/experiments/003_swap_tracing/run.py", line 312, in trace_swap
+    suff = batch_ld(a, P, [[(kd, l, i, p, 1)] for kd, l, i, p in comps], [A, B], [], te, to, cf["batch"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/wsb/src/wsb/swap.py", line 145, in batch_ld
+    lg = arch.model(input_ids=ids).logits[:, -1].float()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1698, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1273, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 121, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 882, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 632, in forward
+    core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 1051, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 415, in torch_chunk_gated_delta_rule
+    last_recurrent_state = last_recurrent_state * chunk_decay[:, :, i] + key[:, :, i].transpose(-1, -2) @ v_new
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 406.56 MiB is free. Process 10917 has 34.51 GiB memory in use. Including non-PyTorch memory, this process has 44.26 GiB memory in use. Of the allocated memory 41.92 GiB is allocated by PyTorch, and 1.67 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
