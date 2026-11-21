@@ -5,6 +5,11 @@
   "peak_layer": 29,
   "mlp_rows_band_max": 1.9330291152000427
  },
+ "A1c": {
+  "J_band_peak": 1.098138153553009,
+  "peak_layer": 29,
+  "mlp_rows_band_max": 1.1745669841766357
+ },
  "A2_by_pool": {
   "full": {
    "replicates": false,
@@ -44,6 +49,13 @@
  "A2": {
   "replicates": false,
   "pool": "full"
+ },
+ "A3": {
+  "replicates": false,
+  "layers_below_p5": [],
+  "top1_changed_broadcast": 0.06148437410593033,
+  "top1_changed_controls_median": 0.06207031011581421,
+  "min_recall_broadcast": 0.9038400053977966
  },
  "stop": true
 }

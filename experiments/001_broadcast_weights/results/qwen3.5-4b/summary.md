@@ -104,6 +104,31 @@ Median gain (random = 1). Source layer l, MLP of layer l+1.
 
 **A1 rule:** J band peak 1.93 at L29 (needs ≥ 3); MLP-row gain max in band 1.93 (needs ≤ 1.5) → **does not replicate**.
 
+## A1c · MLP gain in context
+
+Median gain (random = 1). Source layer l, MLP of layer l+1.
+
+| layer | in band | J | MLP rows | random |
+|---|---|---|---|---|
+| 0 |  | 1.03 | 1.00 | 1.00 |
+| 2 |  | 0.79 | 1.02 | 1.00 |
+| 4 |  | 0.64 | 1.05 | 1.00 |
+| 6 |  | 0.53 | 1.10 | 1.00 |
+| 8 |  | 0.60 | 1.13 | 1.00 |
+| 10 |  | 0.64 | 1.10 | 1.00 |
+| 12 | yes | 0.66 | 1.12 | 1.00 |
+| 14 | yes | 0.72 | 1.12 | 1.00 |
+| 16 | yes | 0.80 | 1.14 | 1.00 |
+| 18 | yes | 0.88 | 1.02 | 1.00 |
+| 20 | yes | 0.95 | 1.05 | 1.00 |
+| 22 | yes | 1.01 | 1.03 | 1.00 |
+| 24 | yes | 1.03 | 1.06 | 1.00 |
+| 26 | yes | 1.02 | 1.01 | 1.00 |
+| 28 | yes | 1.04 | 0.98 | 1.00 |
+| 29 | yes | 1.10 | 0.96 | 1.00 |
+
+A1c (no rule): J band peak 1.10 at L29.
+
 ## A2 · Broadcast heads
 
 Per pool and population: its broadcast heads (best ceil(5%) by worse rank, ≥ 4), median [IQR] of their gain and label preservation on that population.
@@ -124,6 +149,24 @@ A2 rule on the full pool: vs J_rot: gain above, LP above; vs mlp_rows: gain not 
 A2 rule on the linear pool: vs J_rot: gain above, LP above; vs mlp_rows: gain not above, LP not above; vs random: gain above, LP above → **does not replicate**.
 
 **A2 verdict (judged on the full pool): does not replicate.**
+
+## A3 · Ablating the full-attention broadcast heads
+
+| layer | recall@25, broadcast | controls median | controls 5th pct | below 5th pct |
+|---|---|---|---|---|
+| 12 | 1.000 | 1.000 | 1.000 |  |
+| 14 | 1.000 | 1.000 | 1.000 |  |
+| 16 | 1.000 | 1.000 | 1.000 |  |
+| 18 | 1.000 | 1.000 | 1.000 |  |
+| 20 | 0.923 | 0.891 | 0.872 |  |
+| 22 | 0.926 | 0.911 | 0.886 |  |
+| 24 | 0.913 | 0.902 | 0.879 |  |
+| 26 | 0.913 | 0.901 | 0.875 |  |
+| 28 | 0.908 | 0.905 | 0.880 |  |
+| 29 | 0.913 | 0.910 | 0.888 |  |
+
+Top-1 next token changed at 0.061 of positions (controls median 0.062).
+**A3 rule:** below the controls' 5th percentile at 0 band layers [] → **does not replicate**.
 
 **Stop point (A1 and A2 both fail): yes.**
 
