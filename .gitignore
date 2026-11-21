@@ -1,0 +1,32 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Weights, caches and large downloads
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Local scratch
+scratch/
+tmp/
+
+# Cached activations
+experiments/*/cache/
