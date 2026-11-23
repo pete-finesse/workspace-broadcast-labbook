@@ -189,3 +189,126 @@ def relay_share(arch: Arch, A: dict, B: dict, l: int, h: int, p: int, swapped) -
     if float(dz @ dz) == 0:
         return float("nan")
     return float(c[sw].sum(0) @ dz / (dz @ dz)) if sw else 0.0
+
+
+# ---- two targets: the answer (LD at the last position) and content (residual . d at readout positions) ----
+
+@torch.no_grad()
+def record2(arch: Arch, prompt: Prompt, edits=(), attn=False, resid_layers=(), mlp_in=False):
+    """As `record`, plus R[l] = the residual after block l (after any edit at l) for l in resid_layers, and
+    with mlp_in=True I[l] = the residual each MLP reads (its pre-norm's input)."""
+    a = arch
+    with ExitStack() as st:
+        st.enter_context(residual_edits(a, list(edits)))
+        rec = dict(R={}, I={})
+        hs = []
+        for l in resid_layers:
+            hs.append(a.blocks[l].register_forward_hook(
+                lambda _m, _i, o, l=l: rec["R"].__setitem__(l, (o[0] if isinstance(o, tuple) else o)[0].float().clone())))
+        if mlp_in:
+            for l in range(a.n_layers):
+                hs.append(a.mlp_in_norm(l).register_forward_pre_hook(
+                    lambda _m, args, l=l: rec["I"].__setitem__(l, args[0][0].float().clone())))
+        try:
+            base = record(a, prompt, (), attn)
+        finally:
+            for h in hs:
+                h.remove()
+    base.update(rec)
+    return base
+
+
+@torch.no_grad()
+def batch_targets(arch: Arch, prompt: Prompt, rows, sources, edits, t_exp: int, t_orig: int, layer: int, d,
+                  positions, batch: int = 128):
+    """For each row of patches: LD at the last position, and <h_layer[p], d> at each p in positions."""
+    lds, cs = [], []
+    for i in range(0, len(rows), batch):
+        chunk = rows[i:i + batch]
+        ids = torch.tensor([prompt.ids] * len(chunk), device=arch.device)
+        store = {}
+        with residual_edits(arch, list(edits)), patched(arch, chunk, sources, prompt.n):
+            h = arch.blocks[layer].register_forward_hook(
+                lambda _m, _i, o: store.__setitem__("h", (o[0] if isinstance(o, tuple) else o)[:, positions].float()))
+            try:
+                lg = arch.model(input_ids=ids).logits[:, -1].float()
+            finally:
+                h.remove()
+        lds += (lg[:, t_exp] - lg[:, t_orig]).tolist()
+        cs += (store["h"] @ d.float()).tolist()
+    return lds, cs
+
+
+def attribution2(arch: Arch, prompt: Prompt, A: dict, B: dict, t_exp: int, t_orig: int, layer: int, d, positions):
+    """Gradient (in run A) x (B - A) for both targets: LD, and sum_p <h_layer[p], d>.
+    Returns {target: dict(head={l: [T, H]}, mlp={l: [T]}, neuron={l: [T, n]})}."""
+    a = arch
+    store, hs = {}, []
+    for l in range(a.n_layers):
+        m = _mods(a, l)
+
+        def pre(_m, args, key):
+            x = args[0]
+            x.retain_grad()
+            store[key] = x
+        hs.append(m["head"].register_forward_pre_hook(lambda _m, args, l=l: pre(_m, args, ("Z", l))))
+        hs.append(m["neuron"].register_forward_pre_hook(lambda _m, args, l=l: pre(_m, args, ("N", l))))
+
+        def post(_m, _i, o, l=l):
+            o.retain_grad()
+            store[("M", l)] = o
+        hs.append(m["mlp"].register_forward_hook(post))
+    res = {}
+    hs.append(a.blocks[layer].register_forward_hook(
+        lambda _m, _i, o: res.__setitem__("h", o[0] if isinstance(o, tuple) else o)))
+    out = {}
+    try:
+        with torch.enable_grad():
+            emb = a.embed(torch.tensor([prompt.ids], device=a.device)).detach().requires_grad_(True)
+            lg = a.model(inputs_embeds=emb).logits[0, -1].float()
+            targets = dict(A=lg[t_exp] - lg[t_orig], C=(res["h"][0, positions].float() @ d.float()).sum())
+            for ti, (name, T) in enumerate(targets.items()):
+                for x in store.values():
+                    if x.grad is not None:
+                        x.grad = None
+                T.backward(retain_graph=ti == 0)
+                o = dict(head={}, mlp={}, neuron={})
+                for (kind, l), x in store.items():
+                    g = x.grad[0].float() if x.grad is not None else torch.zeros_like(x[0], dtype=torch.float)
+                    if kind == "Z":
+                        _, H, hd = a.head_layout(l)
+                        o["head"][l] = (g * (B["Z"][l] - A["Z"][l])).reshape(-1, H, hd).sum(-1)
+                    elif kind == "N":
+                        o["neuron"][l] = g * (B["N"][l] - A["N"][l])
+                    else:
+                        o["mlp"][l] = (g * (B["M"][l] - A["M"][l])).sum(-1)
+                out[name] = o
+    finally:
+        for h in hs:
+            h.remove()
+    return out
+
+
+def head_split(arch: Arch, A: dict, B: dict, l: int, h: int, p: int, clue):
+    """A softmax head's delta at position p, split into values changing, attention changing and gate changing,
+    each as its projection share on the delta; and the share from source positions in `clue`."""
+    _, H, hd = arch.head_layout(l)
+    rep = H // A["V"][l].shape[1]
+    one = torch.ones(hd, device=A["V"][l].device)
+    gA = A["G"][l][p, h] if l in A["G"] else one
+    gB = B["G"][l][p, h] if l in B["G"] else one
+    aA, aB = A["A"][l][h, p], B["A"][l][h, p]                      # [T]
+    vA, vB = A["V"][l][:, h // rep], B["V"][l][:, h // rep]        # [T, hd]
+    zA = gA * (aA[:, None] * vA).sum(0)
+    zB = gB * (aB[:, None] * vB).sum(0)
+    dz = zB - zA
+    nn_ = float(dz @ dz)
+    if nn_ == 0:
+        return dict(values=float("nan"), attention=float("nan"), gate=float("nan"), clue=float("nan"))
+    val = gA * (aA[:, None] * (vB - vA)).sum(0)
+    att = gA * ((aB - aA)[:, None] * vB).sum(0)
+    gat = (gB - gA) * (aB[:, None] * vB).sum(0)
+    per = gB[None] * aB[:, None] * vB - gA[None] * aA[:, None] * vA  # per source position
+    cl = [s for s in clue if s <= p]
+    return dict(values=float(val @ dz) / nn_, attention=float(att @ dz) / nn_, gate=float(gat @ dz) / nn_,
+                clue=float(per[cl].sum(0) @ dz) / nn_ if cl else 0.0)

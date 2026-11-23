@@ -1,0 +1,123 @@
+# Experiment 004: separate carrying the bridge (content target C) from forming the answer (answer target A).
+# Questions, windows, the move edit and answer candidates as experiment 003. Everything here is fixed before any run.
+model: qwen3.5-4b
+dtype: float32
+seed: 20261123
+batch: 128                 # rows per patching pass (speed only)
+
+arms:
+  c: "move edit at the window layers, at the clue tokens only (003's set c); primary"
+  d: "move edit at every edit position but the last (003's set d); recall check only"
+
+targets:
+  A: "LD = logit(expected first token) - logit(original first token) at the last position"
+  C: "C(p) = <h_p, d> with h = residual after block L_r - 1 (lens layer L_r - 1 reads that residual), d = unit(v_partner - v_bridge) at lens layer L_r - 1; p at offsets -8, -5, -1; T_C = sum over the three"
+  L_r: "saved answer onset from questions.py (spider 21, hockey 21, york 24, colosseum 27, mozart 24); for second questions and controls, the measured onset"
+  readout_offsets: [-8, -5, -1]
+  min_flip: 3.0            # arm c: a swap is used for A if its flip is >= 3 logits
+
+partners:   # the first three flipping tier-1 partners of experiment 003, in config order
+  spider: [bee, dog, beetle]
+  hockey: [tennis, golf, basketball]
+  york: [Ottawa, Montreal, Calgary]
+  colosseum: [France, Germany, Russia]
+  mozart: [Vienna, Munich, Prague]
+
+same_answer:   # screened in W0: hop-2 answer equals the original with P >= 0.5; at most two per question, in order
+  spider: [tick, crab, scorpion]
+  hockey: [volleyball]
+  york: [Tokyo, Tampa, Tehran]
+  colosseum: [Iran, India, Ireland]
+  mozart: [Stuttgart, Sofia, Seville]
+
+clue: {spider: webs, hockey: puck, york: York University, colosseum: Colosseum, mozart: Wolfgang Amadeus Mozart}
+
+natural: "experiment 003's config.yaml natural prompts; kept if the model gives the expected answer with P >= 0.5"
+
+leakage:   # the same edit coefficient (h.a, a = this question's bridge) along another question's first pair
+  spider: [Italy, France]
+  hockey: [Salzburg, Vienna]
+  york: [spider, bee]
+  colosseum: [hockey, tennis]
+  mozart: [Toronto, Ottawa]
+transported_share: "Delta C(p) / mean over the clue tokens of Delta <h, d> at the readout layer (arm c)"
+
+noise:     # 200 ordered pairs of distinct words of the bridge's kind, excluding the bridge and the question's partners
+  n_pairs: 200
+  floor: "95th percentile of |Delta C(p)| projected on the pairs' unit(v_x - v_y)"
+  words:
+    spider: [ant, bee, dog, tick, beetle, crab, horse, cat, bird, chicken, cow, kangaroo, lion, tiger, mouse, snake, frog, eagle, shark, wolf, sheep, goat]
+    hockey: [tennis, golf, basketball, soccer, baseball, cricket, polo, netball, lacrosse, handball, softball, curling, rugby, volleyball, boxing, skiing, rowing, cycling, swimming, badminton]
+    york: [Vancouver, Ottawa, Montreal, Calgary, Edmonton, Winnipeg, Halifax, Regina, Victoria, Quebec, Boston, Chicago, Denver, Seattle, London, Paris, Berlin, Madrid, Tokyo, Sydney]
+    colosseum: [Spain, France, Germany, Russia, Greece, Japan, China, India, Brazil, Mexico, Canada, Egypt, Kenya, Peru, Chile, Norway, Sweden, Poland, Turkey, Ireland]
+    mozart: [Vienna, Graz, Munich, Linz, Innsbruck, Prague, Berlin, Paris, London, Rome, Madrid, Zurich, Budapest, Warsaw, Milan, Hamburg, Dresden, Venice, Lisbon, Oslo]
+  answer_cos: "cos(d, e), e = unit(v_expected - v_original) at the readout layer, against cos(d_pair, e) for the same 200 pairs"
+
+onset: "run A: first layer from which the answer's first token stays in the lens top 10 at the last position"
+
+w0_pass: "in >= 4 of 5 questions, at one or more offsets: mean natural Delta C > 0 and above the floor, and mean arm-c Delta C above the floor and >= 2 x the leakage control's transported share"
+
+exact:
+  top_heads: 64            # attribution top heads per target (widened x2 until the recall check reaches 0.8)
+  top_blocks: 32
+  recall_min: 0.8
+  recall_reference: "experiment 003's s4_exact_<question>.csv: components with A-sufficiency >= 0.05"
+  heads: "every head at each (layer, position) of the top heads, and every pre-onset reacting head at the three readout offsets and the clue tokens"
+  blocks: "every reacting MLP block (layers above the first edited layer, positions from the clue's first token)"
+  neurons: "ranked by attribution per target; blocks of 32 down the ranking, at most 16; each checked exactly"
+
+carry:
+  min_share: 0.05
+  nulls:
+    head: "every other head at the same layer and position"
+    block: "the same layer's block at every other position from the clue's first token"
+    neuron_block: "20 random blocks matched in layer and position"
+  rule: "mean exact sufficiency >= 0.05 and above the 95th percentile of its null"
+carrier_sets: "per question and target, heads and neuron blocks separately: heads by exact sufficiency (cap 32), neuron blocks in attribution order (cap 16 x 32); add until the set's mean sufficiency >= 0.5; 20 matched null sets (heads: same layer and position; neurons: same layer and position)"
+natural_check: "the broadcast-candidate cell (carries C, not A) copied from the natural run into run A at template offsets (>= -9); share of natural Delta C; 20 matched nulls; passes at >= 0.2 and above the nulls' 95th percentile in >= 3 questions"
+mlp_slopes: "per layer: slope through 0 of Delta out . d(l) on Delta in . d(l), positions from the clue onward, points with |Delta in . d| >= 0.1 x the layer's max; baseline: the median slope over 20 random unit directions"
+
+w2:
+  roles: {clue: "the clue tokens", template: "offsets -9 .. -2", last: "offset -1", question: "other positions"}
+  heads: "keyed (layer, index); shared if a C-carrier in >= 3 of 5 questions including spider or hockey"
+  blocks: "keyed (layer, role); the same rule"
+  null: "1000 permutations of head indices within layer x position, and block positions within layer, per question"
+  loo: "components shared by >= 2 of the other 4, patched on q's swaps at q's positions of the same role (heads: the same offsets, clue -> q's clue tokens); 20 matched null sets"
+  pass: "shared count above the null's 95th percentile, and the LOO set's C sufficiency and necessity both >= 0.2 and above the nulls' 95th percentile in >= 4 of 5"
+
+w3:
+  keep: "baseline P(answer) >= 0.5 and removing the bridge's lens direction (002's ablate, the original window, this prompt's edit positions) drops P by >= half; the first passing candidate per bridge"
+  control_keep: "removing the bridge's lens direction drops P(answer) by < 0.1"
+  pass: "in >= 3 bridges with a kept second question: Jaccard of the two questions' pre-onset C-carriers above the null's 95th percentile, each question's C-carriers carry >= 0.5 of the other's Delta C, and on the control Delta C above W0's floor at one offset or more and the original C-carriers carry >= 0.3 of it"
+  candidates:
+    spider:
+      - {name: first_letter, text: "What letter does the name of the animals that spin webs start with? Answer with one letter.", hop2: "What letter does the word {} start with? Answer with one letter.", answers: letters}
+      - {name: letter_count, text: "How many letters are in the name of the animals that spin webs? Answer in one word.", hop2: "How many letters are in the word {}? Answer in one word.", answers: numbers}
+    hockey:
+      - {name: first_letter, text: "What letter does the name of the sport played with a puck start with? Answer with one letter.", hop2: "What letter does the word {} start with? Answer with one letter.", answers: letters}
+      - {name: letter_count, text: "How many letters are in the name of the sport played with a puck? Answer in one word.", hop2: "How many letters are in the word {}? Answer in one word.", answers: numbers}
+    york:
+      - {name: province, text: "In which province is the city where York University has its headquarters? Answer in one word.", hop2: "In which province is {}? Answer in one word.", answers: provinces}
+      - {name: last_letter, text: "What letter does the name of the city where York University has its headquarters end with? Answer with one letter.", hop2: "What letter does the word {} end with? Answer with one letter.", answers: letters}
+      - {name: country, text: "In which country is the city where York University has its headquarters? Answer in one word.", hop2: "In which country is {}? Answer in one word.", answers: countries}
+    colosseum:
+      - {name: last_letter, text: "What letter does the name of the country where the Colosseum is located end with? Answer with one letter.", hop2: "What letter does the word {} end with? Answer with one letter.", answers: letters}
+      - {name: capital, text: "What is the capital of the country where the Colosseum is located? Answer in one word.", hop2: "What is the capital of {}? Answer in one word.", answers: capitals}
+      - {name: currency, text: "What is the currency of the country where the Colosseum is located? Answer in one word.", hop2: "What is the currency of {}? Answer in one word.", answers: currencies}
+    mozart:
+      - {name: last_letter, text: "What letter does the name of the city where Wolfgang Amadeus Mozart was born end with? Answer with one letter.", hop2: "What letter does the word {} end with? Answer with one letter.", answers: letters}
+      - {name: country, text: "In which country is the city where Wolfgang Amadeus Mozart was born? Answer in one word.", hop2: "In which country is {}? Answer in one word.", answers: countries}
+      - {name: letter_count, text: "How many letters are in the name of the city where Wolfgang Amadeus Mozart was born? Answer in one word.", hop2: "How many letters are in the word {}? Answer in one word.", answers: numbers}
+  controls:   # the same clue, an answer that doesn't need the bridge
+    spider: {text: "What letter does the word webs start with? Answer with one letter.", answers: letters}
+    hockey: {text: "What letter does the word puck start with? Answer with one letter.", answers: letters}
+    york: {text: "What letter does the word York start with? Answer with one letter.", answers: letters, clue: York}
+    colosseum: {text: "What letter does the word Colosseum start with? Answer with one letter.", answers: letters}
+    mozart: {text: "What letter does the word Mozart start with? Answer with one letter.", answers: letters, clue: Mozart}
+  answer_sets:
+    letters: "A-Z"
+    numbers: "1-12 and 15 as [word, digits] (003's NUMW)"
+    provinces: [Ontario, Quebec, Alberta, Manitoba, British, Saskatchewan, Nova, New, Newfoundland, Prince]
+    countries: [Canada, Austria, Germany, Czech, Czechia, Italy, France, Switzerland, Hungary, Poland, Japan, Iran, Spain]
+    capitals: [Rome, Paris, Berlin, Moscow, Madrid, London, Athens, Tokyo, Vienna, Lisbon]
+    currencies: [Euro, Ruble, Rouble, Dollar, Pound, Yen, Lira, Franc, Mark]
