@@ -1,0 +1,96 @@
+# Experiment 005: is the bridge forwarded specifically, by kind, generally or indiscriminately? And unasked?
+# Forward passes only. Questions, windows, arm c (clue tokens only) and the move edit as experiment 004.
+# Everything here is fixed before any run. Word pools are ordered candidates: the code keeps the first
+# `pool_size` words that are a single token (" word"), and words_resolved.json records the result before any run.
+model: qwen3.5-4b
+dtype: float32
+seed: 20261123
+batch: 128
+pool_size: 12
+n_per_family: 50
+
+partners:   # experiment 004's partners
+  spider: [bee, dog, beetle]
+  hockey: [tennis, golf, basketball]
+  york: [Ottawa, Montreal, Calgary]
+  colosseum: [France, Germany, Russia]
+  mozart: [Vienna, Munich, Prague]
+clue: {spider: webs, hockey: puck, york: York University, colosseum: Colosseum, mozart: Wolfgang Amadeus Mozart}
+
+layers:     # from experiment 004's w0.json onset_ranks (the answer's lens rank at the last position, run A)
+  rule: {L_read: "measured onset - 1", L_early: "last layer with the answer's rank still >= 1000"}
+  spider: {L_read: 27, L_early: 14}
+  hockey: {L_read: 27, L_early: 24}
+  york: {L_read: 29, L_early: 18}
+  colosseum: {L_read: 29, L_early: 28}
+  mozart: {L_read: 28, L_early: 27}
+  profile: "every layer from the first window layer to L_read (projections for every run)"
+  raw: "raw Delta h saved at L_read, L_early and 4 evenly spaced profile layers for the swaps; at L_read and L_early for the controls (float16, git-ignored)"
+readout_offsets: [-8, -5, -1]
+
+measure:
+  value: "mean over the readout positions of <Delta h, t_perp>, t = unit target direction at that layer, t_perp = t with the span of the answer directions (all forms of the original and expected answer, '@' raw tokens and ' ' pieces, as bridges.ablate_fn) projected out; nothing projected out when the answer does not change"
+  also: "-source part <Delta h, -s_perp>, Delta C along d = unit(t - s), |Delta h|; never in a rule"
+  dose: "c(l, p) = h . a on the running h at each window layer l and clue position p of the swap run; injected norm |c| |b - a|"
+  control_injection: "h <- h + c(l, p) |b - a|(l) u(l), the swap's signed dose, along the control's unit direction"
+
+families:
+  same_kind: "ordered pairs from the bridge's kind pool; u(l) = unit(v_target(l) - v_source(l)); read along v_target"
+  out_kind: "ordered pairs from the out-of-kind pool; as same_kind"
+  random_iso: "Gaussian unit vector, the same at every layer; read along itself"
+  random_lens: "u(l) = unit(J_l^T z), z Gaussian; read along unit(J_L^T z)"
+  on_manifold: "u(l) = unit(h_l(x) - h_l(y)), x, y random positions of experiment 001's WikiText passages; read along the same difference at L"
+  pooling: "50 directions per family per question, each applied with each of the 3 swaps' doses: 150 values per family"
+
+pools:
+  same_kind:
+    spider: [ant, tick, crab, horse, cat, bird, chicken, cow, lion, tiger, mouse, snake, frog, eagle, shark, wolf, sheep, goat, rabbit, bear]
+    hockey: [soccer, baseball, cricket, polo, rugby, volleyball, boxing, skiing, rowing, cycling, swimming, badminton, lacrosse, softball, curling, handball, netball, surfing]
+    york: [Vancouver, Edmonton, Winnipeg, Halifax, Regina, Victoria, Boston, Chicago, Denver, Seattle, London, Paris, Berlin, Madrid, Tokyo, Sydney, Dublin, Rome]
+    colosseum: [Spain, Greece, Japan, China, India, Brazil, Mexico, Canada, Egypt, Kenya, Peru, Chile, Norway, Sweden, Poland, Turkey, Iran, Ireland, Portugal, Austria]
+    mozart: [Graz, Linz, Berlin, Paris, London, Rome, Madrid, Zurich, Budapest, Warsaw, Milan, Hamburg, Dresden, Venice, Lisbon, Oslo, Dublin, Athens]
+  out_kind:   # kinds that share nothing with the bridge's kind
+    letter: [table, chair, lamp, bottle, pencil, apple, bread, cheese, rice, dog, cat, horse, bird, guitar, kettle, rabbit, piano, shoe, cup, spoon]
+    spider: [table, chair, lamp, bottle, pencil, apple, bread, cheese, rice, guitar, kettle, piano, shoe, cup, spoon, France, Japan, Paris, tennis, red]
+    hockey: [table, chair, lamp, bottle, pencil, apple, bread, cheese, rice, guitar, kettle, piano, shoe, cup, spoon, dog, cat, horse, France, Paris]
+
+classes:
+  order: [specific, kind_selective, lens_general, indiscriminate]
+  specific: "swap value above the 95th percentile of both lens-pair families"
+  kind_selective: "same-kind median above the out-of-kind 95th percentile"
+  lens_general: "out-of-kind median above the 95th percentile of random_iso, random_lens and on_manifold"
+  indiscriminate: "otherwise"
+  stability: "the class must be the same at L_read and L_early, else unstable"
+
+natural_matrix: "rows: experiment 003's kept natural prompts for the question's tier-1 partners (s5.csv); columns: those partners' t_perp at L_read; entry = C(natural) - C(original), mean over the readout positions; permutation test on the columns (mean diagonal minus mean off-diagonal); descriptive"
+
+bridge_free:
+  template: "What letter does the word {} start with? Answer with one letter."
+  colosseum: {text: "What letter does the word Colosseum start with? Answer with one letter.", clue: Colosseum}
+  mozart: {text: "What letter does the word Mozart start with? Answer with one letter.", clue: Mozart}
+  york_screen: {text: "What letter does the name York University start with? Answer with one letter.", clue: York University, answer: Y, keep: "P(Y) >= 0.5 and removing the bridge's lens direction (window, every prompt position) drops P by < 0.1"}
+  york_fallback: {text: "What letter does the word York start with? Answer with one letter.", clue: York}
+  matrix:   # clue -> its own bridge, same template; replacements in order if a bridge is not a single token
+    colosseum:
+      clues: [[Colosseum, Italy], [Kremlin, Russia], [Louvre, France], [Acropolis, Greece], [Alhambra, Spain], [Pyramids, Egypt]]
+      replacements: [[Taj Mahal, India], [Machu Picchu, Peru], [Petra, Jordan]]
+    mozart:
+      clues: [[Mozart, Salzburg], [Beethoven, Bonn], [Vivaldi, Venice], [Chopin, Warsaw], [Haydn, Vienna], [Verdi, Parma]]
+      replacements: [[Brahms, Hamburg], [Grieg, Bergen], [Wagner, Leipzig], [Bach, Eisenach]]
+    york:
+      template: "What letter does the name {} start with? Answer with one letter."
+      clues: [[York University, Toronto], [McGill, Montreal], [Sorbonne, Paris], [Harvard, Boston], [Cornell, Ithaca], [Duke, Durham]]
+      replacements: [[Rice, Houston], [Emory, Atlanta], [Caltech, Pasadena]]
+  evoked: "at the clue's last token, at the window layer where the real clue gives its bridge its best lens rank, that rank beats every other clue's rank for the same bridge"
+  present: "at both of the main question's layers, at one readout position or more, the real clue's bridge rank beats every other clue's rank for that bridge"
+  forwarded: "per-dose value (value / mean injected norm) at both main layers >= 0.5 x the main question's per-dose value and above the 95th percentile of random_iso, random_lens and on_manifold built for this prompt"
+  labels: {not_evoked: uninformative, unasked_broadcast: "evoked, present and forwarded", asked_only: "evoked, neither present nor forwarded"}
+  overall: "over evoked bridges: B-like if >= 2 unasked broadcast; L-like if >= 2 asked-only; else mixed; fewer than 2 evoked: uninformative"
+
+york_questions:   # V3, descriptive
+  letter: main
+  province: {text: "In which province is the city where York University has its headquarters? Answer in one word.", hop2: "In which province is {}? Answer in one word.", answers: [Ontario, Quebec, Alberta, Manitoba, British, Saskatchewan, Nova, New, Newfoundland, Prince]}
+  country: {text: "In which country is the city where York University has its headquarters? Answer in one word.", hop2: "In which country is {}? Answer in one word.", answers: [Canada, Austria, Germany, Czech, Czechia, Italy, France, Switzerland, Hungary, Poland, Japan, Iran, Spain]}
+  bridge_free: "the V2 York prompt"
+
+reproduction: "before V1: two of experiment 004's swaps (york Ottawa, colosseum France) reproduce their W0 Delta C (read at saved onset - 1, along d) within 1%"
