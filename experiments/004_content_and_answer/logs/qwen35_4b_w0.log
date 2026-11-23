@@ -1,0 +1,66 @@
+15:54:15 loading qwen3.5-4b
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:02, 158.08it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 160.20it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:02, 157.97it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:02, 157.76it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:02, 123.39it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:02, 142.83it/s]Loading weights:  31%|███       | 130/426 [00:00<00:02, 117.46it/s]Loading weights:  35%|███▍      | 147/426 [00:01<00:02, 128.07it/s]Loading weights:  39%|███▉      | 167/426 [00:01<00:01, 145.25it/s]Loading weights:  43%|████▎     | 183/426 [00:01<00:01, 145.17it/s]Loading weights:  47%|████▋     | 199/426 [00:01<00:01, 121.27it/s]Loading weights:  50%|█████     | 213/426 [00:01<00:01, 124.74it/s]Loading weights:  53%|█████▎    | 227/426 [00:01<00:01, 126.51it/s]Loading weights:  57%|█████▋    | 241/426 [00:01<00:01, 106.39it/s]Loading weights:  60%|█████▉    | 254/426 [00:01<00:01, 111.54it/s]Loading weights:  64%|██████▍   | 274/426 [00:02<00:01, 132.64it/s]Loading weights:  68%|██████▊   | 289/426 [00:02<00:01, 109.71it/s]Loading weights:  71%|███████   | 302/426 [00:02<00:01, 113.38it/s]Loading weights:  74%|███████▍  | 315/426 [00:02<00:00, 116.12it/s]Loading weights:  77%|███████▋  | 328/426 [00:02<00:00, 119.67it/s]Loading weights:  80%|████████  | 341/426 [00:02<00:00, 121.54it/s]Loading weights:  83%|████████▎ | 354/426 [00:02<00:00, 98.44it/s] Loading weights:  86%|████████▌ | 365/426 [00:02<00:00, 99.49it/s]Loading weights:  89%|████████▉ | 380/426 [00:03<00:00, 91.60it/s]Loading weights:  92%|█████████▏| 392/426 [00:03<00:00, 97.16it/s]Loading weights:  95%|█████████▌| 405/426 [00:03<00:00, 104.97it/s]Loading weights:  98%|█████████▊| 417/426 [00:03<00:00, 87.04it/s] Loading weights: 100%|██████████| 426/426 [00:03<00:00, 118.80it/s]
+15:54:36 stage w0
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+15:54:36 W0 spider onset saved 21 measured 28
+15:54:37 W0 spider bee c {'flip': 6.475, 'dC_clue': 6.593, 'dC-8': 0.908, 'dC-5': 0.345, 'dC-1': 0.275, 'share-8': 0.138, 'share-5': 0.052, 'share-1': 0.042}
+15:54:37 W0 spider bee d {'flip': 11.104, 'dC_clue': 6.647, 'dC-8': 4.998, 'dC-5': 3.276, 'dC-1': 1.465, 'share-8': 0.752, 'share-5': 0.493, 'share-1': 0.22}
+15:54:39 W0 spider dog c {'flip': 5.813, 'dC_clue': 6.065, 'dC-8': 1.154, 'dC-5': 0.363, 'dC-1': 0.284, 'share-8': 0.19, 'share-5': 0.06, 'share-1': 0.047}
+15:54:39 W0 spider dog d {'flip': 10.32, 'dC_clue': 6.106, 'dC-8': 5.073, 'dC-5': 3.343, 'dC-1': 1.659, 'share-8': 0.831, 'share-5': 0.548, 'share-1': 0.272}
+15:54:41 W0 spider beetle c {'flip': 7.602, 'dC_clue': 6.199, 'dC-8': 0.978, 'dC-5': 0.336, 'dC-1': 0.264, 'share-8': 0.158, 'share-5': 0.054, 'share-1': 0.043}
+15:54:41 W0 spider beetle d {'flip': 12.062, 'dC_clue': 6.204, 'dC-8': 4.475, 'dC-5': 3.094, 'dC-1': 1.456, 'share-8': 0.721, 'share-5': 0.499, 'share-1': 0.235}
+15:54:45 W0 second spider {'name': 'first_letter', 'answer': 'W', 'P': 0.683, 'ablation_drop': 0.0, 'kept': False}
+15:54:47 W0 second spider {'name': 'letter_count', 'answer': '7', 'P': 0.178, 'ablation_drop': 0.198, 'kept': False}
+15:54:48 W0 control spider {'answer': 'W', 'P': 0.358, 'ablation_drop': 0.418, 'kept': False}
+15:54:48 W0 spider passes False {'mc': '[1.01, 0.35, 0.27]', 'mn': '[2.22, 0.62, 0.45]', 'floor': '[0.35, 0.14, 0.11]', 'share': '[0.162, 0.055, 0.044]', 'leak': '[0.091, 0.038, 0.035]'}
+15:54:48 W0 hockey onset saved 21 measured 28
+15:54:49 W0 hockey tennis c {'flip': 1.694, 'dC_clue': 6.981, 'dC-8': 1.315, 'dC-5': 0.517, 'dC-1': 0.246, 'share-8': 0.188, 'share-5': 0.074, 'share-1': 0.035}
+15:54:49 W0 hockey tennis d {'flip': 7.432, 'dC_clue': 7.018, 'dC-8': 6.286, 'dC-5': 3.328, 'dC-1': 1.814, 'share-8': 0.896, 'share-5': 0.474, 'share-1': 0.258}
+15:54:52 W0 hockey golf c {'flip': 1.569, 'dC_clue': 6.716, 'dC-8': 1.326, 'dC-5': 0.531, 'dC-1': 0.25, 'share-8': 0.197, 'share-5': 0.079, 'share-1': 0.037}
+15:54:52 W0 hockey golf d {'flip': 11.677, 'dC_clue': 6.816, 'dC-8': 6.331, 'dC-5': 3.376, 'dC-1': 1.941, 'share-8': 0.929, 'share-5': 0.495, 'share-1': 0.285}
+15:54:55 W0 hockey basketball c {'flip': 7.152, 'dC_clue': 6.868, 'dC-8': 1.381, 'dC-5': 0.525, 'dC-1': 0.221, 'share-8': 0.201, 'share-5': 0.076, 'share-1': 0.032}
+15:54:55 W0 hockey basketball d {'flip': 11.528, 'dC_clue': 6.91, 'dC-8': 6.339, 'dC-5': 3.24, 'dC-1': 1.554, 'share-8': 0.917, 'share-5': 0.469, 'share-1': 0.225}
+15:55:00 W0 second hockey {'name': 'first_letter', 'answer': 'I', 'P': 0.493, 'ablation_drop': 0.837, 'kept': False}
+15:55:01 W0 second hockey {'name': 'letter_count', 'answer': '8', 'P': 0.165, 'ablation_drop': 0.0, 'kept': False}
+15:55:02 W0 control hockey {'answer': 'P', 'P': 0.667, 'ablation_drop': 0.211, 'kept': False}
+15:55:02 W0 hockey passes True {'mc': '[1.34, 0.52, 0.24]', 'mn': '[2.94, 1.56, 0.85]', 'floor': '[0.37, 0.13, 0.05]', 'share': '[0.196, 0.077, 0.035]', 'leak': '[0.035, 0.024, 0.013]'}
+15:55:02 W0 york onset saved 24 measured 30
+15:55:03 W0 york Ottawa c {'flip': 9.848, 'dC_clue': 6.772, 'dC-8': 4.156, 'dC-5': 3.383, 'dC-1': 2.389, 'share-8': 0.614, 'share-5': 0.5, 'share-1': 0.353}
+15:55:03 W0 york Ottawa d {'flip': 10.3, 'dC_clue': 6.674, 'dC-8': 7.687, 'dC-5': 6.866, 'dC-1': 3.222, 'share-8': 1.152, 'share-5': 1.029, 'share-1': 0.483}
+15:55:06 W0 york Montreal c {'flip': 14.13, 'dC_clue': 6.295, 'dC-8': 4.161, 'dC-5': 3.647, 'dC-1': 2.622, 'share-8': 0.661, 'share-5': 0.579, 'share-1': 0.416}
+15:55:06 W0 york Montreal d {'flip': 14.947, 'dC_clue': 6.195, 'dC-8': 6.901, 'dC-5': 6.627, 'dC-1': 3.494, 'share-8': 1.114, 'share-5': 1.07, 'share-1': 0.564}
+15:55:08 W0 york Calgary c {'flip': 11.465, 'dC_clue': 6.129, 'dC-8': 4.99, 'dC-5': 4.449, 'dC-1': 3.362, 'share-8': 0.814, 'share-5': 0.726, 'share-1': 0.549}
+15:55:09 W0 york Calgary d {'flip': 10.971, 'dC_clue': 5.967, 'dC-8': 7.104, 'dC-5': 6.759, 'dC-1': 3.921, 'share-8': 1.19, 'share-5': 1.133, 'share-1': 0.657}
+15:55:16 W0 second york {'name': 'province', 'answer': 'Ontario', 'P': 0.986, 'ablation_drop': 0.952, 'kept': True, 'onset': 24, 'partners': {'Ottawa': {'expected': 'Ontario', 'P': 0.9558637874581823}, 'Montreal': {'expected': 'Quebec', 'P': 0.9960315368288323}, 'Calgary': {'expected': 'Alberta', 'P': 0.9833934870987082}}}
+15:55:17 W0 second york {'name': 'last_letter', 'answer': 'O', 'P': 0.416, 'ablation_drop': 0.952, 'kept': False}
+15:55:18 W0 second york {'name': 'country', 'answer': 'Canada', 'P': 0.994, 'ablation_drop': 0.997, 'kept': True}
+15:55:19 W0 control york {'answer': 'Y', 'P': 0.995, 'ablation_drop': 0.002, 'kept': True, 'onset': 27}
+15:55:19 W0 york passes False {'mc': '[4.44, 3.83, 2.79]', 'mn': '[1.9, 1.67, 1.16]', 'floor': '[1.9, 1.69, 1.43]', 'share': '[0.696, 0.602, 0.439]', 'leak': '[0.215, 0.154, 0.091]'}
+15:55:19 W0 colosseum onset saved 27 measured 30
+15:55:20 W0 colosseum France c {'flip': 16.051, 'dC_clue': 3.7, 'dC-8': 6.49, 'dC-5': 4.724, 'dC-1': 5.874, 'share-8': 1.754, 'share-5': 1.277, 'share-1': 1.587}
+15:55:20 W0 colosseum France d {'flip': 17.042, 'dC_clue': 3.811, 'dC-8': 13.207, 'dC-5': 10.452, 'dC-1': 7.126, 'share-8': 3.465, 'share-5': 2.742, 'share-1': 1.87}
+15:55:23 W0 colosseum Germany c {'flip': 15.598, 'dC_clue': 3.771, 'dC-8': 7.22, 'dC-5': 4.835, 'dC-1': 5.744, 'share-8': 1.915, 'share-5': 1.282, 'share-1': 1.523}
+15:55:23 W0 colosseum Germany d {'flip': 17.461, 'dC_clue': 3.885, 'dC-8': 15.007, 'dC-5': 11.56, 'dC-1': 7.554, 'share-8': 3.862, 'share-5': 2.975, 'share-1': 1.944}
+15:55:25 W0 colosseum Russia c {'flip': 9.931, 'dC_clue': 2.585, 'dC-8': 5.146, 'dC-5': 3.75, 'dC-1': 5.171, 'share-8': 1.99, 'share-5': 1.451, 'share-1': 2.0}
+15:55:26 W0 colosseum Russia d {'flip': 12.477, 'dC_clue': 2.772, 'dC-8': 12.878, 'dC-5': 10.596, 'dC-1': 8.318, 'share-8': 4.646, 'share-5': 3.823, 'share-1': 3.001}
+15:55:35 W0 second colosseum {'name': 'last_letter', 'answer': 'I', 'P': 0.64, 'ablation_drop': 0.996, 'kept': True, 'onset': 30, 'partners': {'France': {'expected': 'E', 'P': 0.0025943933349422397}, 'Germany': {'expected': 'A', 'P': 0.015095471412661791}, 'Russia': {'expected': 'A', 'P': 0.040532118664405176}}}
+15:55:35 W0 second colosseum {'name': 'capital', 'answer': 'Rome', 'P': 0.993, 'ablation_drop': 0.215, 'kept': False}
+15:55:36 W0 second colosseum {'name': 'currency', 'answer': 'Euro', 'P': 0.874, 'ablation_drop': 0.097, 'kept': False}
+15:55:37 W0 control colosseum {'answer': 'C', 'P': 0.996, 'ablation_drop': 0.002, 'kept': True, 'onset': 28}
+15:55:37 W0 colosseum passes True {'mc': '[6.29, 4.44, 5.6]', 'mn': '[8.15, 6.02, 7.05]', 'floor': '[0.88, 0.71, 0.88]', 'share': '[1.886, 1.336, 1.704]', 'leak': '[0.065, 0.037, 0.055]'}
+15:55:37 W0 mozart onset saved 24 measured 29
+15:55:39 W0 mozart Vienna c {'flip': 7.254, 'dC_clue': 4.656, 'dC-8': 2.947, 'dC-5': 1.859, 'dC-1': 1.725, 'share-8': 0.633, 'share-5': 0.399, 'share-1': 0.37}
+15:55:39 W0 mozart Vienna d {'flip': 9.871, 'dC_clue': 4.649, 'dC-8': 6.409, 'dC-5': 4.597, 'dC-1': 2.527, 'share-8': 1.379, 'share-5': 0.989, 'share-1': 0.544}
+15:55:41 W0 mozart Munich c {'flip': 8.165, 'dC_clue': 5.65, 'dC-8': 3.345, 'dC-5': 2.225, 'dC-1': 2.181, 'share-8': 0.592, 'share-5': 0.394, 'share-1': 0.386}
+15:55:41 W0 mozart Munich d {'flip': 9.95, 'dC_clue': 5.648, 'dC-8': 6.502, 'dC-5': 4.941, 'dC-1': 2.898, 'share-8': 1.151, 'share-5': 0.875, 'share-1': 0.513}
+15:55:44 W0 mozart Prague c {'flip': 10.659, 'dC_clue': 4.964, 'dC-8': 2.537, 'dC-5': 1.793, 'dC-1': 1.787, 'share-8': 0.511, 'share-5': 0.361, 'share-1': 0.36}
+15:55:44 W0 mozart Prague d {'flip': 12.575, 'dC_clue': 4.968, 'dC-8': 5.717, 'dC-5': 4.437, 'dC-1': 2.466, 'share-8': 1.151, 'share-5': 0.893, 'share-1': 0.496}
+15:55:53 W0 second mozart {'name': 'last_letter', 'answer': 'S', 'P': 0.569, 'ablation_drop': 0.976, 'kept': True, 'onset': 29, 'partners': {'Vienna': {'expected': 'A', 'P': 0.01909441413628236}, 'Munich': {'expected': 'M', 'P': 0.003331509156743119}, 'Prague': {'expected': 'E', 'P': 0.000993849410514793}}}
+15:55:54 W0 second mozart {'name': 'country', 'answer': 'Austria', 'P': 0.472, 'ablation_drop': 1.0, 'kept': False}
+15:55:55 W0 second mozart {'name': 'letter_count', 'answer': '7', 'P': 0.225, 'ablation_drop': 0.0, 'kept': False}
+15:55:56 W0 control mozart {'answer': 'M', 'P': 0.989, 'ablation_drop': 0.0, 'kept': True, 'onset': 28}
+15:55:56 W0 mozart passes False {'mc': '[2.94, 1.96, 1.9]', 'mn': '[2.04, 1.16, 1.13]', 'floor': '[0.93, 0.63, 0.63]', 'share': '[0.579, 0.385, 0.372]', 'leak': '[0.3, 0.236, 0.239]'}
+15:55:56 W0 verdict {'n_pass': 2, 'of': 5, 'passes': False}
+15:55:56 stage w0 done in 81s
+15:55:56 DONE

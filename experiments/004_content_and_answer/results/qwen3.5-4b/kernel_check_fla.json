@@ -1,0 +1,41 @@
+{
+ "kernel": "flash-linear-attention",
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "swaps": [
+  {
+   "question": "spider",
+   "partner": "bee",
+   "expected": "6",
+   "flip": 11.1100492477417,
+   "flip_003": 11.104180335998535,
+   "rel_diff": 0.0005285317390008242
+  },
+  {
+   "question": "hockey",
+   "partner": "golf",
+   "expected": "1",
+   "flip": 11.677675247192383,
+   "flip_003": 11.677389144897461,
+   "rel_diff": 2.4500536153399492e-05
+  },
+  {
+   "question": "york",
+   "partner": "Montreal",
+   "expected": "M",
+   "flip": 14.941862106323242,
+   "flip_003": 14.946662902832031,
+   "rel_diff": 0.00032119520858929837
+  },
+  {
+   "question": "colosseum",
+   "partner": "Germany",
+   "expected": "G",
+   "flip": 17.455235481262207,
+   "flip_003": 17.460485458374023,
+   "rel_diff": 0.0003006776142812527
+  }
+ ],
+ "max_rel_diff": 0.0005285317390008242,
+ "seconds_256_rows": 17.66460394859314,
+ "ms_per_row": 69.00235917419195
+}
