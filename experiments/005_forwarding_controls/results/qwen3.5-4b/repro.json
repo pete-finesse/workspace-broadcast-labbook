@@ -1,0 +1,19 @@
+{
+ "swaps": [
+  {
+   "question": "york",
+   "partner": "Ottawa",
+   "dC": 3.3091800212860107,
+   "dC_004": 3.3091796239217124,
+   "rel_diff": 1.2007939837477228e-07
+  },
+  {
+   "question": "colosseum",
+   "partner": "France",
+   "dC": 5.695857048034668,
+   "dC_004": 5.695857048034668,
+   "rel_diff": 0.0
+  }
+ ],
+ "passes": true
+}
