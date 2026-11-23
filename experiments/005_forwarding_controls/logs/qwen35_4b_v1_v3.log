@@ -1,0 +1,56 @@
+16:38:14 loading qwen3.5-4b
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/426 [00:00<00:05, 70.29it/s]Loading weights:  11%|█▏        | 48/426 [00:00<00:01, 253.73it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:01, 191.99it/s]Loading weights:  23%|██▎       | 97/426 [00:00<00:01, 195.03it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 200.32it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 167.17it/s]Loading weights:  38%|███▊      | 161/426 [00:00<00:01, 168.52it/s]Loading weights:  42%|████▏     | 179/426 [00:01<00:01, 169.88it/s]Loading weights:  46%|████▌     | 197/426 [00:01<00:01, 140.49it/s]Loading weights:  50%|█████     | 213/426 [00:01<00:01, 142.89it/s]Loading weights:  54%|█████▍    | 229/426 [00:01<00:01, 144.38it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:01, 126.21it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:01, 127.96it/s]Loading weights:  65%|██████▌   | 277/426 [00:01<00:01, 132.74it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:01, 109.79it/s]Loading weights:  71%|███████   | 303/426 [00:02<00:01, 111.48it/s]Loading weights:  74%|███████▍  | 315/426 [00:02<00:00, 113.53it/s]Loading weights:  77%|███████▋  | 327/426 [00:02<00:00, 111.39it/s]Loading weights:  80%|███████▉  | 340/426 [00:02<00:00, 94.83it/s] Loading weights:  84%|████████▍ | 357/426 [00:02<00:00, 111.73it/s]Loading weights:  87%|████████▋ | 370/426 [00:02<00:00, 114.33it/s]Loading weights:  90%|████████▉ | 383/426 [00:02<00:00, 95.94it/s] Loading weights:  93%|█████████▎| 396/426 [00:02<00:00, 103.72it/s]Loading weights:  96%|█████████▌| 408/426 [00:03<00:00, 106.99it/s]Loading weights:  99%|█████████▊| 420/426 [00:03<00:00, 88.60it/s] Loading weights: 100%|██████████| 426/426 [00:03<00:00, 129.29it/s]
+16:38:37 stage v1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+16:38:50 V1 spider main bee {'dLD': 6.475, 'value@14': -0.008, 'per_dose@14': -0.014, 'value@27': 1.666, 'per_dose@27': 2.925}
+16:38:50 V1 spider main dog {'dLD': 5.813, 'value@14': -0.015, 'per_dose@14': -0.032, 'value@27': 2.354, 'per_dose@27': 4.972}
+16:38:51 V1 spider main beetle {'dLD': 7.602, 'value@14': -0.008, 'per_dose@14': -0.016, 'value@27': 1.039, 'per_dose@27': 1.976}
+16:39:24 V1 spider class unstable specific indiscriminate 47s
+16:39:38 V1 hockey main tennis {'dLD': 1.694, 'value@24': 1.208, 'per_dose@24': 1.87, 'value@27': 1.029, 'per_dose@27': 1.593}
+16:39:39 V1 hockey main golf {'dLD': 1.569, 'value@24': 0.938, 'per_dose@24': 1.517, 'value@27': 0.813, 'per_dose@27': 1.316}
+16:39:39 V1 hockey main basketball {'dLD': 7.152, 'value@24': 1.696, 'per_dose@24': 2.582, 'value@27': 1.614, 'per_dose@27': 2.458}
+16:40:11 V1 hockey class specific specific specific 47s
+16:40:25 V1 york main Ottawa {'dLD': 9.848, 'value@18': 0.059, 'per_dose@18': 0.146, 'value@29': 2.993, 'per_dose@29': 7.458}
+16:40:26 V1 york main Montreal {'dLD': 14.13, 'value@18': 0.281, 'per_dose@18': 0.8, 'value@29': 1.628, 'per_dose@29': 4.633}
+16:40:26 V1 york main Calgary {'dLD': 11.465, 'value@18': 0.107, 'per_dose@18': 0.355, 'value@29': 2.543, 'per_dose@29': 8.456}
+16:41:10 V1 york class kind_selective kind_selective kind_selective 59s
+16:41:24 V1 colosseum main France {'dLD': 16.051, 'value@28': 4.809, 'per_dose@28': 22.849, 'value@29': 5.531, 'per_dose@29': 26.282}
+16:41:25 V1 colosseum main Germany {'dLD': 15.598, 'value@28': 4.64, 'per_dose@28': 22.112, 'value@29': 3.581, 'per_dose@29': 17.063}
+16:41:25 V1 colosseum main Russia {'dLD': 9.931, 'value@28': 1.878, 'per_dose@28': 9.058, 'value@29': 4.084, 'per_dose@29': 19.704}
+16:42:05 V1 colosseum class unstable kind_selective specific 55s
+16:42:19 V1 mozart main Vienna {'dLD': 7.254, 'value@27': 0.636, 'per_dose@27': 2.274, 'value@28': 0.949, 'per_dose@28': 3.392}
+16:42:20 V1 mozart main Munich {'dLD': 8.165, 'value@27': 1.469, 'per_dose@27': 5.469, 'value@28': 1.872, 'per_dose@28': 6.969}
+16:42:20 V1 mozart main Prague {'dLD': 10.659, 'value@27': 1.874, 'per_dose@27': 7.281, 'value@28': 2.059, 'per_dose@28': 8.0}
+16:43:06 V1 mozart class kind_selective kind_selective kind_selective 60s
+16:43:06 V1 counts {'unstable': 2, 'specific': 1, 'kind_selective': 2}
+16:43:06 stage v1 done in 269s
+16:43:06 stage v2
+16:43:22 V2 colosseum bridge_free France {'dLD': 0.0, 'value@28': 1.304, 'per_dose@28': 6.73, 'value@29': 0.979, 'per_dose@29': 5.053}
+16:43:22 V2 colosseum bridge_free Germany {'dLD': 0.0, 'value@28': 1.244, 'per_dose@28': 6.28, 'value@29': 1.261, 'per_dose@29': 6.366}
+16:43:22 V2 colosseum bridge_free Russia {'dLD': 0.0, 'value@28': 0.845, 'per_dose@28': 4.721, 'value@29': 0.853, 'per_dose@29': 4.761}
+16:43:58 V2 colosseum evoked, present=True, forwarded=False {'evoked': True, 'present': True, 'forwarded': False}
+16:44:15 V2 mozart bridge_free Vienna {'dLD': 0.0, 'value@27': 0.506, 'per_dose@27': 1.638, 'value@28': 0.575, 'per_dose@28': 1.862}
+16:44:15 V2 mozart bridge_free Munich {'dLD': 0.0, 'value@27': 0.665, 'per_dose@27': 2.256, 'value@28': 0.805, 'per_dose@28': 2.733}
+16:44:16 V2 mozart bridge_free Prague {'dLD': 0.0, 'value@27': 0.588, 'per_dose@27': 2.045, 'value@28': 0.546, 'per_dose@28': 1.898}
+16:44:55 V2 mozart evoked, present=True, forwarded=False {'evoked': True, 'present': True, 'forwarded': False}
+16:45:13 V2 york bridge_free Ottawa {'dLD': 0.0, 'value@18': 0.028, 'per_dose@18': 0.07, 'value@29': 0.911, 'per_dose@29': 2.259}
+16:45:13 V2 york bridge_free Montreal {'dLD': 0.0, 'value@18': 0.1, 'per_dose@18': 0.279, 'value@29': 0.342, 'per_dose@29': 0.953}
+16:45:14 V2 york bridge_free Calgary {'dLD': 0.0, 'value@18': 0.048, 'per_dose@18': 0.158, 'value@29': 1.106, 'per_dose@29': 3.646}
+16:45:55 V2 york evoked, present=True, forwarded=False {'evoked': True, 'present': True, 'forwarded': False}
+16:45:55 V2 overall {'evoked': ['colosseum', 'mozart', 'york'], 'unasked_broadcast': 0, 'asked_only': 0, 'label': 'mixed'}
+16:45:55 stage v2 done in 169s
+16:45:55 stage v3
+16:46:08 V3 york province Ottawa {'dLD': 0.0, 'value@18': 0.09, 'per_dose@18': 0.207, 'value@29': 2.104, 'per_dose@29': 4.832}
+16:46:08 V3 york province Montreal {'dLD': 14.197, 'value@18': 0.117, 'per_dose@18': 0.316, 'value@29': 1.853, 'per_dose@29': 5.014}
+16:46:08 V3 york province Calgary {'dLD': 15.194, 'value@18': 0.076, 'per_dose@18': 0.23, 'value@29': 2.202, 'per_dose@29': 6.694}
+16:46:51 V3 province Ontario 0.986 [('Ottawa', 'Ontario'), ('Montreal', 'Quebec'), ('Calgary', 'Alberta')]
+16:47:04 V3 york country Ottawa {'dLD': 0.0, 'value@18': 0.082, 'per_dose@18': 0.212, 'value@29': 1.136, 'per_dose@29': 2.916}
+16:47:05 V3 york country Montreal {'dLD': 0.0, 'value@18': 0.294, 'per_dose@18': 0.865, 'value@29': 0.939, 'per_dose@29': 2.764}
+16:47:05 V3 york country Calgary {'dLD': 0.0, 'value@18': 0.155, 'per_dose@18': 0.513, 'value@29': 1.224, 'per_dose@29': 4.057}
+16:47:47 V3 country Canada 0.994 [('Ottawa', 'Canada'), ('Montreal', 'Canada'), ('Calgary', 'Canada')]
+16:47:47 stage v3 done in 112s
+16:47:47 stage summary
+16:47:47 wrote tables.md
+16:47:47 stage summary done in 0s
+16:47:47 DONE
