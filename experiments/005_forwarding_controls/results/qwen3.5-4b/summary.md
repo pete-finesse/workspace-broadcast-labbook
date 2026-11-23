@@ -15,8 +15,8 @@ Forward passes only, reference kernel, A100. About 0.3 GPU hours.
 
   Counts: specific 1, kind-selective 2, unstable 2. No question is lens-general or indiscriminate.
 - **Non-lens directions travel far less than lens directions in every question.** Random isotropic,
-  random lens-space and on-manifold directions all reach the answer region at 2–10× less than lens-word
-  pairs at the same dose, even though each is read along its whole injected direction. So the forwarding
+  random lens-space and on-manifold directions all reach the answer region at about 1.5–10× less than
+  lens-word pairs at the same dose, even though each is read along its whole injected direction. So the forwarding
   is not plumbing that copies anything. It prefers lens-readable, word-like content.
 - **Natural prompts carry partner-specific content to the answer region** (descriptive). In the natural
   matrices the diagonal stands out: permutation p = 0.042 (spider), 0.001 (hockey), 0.008 (York),
@@ -86,7 +86,7 @@ too (ΔC along d = unit(t − s), which includes removing the bridge):
 
 Read this way, the swap is above the same-kind p95 in four of five questions (not Mozart). The swap
 removes more bridge content (the −source part: spider 1.41 vs a same-kind median of 0.34; Colosseum 6.15
-vs 0.63). Lens pairs of any kind travel 2–10× more than non-lens directions.
+vs 0.63). Lens pairs of any kind travel about 1.5–10× more than non-lens directions.
 
 **Profiles** (`tables.md`):
 - **Number questions.** Content arrives late. Spider's swap value is 0.29 at L20, where experiment 004
@@ -137,9 +137,10 @@ clue in York's matrix was replaced, because Ithaca is not a single token: Rice (
 - **Colosseum's "present" is only relative.** Italy's rank in the answer region of the bridge-free prompt
   is in the tens of thousands; the rule only asks that it beat the other clues' ranks for Italy. For Mozart
   (rank 1 at −8) and York (rank 13 at −8) the bridge is genuinely present.
-- **The swap is forwarded in all three, just less.** Its per-dose value is above every non-lens p95,
-  except York at L_read (below random lens-space, 2.29 vs 3.21) and both York layers' random-lens
-  controls. It fails "forwarded" mainly on the 50%-of-main test (26–40% of the main question).
+- **The swap is forwarded in all three, just less.** Its per-dose value is above every non-lens p95 for
+  Colosseum at both layers and for Mozart at L_read. Mozart at L_early is just below random lens-space
+  (1.98 vs 2.05). York is below random lens-space at L_read (2.29 vs 3.21) and below all three at L_early.
+  Every bridge fails "forwarded" on the 50%-of-main test (26–40% of the main question).
 
 ## V3: York, one swap, several questions (per dose; descriptive)
 
@@ -154,8 +155,9 @@ clue in York's matrix was replaced, because Ithaca is not a single token: Rice (
 - The province and country questions use the same partners. In the province question, Ottawa keeps the
   answer Ontario, while Montreal and Calgary change it. In the country question, every partner keeps the
   answer Canada, so nothing is projected out.
-- From L25 on, the country question forwards about half to two-thirds of the letter question's per-dose
-  value, and stays above the non-lens controls. The bridge-free prompt stays at or below them.
+- From L25 on, the country question forwards 0.65× (L25) and 0.46× (L29) the letter question's per-dose
+  value; at L27 it forwards more (3.25 vs 1.99). It stays above its own non-lens controls' p95 (2.07, 2.24,
+  2.70 at L25, L27, L29). The bridge-free prompt stays at or below its controls from L19 on.
 
 ## Deviations and implementation choices
 
