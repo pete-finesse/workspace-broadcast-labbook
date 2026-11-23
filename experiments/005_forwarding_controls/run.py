@@ -835,6 +835,10 @@ def stage_summary(c: Ctx):
 
 
 def main():
+    import sys
+    if "--reference-kernel" in sys.argv:              # block flash-linear-attention so transformers uses its torch path
+        sys.modules["fla"] = None
+        sys.argv.remove("--reference-kernel")
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
     ap.add_argument("--stages", nargs="+", required=True)
