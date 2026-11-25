@@ -127,7 +127,7 @@ Results: `part_b*.json`. Log: `../../logs/qwen35_4b_b*.log`. Set-up: `part_b_set
   words, patching S's outputs at the three readout tokens back to the un-injected run removes 73–91% of
   the word-specific transport. Its null of 100 layer-matched random sets reaches at most 0.02–0.22
   (95th percentile).
-- **As good as each prompt's own best set:** S's necessity is 0.92–1.00× the prompt's own top 10 (5 of 5).
+- **As good as each prompt's own best set:** S's necessity is 0.91–1.00× the prompt's own top 10 (5 of 5).
 - **Sufficiency 0.70–0.86:** copying S's outputs from the injected run into the clean run recreates most
   of the transport.
 - **It carries the real bridges:** on the three test main questions, S removes 57–79% of the bridge
