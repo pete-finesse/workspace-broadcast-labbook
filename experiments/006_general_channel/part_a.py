@@ -197,12 +197,18 @@ def main():
         Ls = [pr.L_read, pr.L_early]
         # new baselines: unembedding-matched lens directions and non-word tokens
         g2 = torch.Generator().manual_seed(cfg["seed"] + 1000 + pi)
-        Z = (mu[None] + torch.randn(50, a.d, generator=g2).to(a.device) @ Lc.T)
+        Z = torch.randn(50, a.d, generator=g2).to(a.device) @ Lc.T          # zero mean, the vocabulary's covariance
+        prng = random.Random(cfg["seed"] + 2000 + pi)
+        tpairs = [(x, y) for x in nonword for y in nonword if x != y]
+        prng.shuffle(tpairs)
+        tpairs = tpairs[:50]
+        tv = {l: a.lens_vectors(l, nonword) for l in sorted(set(pr.window) | set(Ls))}   # [n_tok, d] unit
+        ti = {tk: i for i, tk in enumerate(nonword)}
         newf = {
             "unembed_matched": [dict(name=f"uz{j}", u={l: R.unit(Z[j] @ a.J(l)) for l in pr.window},
                                      t={L: R.unit(Z[j] @ a.J(L)) for L in Ls}, s=None) for j in range(50)],
-            "non_word": [dict(name=a.tok.decode([tk]), u={l: a.lens_vectors(l, [tk])[0] for l in pr.window},
-                              t={L: a.lens_vectors(L, [tk])[0] for L in Ls}, s=None) for tk in nonword]}
+            "non_word": [dict(name=f"{x}->{y}", u={l: R.unit(tv[l][ti[y]] - tv[l][ti[x]]) for l in pr.window},
+                              t={L: tv[L][ti[y]] for L in Ls}, s=None, pair=(x, y)) for x, y in tpairs]}
         rows, rep = [], []
         for si, sw in enumerate(swaps):
             Q = {L: R.answer_basis(c5, pr, sw["expected"], L) for L in Ls}
@@ -234,7 +240,9 @@ def main():
                                          t_orig, t_orig)
                     dHs = {L: (H - HA)[:, pr.layers.index(L)] for L in Ls}
                 that = {l: (torch.stack([R.lens_dir(c5, x["name"].split("->")[1], l) for x in dirs])
-                            if f in ("same_kind", "out_kind") else U[l]) for l in pr.window}
+                            if f in ("same_kind", "out_kind") else
+                            torch.stack([tv[l][ti[x["pair"][1]]] for x in dirs]) if f == "non_word" else U[l])
+                        for l in pr.window}
                 inj = inj_coef(sw["coef"], U, that, pr.window)               # [50]
                 ref = [r for r in csv_rows if r["family"] == f and r["swap"] == sw["partner"]]
                 for L in Ls:
@@ -245,6 +253,9 @@ def main():
                         P = R.perp(torch.stack([R.lens_dir(c5, w, L) for w in pool]), Q[L])
                         M = torch.einsum("rpd,wd->rw", dH, P) / dH.shape[1]           # [50, pool]
                         idx = {w: i for i, w in enumerate(pool)}
+                    elif f == "non_word":
+                        P = R.perp(tv[L], Q[L])
+                        M = torch.einsum("rpd,wd->rw", dH, P) / dH.shape[1]           # [50, n_tok]
                     else:
                         M = torch.einsum("rpd,wd->rw", dH, T) / dH.shape[1]           # [50, 50]
                     vals = (dH * T[:, None]).sum(-1).mean(-1)
@@ -254,6 +265,10 @@ def main():
                             src, tgt = x["name"].split("->")
                             oth = [float(M[j, idx[w]]) for w in pool if w not in (src, tgt)]
                             cl = tgt
+                        elif f == "non_word":
+                            xs, ys = x["pair"]
+                            oth = [float(M[j, ti[tk]]) for tk in nonword if tk not in (xs, ys)]
+                            cl = str(ys)
                         else:
                             oth = [float(M[j, i]) for i in range(len(dirs)) if i != j]
                             cl = x["name"]

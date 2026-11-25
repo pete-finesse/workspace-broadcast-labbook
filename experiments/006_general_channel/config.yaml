@@ -19,8 +19,8 @@ part_a:
   reported: ["|Delta h| per dose (mean over readout positions / mean injected norm)", "share along target = value / |Delta h|", "specificity per coefficient"]
   layers: [L_read, L_early]
   new_baselines:
-    unembedding_matched: "z ~ N(mean, covariance) of g * W_U over the vocabulary; u(l) = unit(J_l^T z); read along unit(J_L^T z); 50 per prompt"
-    non_word_tokens: "u(l) = the token's unit lens vector at l; read along it at L; 50 tokens (list below)"
+    unembedding_matched: "z ~ N(0, covariance of g * W_U over the vocabulary) (zero mean: with the mean, all draws share the vocabulary's common component and specificity vanishes); u(l) = unit(J_l^T z); read along unit(J_L^T z); 50 per prompt"
+    non_word_tokens: "50 ordered pairs (x, y) of the non-word tokens, built like the word families: u(l) = unit(v_y(l) - v_x(l)), read along v_y; specificity against the other tokens (x and y excluded); clustered by target token"
     doses: "the prompt's three swaps' signed doses, as experiment 005 (150 rows per family per prompt)"
   bootstrap: {n: 1000, cluster: "target word (lens pairs, non-word tokens) or direction (random families)", interval: [0.025, 0.975]}
   gate: "at L_read, out-of-kind median specificity / baseline median specificity has a bootstrap lower bound > 1 for both unembedding_matched and non_word_tokens, in >= 4 of 5 main questions and >= 2 of 3 bridge-free prompts"
