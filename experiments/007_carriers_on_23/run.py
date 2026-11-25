@@ -345,6 +345,35 @@ def stage_q2(c):
     log("Q2 verdict", out["_verdict"])
 
 
+# ---- Q4 (descriptive) ------------------------------------------------------------------------------
+
+def stage_q4(c):
+    """Each usable question's own top 10 by exact necessity (006's B1 ranking: attribution, then exact on every
+    softmax head, the top 64 gated-delta heads and 32 random ones), and its overlap with S against 006's null."""
+    rng = random.Random(c.cfg["seed"] + 4)
+    p4 = c.out / "q4.json"
+    out = json.load(open(p4)) if p4.exists() else {}
+    Sk = {PB.ukey(u) for u in c.S}
+    for k in c.usable:
+        if k in out:
+            continue
+        t0 = time.time()
+        r = PB.rank_prompt(c.b, k, "selection", rng)
+        top = sorted(r["nec"], key=lambda u: -r["nec"][u])[:10]
+        units = [PB.ukey(u) for u in c.b.units(c.b.prompt(k)["pr"])]
+        by = {}
+        for u in units:
+            by.setdefault((u[0], PB.parse_u(u)[1]), []).append(u)
+        jac = lambda x, y: len(set(x) & set(y)) / len(set(x) | set(y))  # noqa: E731
+        obs = jac(top, Sk)
+        null = [jac([rng.choice(by[(u[0], PB.parse_u(u)[1])]) for u in top], Sk) for _ in range(1000)]
+        out[k] = dict(top10=top, top10_necessity=[r["nec"][u] for u in top], jaccard_with_S=obs,
+                      null_p95=float(np.quantile(null, 0.95)), shared_with_S=sorted(set(top) & Sk),
+                      best_random_linear=r["recall"]["best_random"], seconds=time.time() - t0)
+        jdump(out, p4)
+        log("Q4", k, round(obs, 2), round(out[k]["null_p95"], 2), top[:5])
+
+
 def main():
     if "--reference-kernel" in sys.argv:
         sys.modules["fla"] = None
