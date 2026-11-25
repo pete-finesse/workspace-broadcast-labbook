@@ -77,6 +77,14 @@ class B:
         self.halves = dict(selection=sel, test=tst)
         self.prompts = {}
 
+    def register(self, name, pr, k, bridge, parts, dose_pr=None, dose_partner=None):
+        """Add a prompt built elsewhere (e.g. from a question list in another experiment's config): its dose is the
+        swap of `dose_partner` (default: the first partner) on `dose_pr` (default: this prompt)."""
+        coef = self.swap_coef(dose_pr or pr, dose_partner or parts[0][0], bridge)
+        Q = self.R.answer_basis(self.c5, pr, parts[0][1], pr.L_read)
+        self.prompts[name] = dict(pr=pr, k=k, coef=coef, Q=Q, parts=parts, bridge=bridge)
+        return self.prompts[name]
+
     # ---- prompts and doses --------------------------------------------------------------------------
     def prompt(self, name):
         """(pr, coef of the first partner's swap, its expected answer, all partners) for a Part B prompt."""
