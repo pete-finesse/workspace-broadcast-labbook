@@ -1,0 +1,104 @@
+{
+ "words": {
+  "selection": [
+   "basket",
+   "bucket",
+   "button",
+   "carpet",
+   "engine",
+   "helmet",
+   "kettle",
+   "ladder",
+   "mirror",
+   "saddle",
+   "tunnel",
+   "window"
+  ],
+  "test": [
+   "apple",
+   "blanket",
+   "bottle",
+   "candle",
+   "guitar",
+   "hammer",
+   "lantern",
+   "mountain",
+   "pencil",
+   "pillow",
+   "ribbon",
+   "wallet"
+  ]
+ },
+ "tokens": {
+  "selection": [
+   "}",
+   "est",
+   "~",
+   "<",
+   ">",
+   "?",
+   "1",
+   "#",
+   ")",
+   "4",
+   "ly",
+   ";",
+   "9",
+   ":",
+   "ing",
+   "ed",
+   "(",
+   "_",
+   "=",
+   "$",
+   "*",
+   "\\",
+   "-",
+   "8",
+   "6"
+  ],
+  "test": [
+   "`",
+   "0",
+   "ness",
+   ",",
+   "]",
+   ".",
+   "&",
+   "2",
+   "[",
+   "+",
+   "@",
+   "ive",
+   "er",
+   "/",
+   "%",
+   "5",
+   "^",
+   "{",
+   "tion",
+   "ous",
+   "3",
+   "ment",
+   "!",
+   "|",
+   "7"
+  ]
+ },
+ "halves": {
+  "selection": [
+   "spider",
+   "york",
+   "york_province",
+   "york_country",
+   "york_bridge_free"
+  ],
+  "test": [
+   "hockey",
+   "colosseum",
+   "colosseum_bridge_free",
+   "mozart",
+   "mozart_bridge_free"
+  ]
+ }
+}

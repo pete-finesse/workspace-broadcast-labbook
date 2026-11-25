@@ -1,7 +1,7 @@
-# Experiment 006 on Qwen3.5-4B: is word content really forwarded? (Part A)
+# Experiment 006 on Qwen3.5-4B: is word content forwarded, and by shared attention units?
 
 Raw numbers: `part_a.json`, `part_a_<prompt>.csv`. Log: `../../logs/qwen35_4b_part_a.log`. Reference kernel, A100.
-About 0.25 GPU hours. Part B has not run.
+Part A about 0.25 and Part B about 0.4 A100 hours. Part B results are in the second half of this report.
 
 ## Results in brief
 
@@ -65,6 +65,9 @@ last two are experiment 005's families, described only.
 **Verdict: word content is forwarded** (4 of 5 main questions and 3 of 3 bridge-free prompts; the rule
 needs 4 and 2).
 
+**Described only:** against the unembedding-matched baseline alone, every prompt passes (lower bounds
+1.67–2.53): 5 of 5 main questions and 3 of 3 bridge-free prompts.
+
 ## Per family, at L_read: ‖Δh‖ per dose / share along the target / specificity per coefficient (median)
 
 | prompt | swap | same-kind | out-of-kind | random iso | random lens | on-manifold | unembed-matched | non-word pairs |
@@ -111,3 +114,120 @@ within ±0.04.
   its own source and target. A random family is compared with the other 49 directions of that family.
 - **Normalisation:** each run is divided by the injected coefficient along its read direction. That is
   the mean over injection layers and clue positions of c(l, p) |b − a| ⟨u(l), t̂(l)⟩, signed.
+
+
+# Part B: a shared set of attention units
+
+Results: `part_b*.json`. Log: `../../logs/qwen35_4b_b*.log`. Set-up: `part_b_setup.json`.
+
+## Results in brief
+
+- **Verdict: shared carriers.** S is 10 attention units chosen on the selection half: spider, York's
+  three questions and the York bridge-free prompt. On every one of the 5 held-out test prompts, with held-out
+  words, patching S's outputs at the three readout tokens back to the un-injected run removes 73–91% of
+  the word-specific transport. Its null of 100 layer-matched random sets reaches at most 0.02–0.22
+  (95th percentile).
+- **As good as each prompt's own best set:** S's necessity is 0.92–1.00× the prompt's own top 10 (5 of 5).
+- **Sufficiency 0.70–0.86:** copying S's outputs from the injected run into the clean run recreates most
+  of the transport.
+- **It carries the real bridges:** on the three test main questions, S removes 57–79% of the bridge
+  swap's own specificity (null p95 ≤ 0.07). So the real bridges use it (3 of 3).
+- **Generic, not word-selective (by the rule).** S also carries 23–62% of the non-word token transport.
+  That is less than half of its word necessity in 3 of 5 test prompts; the rule needs 4.
+- **Compact:** the top 5 units already carry 51–77%, and 20 units carry 82–117%.
+- **It matters for real answers:** mean-ablating S at every position lowers the clean answer's log P by
+  3.6 (hockey), 4.2 (Mozart) and 0.39 (Colosseum), and by ≈ 0.02 in the bridge-free prompts.
+- **MLP blocks carry little at the readout tokens:** no single block exceeds 0.05 in the test prompts.
+- **Reading:** a small, shared set of mid-to-late attention heads carries injected word content from the
+  clue into the answer region, for new words and for bridges it was never chosen on, and the real
+  bridges use it. It is the last hop into the readout tokens (see the caveats) and is not specific to
+  word-like content.
+
+## Set-up
+
+- **Words, split by seed 20261124:**
+  - selection: basket, bucket, button, carpet, engine, helmet, kettle, ladder, mirror, saddle, tunnel, window;
+  - test: apple, blanket, bottle, candle, guitar, hammer, lantern, mountain, pencil, pillow, ribbon, wallet.
+- **Directions per prompt:** 50 ordered pairs within the half's words, 50 unembedding-matched draws, and
+  25 non-word token pairs within the half's 25 tokens.
+- **Dose:** the prompt's first partner's swap. For York's province and country questions, the York letter
+  question's swap.
+- **T** = out-of-kind specificity per injected coefficient at L_read, as in Part A.
+- **Necessity** is a ratio of sums over the directions.
+
+## B0: timing
+
+256 patched rows took 5.2 s (20 ms per row). B1–B4 fit the budget, so B1 was not cut.
+
+## B1: ranking (selection directions)
+
+Top units by exact necessity (S = softmax head, G = gated-delta head; layer.index):
+
+| prompt | top 6 (exact necessity) | best of 32 random linear heads |
+|---|---|---|
+| spider | G22.15 0.36, S19.2 0.16, S23.0 0.15, G25.9 0.10, S23.8 0.09, G18.25 0.09 | 0.009 |
+| york | S23.8 0.16, S23.0 0.14, S19.1 0.11, G22.15 0.10, S19.2 0.08, S23.9 0.07 | 0.008 |
+| york province | S23.8 0.18, S19.2 0.17, S23.0 0.14, S19.1 0.10, S23.9 0.08, S27.6 0.07 | 0.002 |
+| york country | S19.2 0.14, S23.8 0.11, S23.0 0.10, S19.1 0.08, S27.6 0.07, S27.4 0.06 | 0.002 |
+| york bridge-free | S27.6 0.13, S27.4 0.13, S23.0 0.11, S19.2 0.11, S27.5 0.07, S23.9 0.07 | 0.001 |
+| hockey | G22.15 0.47, S19.1 0.09, S23.0 0.09, G18.25 0.08, S19.2 0.07, G16.11 0.06 | 0.001 |
+| colosseum | G22.15 0.14, S19.2 0.12, S23.0 0.10, G25.9 0.08, S27.6 0.07, S23.8 0.07 | 0.001 |
+| colosseum bridge-free | S19.2 0.22, S23.0 0.12, G22.15 0.11, S27.6 0.08, S19.1 0.07, S19.3 0.07 | 0.002 |
+| mozart | S23.8 0.41, S23.0 0.14, G22.15 0.14, S23.2 0.13, S19.1 0.11, S19.2 0.10 | 0.001 |
+| mozart bridge-free | S23.0 0.20, S27.4 0.14, S19.2 0.13, G22.15 0.11, S27.5 0.10, S23.9 0.09 | 0.001 |
+
+The test prompts appear here with selection directions only, for B4.
+
+- **Attribution recall.** The 32 random gated-delta heads, which attribution did not pick, reach at
+  most 0.009, against 0.06–0.47 for the top units. The count I logged ("random heads above the 64th
+  attribution-ranked head") is uninformative, because that head's exact necessity is slightly negative.
+- **MLP blocks** (exact, per block): at most 0.145 (York L27) and mostly below 0.03.
+
+## B2: S
+
+- **S (top 10):** S19.2, S23.0, G22.15, S23.8, S19.1, S27.6, S23.9, S27.4, G18.25, S19.11. That is
+  eight softmax heads in layers 19, 23 and 27, plus two gated-delta heads. Each is in the top 64 of 4–5 of
+  the 5 selection prompts.
+- **Mean necessity over the selection prompts:** 0.13, 0.13, 0.13, 0.11, 0.08, 0.07, 0.06, 0.06, 0.05, 0.04.
+- **Larger sets:** the top-20 set adds S27.5, G25.9, S23.2, S23.10, G20.4, S27.8, S19.14, G18.24, S23.11
+  and S19.3. The top-40 set is in `part_b2.json`.
+
+## B3: test half (test words, test prompts)
+
+| test prompt | S necessity (null median / p95 / max) | curve k = 5 / 10 / 20 / 40 | own top 10 | sufficiency | non-word | bridge swap (null p95) | clean Δ log P |
+|---|---|---|---|---|---|---|---|
+| hockey (8 of S in range) | 0.75 (0.004 / 0.022 / 0.030) | 0.67 / 0.75 / 0.83 / 0.94 | 0.79 | 0.72 | 0.62 | 0.79 (0.021) | −3.59 |
+| colosseum | 0.73 (0.008 / 0.034 / 0.066) | 0.51 / 0.73 / 0.81 / 0.89 | 0.73 | 0.70 | 0.43 | 0.57 (0.003) | −0.39 |
+| colosseum bridge-free | 0.84 (0.012 / 0.131 / 0.192) | 0.57 / 0.84 / 1.00 / 1.10 | 0.89 | 0.77 | 0.41 | – | −0.01 |
+| mozart | 0.91 (0.012 / 0.217 / 0.235) | 0.77 / 0.91 / 1.17 / 1.23 | 1.01 | 0.86 | 0.23 | 0.71 (0.072) | −4.21 |
+| mozart bridge-free | 0.86 (0.014 / 0.102 / 0.145) | 0.55 / 0.86 / 1.02 / 1.09 | 0.91 | 0.82 | 0.35 | – | −0.02 |
+
+**MLP blocks** (necessity per block against blocks of other layers at the same positions): the largest
+are Colosseum L28 0.05 and L27 0.03, and Mozart L26 0.02. Everything else is ≤ 0.003 (`part_b3.json`).
+
+**Verdict and labels:**
+- **shared:** 5 of 5 at ≥ 0.5 and above the null's 95th percentile; the rule needs 4.
+- **as good as prompt-specific:** 5 of 5.
+- **word-selective: no, so S is generic.** Its non-word ÷ word necessity is 0.83, 0.58, 0.49, 0.25 and
+  0.41, so 3 of 5 are below 0.5 and the rule needs 4.
+- **carries real bridges:** 3 of 3.
+
+## B4: per-prompt top 10
+
+- **Overlap with S:** each prompt's own top 10 (selection directions) shares Jaccard 0.33–0.82 with S.
+  The null's 95th percentile, permuting units within kind and layer, is 0.12–0.19.
+- **Overlap between prompts:** all 45 pairs of prompts overlap above their null; the median Jaccard is 0.43.
+
+## Caveats
+
+- **Necessity finds the last hop.** It patches the units' outputs at the three readout tokens only. So
+  it credits whatever finally writes there; relays at intermediate tokens and amplification at the clue
+  are not separated out.
+- **The readout tokens are the same template newlines in every prompt.** Some of the sharing may be
+  positional (the same heads write to those positions in every prompt). The bridge swaps and the clean-
+  answer effect show the units matter for real content, but that alone does not rule out position.
+- **The necessity curve goes above 1 for k = 20 and 40** in three prompts: restoring more units pushes
+  the transport past zero.
+- **Hockey's L_read (27) excludes S's two layer-27 heads**, so 8 of S's 10 units were tested there.
+- **Deviations from Part A** (zero-mean unembedding draws, non-word tokens as pairs) carry over, since
+  Part B uses the same measures.
