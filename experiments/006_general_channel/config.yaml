@@ -1,0 +1,53 @@
+# Experiment 006: is word content really forwarded (Part A), and if so by a shared set of attention units (Part B)?
+# Part A reads experiment 005's saved Delta h and rebuilds its directions with 005's own code, seeds and draw order.
+# Everything here is fixed before any run.
+model: qwen3.5-4b
+dtype: float32
+seed: 20261125
+
+part_a:
+  prompts:   # experiment 005's prompts with saved raw Delta h
+    main: [spider, hockey, york, colosseum, mozart]
+    bridge_free: [colosseum, mozart, york]
+    york_questions: [province, country]          # described only
+  reproduce: "every value@L in 005's v*_runs_*.csv recomputed from raw_v*_*.pt (swaps and controls) within 1e-3 (absolute; relative reported too)"
+  specificity:
+    lens_pairs: "value along the target word's t_perp minus the median value along t_perp of the other words of the same pool (target and source excluded)"
+    other_families: "value along the run's own read direction minus the median along the other directions of the same family"
+    swap: "partner's t_perp minus the median over the question's same-kind pool words"
+    per_coefficient: "divided by the injected coefficient along the read direction: mean over injection layers l and clue positions p of c(l, p) |b - a|(l) <u(l), t_hat(l)>, t_hat(l) the unit read direction at injection layer l (signed)"
+  reported: ["|Delta h| per dose (mean over readout positions / mean injected norm)", "share along target = value / |Delta h|", "specificity per coefficient"]
+  layers: [L_read, L_early]
+  new_baselines:
+    unembedding_matched: "z ~ N(mean, covariance) of g * W_U over the vocabulary; u(l) = unit(J_l^T z); read along unit(J_L^T z); 50 per prompt"
+    non_word_tokens: "u(l) = the token's unit lens vector at l; read along it at L; 50 tokens (list below)"
+    doses: "the prompt's three swaps' signed doses, as experiment 005 (150 rows per family per prompt)"
+  bootstrap: {n: 1000, cluster: "target word (lens pairs, non-word tokens) or direction (random families)", interval: [0.025, 0.975]}
+  gate: "at L_read, out-of-kind median specificity / baseline median specificity has a bootstrap lower bound > 1 for both unembedding_matched and non_word_tokens, in >= 4 of 5 main questions and >= 2 of 3 bridge-free prompts"
+  described: ["the same ratio against 005's random_lens and on_manifold", "same-kind / out-of-kind specificity, main vs bridge-free", "the swap's own specificity"]
+
+non_word_tokens:   # raw tokens (no leading space); the first 50 that are single tokens are used
+  candidates: [".", ",", ";", ":", "!", "?", "(", ")", "[", "]", "{", "}", "-", "_", "/", "\\", "|", "@", "#", "$", "%", "&", "*", "+", "=", "<", ">", "~", "^", "`", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "ing", "tion", "ed", "ly", "er", "est", "ness", "ment", "ous", "ive", "ful", "less", "able", "ize", "ism", "ist", "ity", "ure", "ance", "ence"]
+  n: 50
+
+part_b:   # only if Part A's gate passes
+  pool: [apple, guitar, kettle, window, mountain, pencil, bottle, carpet, ladder, candle, mirror, basket, hammer, button, blanket, wallet, helmet, bucket, pillow, tunnel, engine, ribbon, saddle, lantern]
+  pool_replacements: [table, chair, lamp, spoon, cup, shoe, piano, brush, needle, rope]
+  split_seed: 20261124
+  halves:
+    selection: {prompts: [spider, york, york_province, york_country, york_bridge_free], bridges: [spider, Toronto]}
+    test: {prompts: [hockey, colosseum, colosseum_bridge_free, mozart, mozart_bridge_free], bridges: [hockey, Italy, Salzburg]}
+  random_per_half: 50
+  non_word_per_half: 25
+  dose: "the prompt's first partner's swap dose (005's V1 for main questions, V2 for bridge-free, the York letter question's for province and country)"
+  target: "out-of-kind specificity per injected coefficient at the prompt's L_read"
+  set_sizes: [5, 10, 20, 40]
+  b1: {exact_linear_top: 64, exact_linear_random: 32, directions_per_family_per_prompt: 10, membership: "top 64 in >= 3 of 5 selection prompts"}
+  b3_null: {n: 100, match: "kind (softmax or gated-delta) and layer"}
+  rules:
+    shared: "S necessity >= 0.5 and above the null's 95th percentile in >= 4 of 5 test prompts"
+    partly_shared: ">= 0.2 and above the null p95 in >= 4, but not >= 0.5"
+    not_shared: "S inside the null's range in >= 3"
+    as_good_as_specific: "S necessity >= 0.7 x the prompt's own top-10 necessity in >= 4 of 5"
+    word_selective: "S necessity for non-word transport < half its necessity for T (ratio of sums) in >= 4 of 5"
+    carries_bridges: "S necessity for the bridge swap's specificity >= 0.3 and above the null p95 in >= 2 of 3 test main questions"
