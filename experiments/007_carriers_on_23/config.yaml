@@ -12,9 +12,10 @@ S:   # experiment 006's carrier set, fixed (softmax heads S<layer>.<head>, gated
 
 q0:
   window:
-    source: measured        # measured | saved_jpp
+    source: measured        # measured | saved_jpp (fixed: measured, this repository's qwen-n1000 lens throughout)
     rule: "consulted-bridges scorecard (copied): 6-layer windows every 3 layers; bridge onset = first window start where removing the bridge's lens directions (from q_start) drops P(answer) by >= 0.5; answer onset = first window start from which removing the answer's own part (ablate_excl against the bridge) drops it by >= 0.5 in every later window; window = bridge onset .. answer onset - 1"
     note: "the saved card values were measured with the J++ lens; this repository's lens is used for 'measured'; both are recorded"
+  need: "drop in P(answer) from removing the bridge's lens directions over the remeasured window, at the edit positions (q_start to the end), as 002's C0; reported per question (the saved J++ needed-early beside it)"
   layers: {L_read: "measured onset - 1 (answer's first token stays in the lens top 10 at the last position)", L_early: "last layer with that rank still >= 1000 (run A)"}
   partners:
     candidates: "the question's same-kind controls, then its scorecard swap words, in listed order"

@@ -135,6 +135,9 @@ def stage_screen(c: Ctx7):
         if c.dev and not window:                      # pipeline test: exercise the later steps
             window = list(range(saved["bridge_onset"], saved["answer_onset"]))
         orig = next(cd for cd, forms in q["cands"].items() if q["forms"][0] in forms)
+        # need under this repository's lens (002's C0): removing the bridge's lens directions over the window
+        need = drop(sc["P_base"], answer_prob(a, text, q["forms"], with_edits(a, remove_words(a, q["bridge"], window, pos)))) \
+            if window else None
         pr = R.Prompt(c5, k, "main", q["user"], q["clue"], window or [0], q["cands"], orig, a.n_layers - 2, 0)
         ml = R.measured_layers(c5, pr)
         # partners: same-kind controls, then swap words
@@ -171,14 +174,15 @@ def stage_screen(c: Ctx7):
         res = dict(question=k, new=k.startswith("V_") or c.dev, P_base=sc["P_base"],
                    bridge_onset=sc["bridge_onset"], answer_onset=sc["answer_onset"],
                    saved_bridge_onset=(saved or {}).get("bridge_onset"), saved_answer_onset=(saved or {}).get("answer_onset"),
-                   window_source=src, window=f"{window[0]}-{window[-1]}" if window else "", L_read=ml["L_read"],
+                   window_source=src, window=f"{window[0]}-{window[-1]}" if window else "", need=need,
+                   saved_need=(saved or {}).get("needed_early"), L_read=ml["L_read"],
                    L_early=ml["L_early"], measured_onset=ml["onset"], partners=" ".join(f"{w}:{e}" for w, e in partners),
                    n_partners=len(partners), bridge_free=bf_user, bf_answer=bf_ans, bf_P=bf_p, bf_drop=bf_drop,
                    bf_kept=bf_keep, usable=not reasons, reasons="; ".join(reasons), seconds=time.time() - t0)
         rows.append(res)
         out[k] = dict(res, partners=partners, partner_screen=screened, scorecard=sc, onset_ranks=ml["ranks"])
         log("Q0", k, {kk: (round(v, 3) if isinstance(v, float) else v) for kk, v in res.items()
-                      if kk in ("P_base", "window", "L_read", "L_early", "partners", "bf_kept", "usable", "reasons")})
+                      if kk in ("P_base", "window", "need", "L_read", "L_early", "partners", "bf_kept", "usable", "reasons")})
         json.dump(out, open(c.out / "q0.json", "w"), indent=1, default=str)
     with open(c.out / "q0.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
