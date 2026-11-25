@@ -9,6 +9,8 @@ questions: "src/wsb/questions23.py SELECTED (4 existing letter questions + 19 ne
 S:   # experiment 006's carrier set, fixed (softmax heads S<layer>.<head>, gated-delta heads G<layer>.<head>)
   units: [S19.2, S23.0, G22.15, S23.8, S19.1, S27.6, S23.9, S27.4, G18.25, S19.11]
   lowest_softmax_layer: 19
+  min_in_range: 8          # units between the first window layer and L_read - 1
+  source: "experiments/006_general_channel/results/qwen3.5-4b/part_b2.json sets['10'] (and sets 5, 20, 40 for the curve)"
 
 q0:
   window:
@@ -24,6 +26,8 @@ q0:
   dose: "the first kept partner's swap (signed coefficient per window layer and clue position), as experiment 006"
   bridge_free:
     template: "What letter does the name {} start with? Answer with one letter."
-    keep: "removing the bridge's lens directions (window layers, every prompt position) drops P(its answer) by < 0.1"
-  usable: "baseline P >= 0.5, window >= 2 layers, >= 2 partners kept, L_read - 1 >= 19"
+    keep: "P(its answer) >= 0.5 and removing the bridge's lens directions (window layers, every prompt position) drops it by < 0.1; Berklee (answer B = Boston's letter) reported, not counted"
+  usable: "baseline P >= 0.5, window >= 2 layers, >= 2 partners kept, >= 8 of S's 10 units in range"
+  pools: "real-bridge swap specificity: experiment 005's same-kind pools: countries = colosseum's; cities = york's and mozart's, merged in that order; the question's bridge and partners excluded"
+  dose_last_token: "also the swap with the edit at the clue's last token alone; its per-layer coefficient is Q2's dose profile"
   reproduce: "experiment 006's S necessity on colosseum and mozart (B3, test directions) within 0.02"

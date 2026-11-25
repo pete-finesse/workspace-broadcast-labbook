@@ -152,6 +152,18 @@ def stage_screen(c: Ctx7):
             screened.append(dict(partner=w, single_token=st, expected=exp, P=pe, kept=keep))
             if keep:
                 partners.append([w, exp])
+        # dose profiles: the first kept partner's swap, at every clue position and at the clue's last token alone
+        dose = None
+        if partners and window:
+            prd = R.Prompt(c5, k, "main", q["user"], q["clue"], window, q["cands"], orig, ml["L_read"], ml["L_early"] or 0)
+            def coef_of(pos_):
+                a_dirs = {l: R.unit(R.lens_mean(c5, q["bridge"][0], l)) for l in window}
+                b_dirs = {l: R.unit(R.lens_mean(c5, partners[0][0], l)) for l in window}
+                store = {}
+                t = prd.first_tok(orig)
+                R.run_rows(c5, prd, 1, R.swap_hooks(a, window, pos_, a_dirs, b_dirs, store), t, t)
+                return {l: (store[l] * float((b_dirs[l] - a_dirs[l]).norm())).tolist() for l in window}
+            dose = dict(clue_positions=prd.clue, all=coef_of(prd.clue), last=coef_of([prd.clue[-1]]))
         # bridge-free prompt
         bf_user = c.bf_template.format(q["clue"])
         bf_text = chat(a.tok, bf_user)
@@ -161,7 +173,8 @@ def stage_screen(c: Ctx7):
             allpos = list(range(len(a.tok(bf_text, add_special_tokens=False)["input_ids"])))
             forms = (q["cands"] if c.dev else R.LETTERS)[bf_ans]
             bf_drop = drop(bf_p, answer_prob(a, bf_text, forms, with_edits(a, remove_words(a, q["bridge"], window, allpos))))
-        bf_keep = bf_drop is not None and bf_drop < 0.1
+        bf_keep = bf_drop is not None and bf_drop < 0.1 and (bf_p >= 0.5 or c.dev)
+        bf_counted = bf_keep and k != "V_LU_berklee"          # Berklee's answer is also its bridge's letter
         reasons = []
         if sc["P_base"] < 0.5:
             reasons.append(f"baseline P {sc['P_base']:.2f} < 0.5")
@@ -169,8 +182,11 @@ def stage_screen(c: Ctx7):
             reasons.append(f"window has {len(window)} layers")
         if len(partners) < 2:
             reasons.append(f"{len(partners)} partners kept")
-        if ml["L_read"] - 1 < c.cfg["S"]["lowest_softmax_layer"] and not c.dev:
-            reasons.append(f"L_read - 1 = {ml['L_read'] - 1} < 19")
+        S_units = [u for u in c.cfg["S"]["units"]]
+        lo = min(window) if window else a.n_layers
+        in_range = [u for u in S_units if lo <= int(u[1:].split(".")[0]) <= ml["L_read"] - 1]
+        if len(in_range) < c.cfg["S"]["min_in_range"] and not c.dev:
+            reasons.append(f"{len(in_range)} of S's 10 units in range")
         res = dict(question=k, new=k.startswith("V_") or c.dev, P_base=sc["P_base"],
                    bridge_onset=sc["bridge_onset"], answer_onset=sc["answer_onset"],
                    saved_bridge_onset=(saved or {}).get("bridge_onset"), saved_answer_onset=(saved or {}).get("answer_onset"),
@@ -178,9 +194,10 @@ def stage_screen(c: Ctx7):
                    saved_need=(saved or {}).get("needed_early"), L_read=ml["L_read"],
                    L_early=ml["L_early"], measured_onset=ml["onset"], partners=" ".join(f"{w}:{e}" for w, e in partners),
                    n_partners=len(partners), bridge_free=bf_user, bf_answer=bf_ans, bf_P=bf_p, bf_drop=bf_drop,
-                   bf_kept=bf_keep, usable=not reasons, reasons="; ".join(reasons), seconds=time.time() - t0)
+                   bf_kept=bf_keep, bf_counted=bf_counted, units_in_range=len(in_range), usable=not reasons, reasons="; ".join(reasons), seconds=time.time() - t0)
         rows.append(res)
-        out[k] = dict(res, partners=partners, partner_screen=screened, scorecard=sc, onset_ranks=ml["ranks"])
+        out[k] = dict(res, partners=partners, partner_screen=screened, scorecard=sc, onset_ranks=ml["ranks"], dose=dose,
+                      window_layers=window)
         log("Q0", k, {kk: (round(v, 3) if isinstance(v, float) else v) for kk, v in res.items()
                       if kk in ("P_base", "window", "need", "L_read", "L_early", "partners", "bf_kept", "usable", "reasons")})
         json.dump(out, open(c.out / "q0.json", "w"), indent=1, default=str)
