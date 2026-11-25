@@ -77,12 +77,14 @@ class B:
         self.halves = dict(selection=sel, test=tst)
         self.prompts = {}
 
-    def register(self, name, pr, k, bridge, parts, dose_pr=None, dose_partner=None):
+    def register(self, name, pr, k, bridge, parts, dose_pr=None, dose_partner=None, coef=None, pool=None):
         """Add a prompt built elsewhere (e.g. from a question list in another experiment's config): its dose is the
-        swap of `dose_partner` (default: the first partner) on `dose_pr` (default: this prompt)."""
-        coef = self.swap_coef(dose_pr or pr, dose_partner or parts[0][0], bridge)
+        swap of `dose_partner` (default: the first partner) on `dose_pr` (default: this prompt), or `coef` if given
+        ({layer: [n_clue] signed coefficients}). `pool` overrides the same-kind pool for the bridge measure."""
+        if coef is None:
+            coef = self.swap_coef(dose_pr or pr, dose_partner or parts[0][0], bridge)
         Q = self.R.answer_basis(self.c5, pr, parts[0][1], pr.L_read)
-        self.prompts[name] = dict(pr=pr, k=k, coef=coef, Q=Q, parts=parts, bridge=bridge)
+        self.prompts[name] = dict(pr=pr, k=k, coef=coef, Q=Q, parts=parts, bridge=bridge, pool=pool)
         return self.prompts[name]
 
     # ---- prompts and doses --------------------------------------------------------------------------
@@ -536,7 +538,7 @@ def bridge_necessity(b, name, S, nulls):
     P = b.prompt(name)
     pr = P["pr"]
     A, hA = b.clean(name)
-    pool = c5.words["same_kind"][P["k"]]
+    pool = P.get("pool") or c5.words["same_kind"][P["k"]]
 
     def T_of(partner, exp, patch):
         a_dirs = {l: R.unit(R.lens_mean(c5, P["bridge"], l)) for l in pr.window}
