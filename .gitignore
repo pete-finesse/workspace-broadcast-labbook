@@ -30,3 +30,4 @@ tmp/
 
 # Cached activations
 experiments/*/cache/
+experiments/*/results/gpt2/
