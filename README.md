@@ -1,8 +1,8 @@
 # workspace-broadcast-labbook
 
-This is a lab book: the working record of a research project that is still in progress.
-It holds every experiment in the order it was run, including the ones that failed a check
-or were stopped early. It is not a finished result, and nothing here has been written up.
+This repo is the working record of a research project that is still in progress. It holds
+every experiment in the order it was run, including the ones that failed a check or were
+stopped early. It is not a finished result, and nothing here has been written up.
 
 ## The question
 
